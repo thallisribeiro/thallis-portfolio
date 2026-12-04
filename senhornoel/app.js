@@ -168,7 +168,8 @@
     try {
       const r = await fetch(`${API}/api/pedidos/${pid}/pix?t=${encodeURIComponent(ptok)}`, { method: 'POST', headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ extras: [...document.querySelectorAll('[data-extra]:checked')].map((c) => c.value),
-          crianca: { conquista: $('#conquista').value, presente: $('#presente').value, recado: $('#recado').value }, email: $('#email').value,
+          crianca: { conquista: $('#conquista').value, presente: $('#presente').value, recado: $('#recado').value, melhorar: $('#melhorar').value,
+            cidade: $('#cidade').value, cenario: (document.querySelector('[name=cenario]:checked') || {}).value }, email: $('#email').value,
           comprador: { nome: $('#cnome').value, documento: $('#cpf').value, telefone: $('#zap').value } }) });
       const j = await r.json(); if (!r.ok) throw new Error(j.erro);
       estado = j; evento('InitiateCheckout', { value: j.valor, currency: 'BRL' }); pintar();

@@ -190,6 +190,29 @@ footer{padding-block:28px 40px;text-align:center;font-size:.8rem;color:#d8b9a0}
         <input id="conquista" maxlength="160" placeholder="Ex.: aprendeu a andar de bicicleta sozinho">
         <label for="presente">O presente que ela pediu <small>(opcional)</small></label>
         <input id="presente" maxlength="80" placeholder="Ex.: um caminhão de bombeiro">
+        <label for="melhorar">O Papai Noel pede pra melhorar alguma coisa? <small>(opcional)</small></label>
+        <select id="melhorar">
+          <option value="">Não, só elogios</option>
+          <option value="obedecer">Obedecer o papai e a mamãe</option>
+          <option value="birra">Não fazer birra</option>
+          <option value="telas">Largar um pouco o celular e a TV</option>
+          <option value="dormir">Ir dormir na hora certa</option>
+          <option value="comer">Comer frutas e verduras</option>
+          <option value="dentes">Escovar os dentes</option>
+          <option value="arrumar">Guardar os brinquedos</option>
+          <option value="dividir">Dividir e ser carinhoso com os irmãos</option>
+          <option value="escola">Prestar atenção na escola</option>
+        </select>
+        <label for="cidade">Cidade onde ela mora <small>(opcional, o Papai Noel fala)</small></label>
+        <input id="cidade" maxlength="40" autocomplete="address-level2" placeholder="Ex.: Salvador">
+        <label>Onde o Papai Noel grava o vídeo</label>
+        <div class="cenarios" id="cenarios">
+          <label><input type="radio" name="cenario" value="sala" checked><img src="img/cenario-sala.jpg" alt=""><span>Sala da lareira</span></label>
+          <label><input type="radio" name="cenario" value="oficina"><img src="img/cenario-oficina.jpg" alt=""><span>Oficina dos duendes</span></label>
+          <label><input type="radio" name="cenario" value="aurora"><img src="img/cenario-aurora.jpg" alt=""><span>Noite de aurora</span></label>
+          <label><input type="radio" name="cenario" value="correio"><img src="img/cenario-correio.jpg" alt=""><span>Correio das cartas</span></label>
+          <label><input type="radio" name="cenario" value="vila"><img src="img/cenario-vila.jpg" alt=""><span>Vila do Polo Norte</span></label>
+        </div>
         <label for="recado">Recado da família <small>(opcional)</small></label>
         <textarea id="recado" maxlength="300" placeholder="Ex.: que você continue sendo esse menino carinhoso, que divide os brinquedos com a irmã."></textarea>
         <label class="extra"><input type="checkbox" value="ligacao" data-extra><span><b>Ligação do Papai Noel · + R$ <span data-preco="ligacao"></span></b>Ele "liga" na véspera de Natal e fala com a criança pelo nome. Um áudio pra tocar no viva-voz.</span></label>
