@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="pt-BR" data-variante="v2">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Senhor Noel · o presente de Natal que seu filho vai lembrar</title>
+<meta name="description" content="Um vídeo do Papai Noel que chama seu filho pelo nome e mostra as fotos dele no varal do Polo Norte. Você assiste a prévia antes de pagar.">
+<meta property="og:title" content="O presente de Natal que seu filho vai lembrar quando crescer">
+<meta property="og:description" content="O Papai Noel escreve o nome dele no Livro Mágico. Prévia grátis antes de pagar.">
+<meta property="og:image" content="https://thallisribeiro.com.br/senhornoel/img/livro-capa.jpg">
+<meta name="theme-color" content="#3A0B0C">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Caveat:wght@500;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/livro-capa.jpg">
+<link rel="stylesheet" href="criador.css">
+<style>
+/* v2 · O Livro Mágico. A capa de couro abre a página; cada parte é uma página escrita à mão pelo Papai Noel. */
+:root{
+  --couro:#6E1214; --couro2:#3A0B0C; --ouro:#D9AE58; --ouro2:#F2D594; --pagina:#F3E3C3; --pagina2:#E7D2A8; --tinta:#3B2316; --tinta2:#6B4A33;
+  --tit:"Cinzel Decorative",Georgia,serif; --mao:"Caveat",cursive; --corpo:"Nunito",system-ui,sans-serif;
+  --c-fundo:#FBF2DF; --c-tinta:#2E1A10; --c-suave:#735742; --c-linha:#E3CFA8; --c-campo:#FFFBF2;
+  --c-acao:#A3191B; --c-acao-escura:#5E0D0E; --c-destaque:var(--ouro); --c-destaque-escura:#9A7330;
+  --c-titulo:var(--tit); --c-corpo:var(--corpo); --c-raio:6px;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--couro2)}
+body{margin:0;background:radial-gradient(120% 60% at 50% 0%,#5B1416,var(--couro2) 70%);color:var(--tinta);font:17px/1.55 var(--corpo);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--ouro);color:var(--couro2)}
+img,video{max-width:100%;display:block}
+:focus-visible{outline:3px solid var(--ouro);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:var(--tit);font-weight:700;line-height:1.12;margin:0;text-wrap:balance;letter-spacing:-.01em}
+p{margin:0 0 12px}
+#neve{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.55}
+header,main,footer{position:relative;z-index:1}
+.livro{max-width:520px;margin:0 auto;padding-inline:14px}
+
+/* ---------- a capa ---------- */
+.capa{position:relative;margin:0 -14px;aspect-ratio:768/1376;max-height:none;background:url(img/livro-capa.jpg) center/cover no-repeat}
+.capa .titulo{position:absolute;left:31%;right:31%;top:36%;text-align:center;color:var(--ouro2);text-shadow:0 1px 0 #3a0a0a,0 -1px 0 rgba(255,230,170,.35),0 4px 10px rgba(0,0,0,.5)}
+.capa .titulo small{display:block;font:700 .62rem var(--tit);letter-spacing:.08em;margin-bottom:6px}
+.capa .titulo span{display:block;font:900 clamp(.95rem,4.3vw,1.3rem)/1.1 var(--tit)}
+.capa::before{content:"";position:absolute;inset:0 0 auto;height:34%;background:linear-gradient(180deg,rgba(30,8,8,.85) 0%,rgba(30,8,8,.55) 60%,transparent);z-index:1}
+.capa h1{position:absolute;left:6%;right:6%;top:3.5%;z-index:2;font:700 clamp(2rem,9vw,2.7rem)/1.08 var(--mao);color:var(--pagina);text-align:center;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.capa::after{content:"";position:absolute;inset:auto 0 0;height:40%;background:linear-gradient(to top,var(--couro2) 12%,transparent);pointer-events:none}
+.comeco{position:absolute;left:14px;right:14px;bottom:2.5%;z-index:2}
+/* ---------- páginas ---------- */
+.pagina{position:relative;background:var(--pagina);border-radius:4px 10px 10px 4px;padding:30px 24px 26px;margin-top:26px;
+  box-shadow:inset 14px 0 18px -14px rgba(0,0,0,.28),0 14px 30px rgba(0,0,0,.45);
+  background-image:radial-gradient(130% 90% at 0% 0%,rgba(255,250,235,.7),transparent 60%),radial-gradient(90% 70% at 100% 100%,rgba(190,150,90,.25),transparent 70%)}
+.pagina h2{font-size:clamp(1.3rem,5.6vw,1.65rem);color:var(--couro);margin-bottom:12px}
+.pagina .mao{font:500 1.55rem/1.32 var(--mao);color:var(--tinta)}
+.comeco .linha{display:grid;gap:10px;background:var(--pagina);border-radius:6px;padding:16px;box-shadow:0 14px 30px rgba(0,0,0,.45)}
+.comeco label{font:700 1.6rem/1.1 var(--mao);color:var(--couro);text-align:center}
+.comeco input{width:100%;font:700 1.6rem var(--mao);padding:8px 6px;border:0;border-bottom:2px solid var(--tinta2);background:transparent;color:var(--tinta);text-align:center;border-radius:0}
+.comeco input::placeholder{color:#8a6e55}
+.comeco input:focus{outline:none;border-bottom-color:var(--couro)}
+.comeco .mini{color:var(--tinta2)}
+.armario p{font:500 1.7rem/1.32 var(--mao);margin:0 0 10px}
+.armario .riscado{color:#6B5442}
+.armario .grifado{color:var(--couro)}
+.polaroides{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.polaroides figure{margin:0;background:#fffdf7;padding:7px 7px 4px;box-shadow:0 6px 14px rgba(0,0,0,.28);rotate:-3deg}
+.polaroides figure:nth-child(2){rotate:2deg;translate:0 8px}
+.polaroides figure:nth-child(3){rotate:-1deg}
+.polaroides img{aspect-ratio:1;object-fit:cover;width:100%}
+.polaroides figcaption{font:500 .95rem/1.1 var(--mao);text-align:center;margin-top:4px;color:var(--tinta)}
+.nota{font-size:.75rem;color:var(--tinta2);margin-top:10px}
+.indice{list-style:none;padding:0;margin:6px 0 0;display:grid;gap:12px}
+.indice li{display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;align-items:center}
+.indice img{width:76px;height:76px;object-fit:cover;border-radius:4px;box-shadow:0 3px 8px rgba(0,0,0,.3)}
+.indice b{font:700 1.35rem/1.1 var(--mao);color:var(--couro);display:block}
+.indice span{color:var(--tinta2);font-size:.95rem}
+.preco{text-align:center}
+.preco .valor{font:900 3rem/1 var(--tit);color:var(--couro);margin:6px 0}
+.preco .valor small{font-size:1.1rem}
+.selo{display:flex;gap:12px;align-items:center;text-align:left;margin:16px 0 18px;padding:12px 14px;border:1.5px dashed #b8925a;border-radius:8px}
+.selo svg{width:40px;height:40px;flex:0 0 auto;color:var(--couro)}
+.assinatura{font:400 2.2rem/1 "Caveat",cursive;color:var(--couro);text-align:right;margin-top:6px}
+.criar{scroll-margin-top:10px}
+.criar .pagina{padding:22px 14px 16px}
+.criar .criador{box-shadow:none;background:transparent;padding:6px 6px 4px}
+details{border-bottom:1px dashed #c9ab7c;padding:12px 2px}
+summary{font-weight:800;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px;color:var(--tinta)}
+summary::after{content:"+";color:var(--couro);font-size:1.3rem;line-height:1}
+details[open] summary::after{content:"–"}
+details p{margin:8px 0 0;color:var(--tinta2)}
+.fecho{text-align:center}
+.fecho p{font:700 1.75rem/1.32 var(--mao);color:var(--tinta)}
+footer{padding-block:28px 40px;text-align:center;font-size:.8rem;color:#d8b9a0}
+@media (min-width:700px){.capa{margin:0;border-radius:0 0 18px 18px;overflow:hidden}}
+</style>
+<script>
+  window.PIXEL='1695212241950147';
+  if(window.PIXEL&&/^\d+$/.test(window.PIXEL)){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',window.PIXEL);fbq('track','PageView')}
+  window.evento=function(n,d){try{window.fbq&&fbq('track',n,Object.assign({variante:'v2'},d||{}))}catch(e){}};
+</script>
+</head>
+<body>
+<canvas id="neve" aria-hidden="true"></canvas>
+<header class="livro">
+  <div class="capa">
+    <h1>O presente de Natal que seu filho vai lembrar quando crescer</h1>
+    <div class="titulo" aria-hidden="true"><span>Senhor Noel</span></div>
+    <form class="comeco" id="comeco" novalidate>
+      <div class="linha">
+        <label for="nomeRapido">Qual o nome do seu filho?</label>
+        <input id="nomeRapido" maxlength="40" autocomplete="off" placeholder="escreva aqui" enterkeyhint="go">
+        <button class="btn" type="submit">Ver a prévia grátis</button>
+        <p class="mini">O Papai Noel chama ele pelo nome, num vídeo. Leva 2 minutos e você só paga se gostar.</p>
+      </div>
+    </form>
+  </div>
+</header>
+
+<main class="livro">
+  <section class="pagina armario" aria-label="Por que um vídeo">
+    <p class="riscado">Mais um brinquedo pro fundo do armário em janeiro.</p>
+    <p class="grifado">O dia em que o Papai Noel falou o nome dele.</p>
+  </section>
+
+  <section class="pagina">
+    <h2>As fotos dele, do jeito que são</h2>
+    <p>A IA não mexe no rosto do seu filho. As fotos que você manda vão pro varal do Polo Norte, e o Papai Noel comenta cada uma pela legenda que você escrever.</p>
+    <div class="polaroides">
+      <figure><img src="img/exemplo-praia.jpg" alt="Foto de exemplo na praia" loading="lazy"><figcaption>na praia</figcaption></figure>
+      <figure><img src="img/exemplo-cachorro.jpg" alt="Foto de exemplo com o cachorro" loading="lazy"><figcaption>com o Thor</figcaption></figure>
+      <figure><img src="img/exemplo-escola.jpg" alt="Foto de exemplo na escola" loading="lazy"><figcaption>1º dia de aula</figcaption></figure>
+    </div>
+    <p class="nota">Fotos de exemplo, criança fictícia.</p>
+  </section>
+
+  <section class="pagina">
+    <h2>O que está escrito pra ele</h2>
+    <ul class="indice">
+      <li><img src="img/cena-noel.jpg" alt="" loading="lazy"><div><b>O nome e a idade</b><span>falados pelo Papai Noel, olhando pra ele.</span></div></li>
+      <li><img src="img/cena-varal.jpg" alt="" loading="lazy"><div><b>O varal de fotos</b><span>com um comentário em cada uma.</span></div></li>
+      <li><img src="img/cena-relatorio.jpg" alt="" loading="lazy"><div><b>O Relatório dos Duendes</b><span>com o que ele conquistou no ano.</span></div></li>
+      <li><img src="img/cena-carta.jpg" alt="" loading="lazy"><div><b>A carta da família</b><span>lida em voz alta.</span></div></li>
+    </ul>
+  </section>
+
+  <section class="pagina preco">
+    <h2>O vídeo completo</h2>
+    <div class="valor"><small>R$</small> 14,90</div>
+    <p>Uma vez, no Pix. Sem assinatura. Fica pronto em poucos minutos.</p>
+    <div class="selo">
+      <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="20" cy="17" r="11"/><path d="M14 26l-3 10 9-4 9 4-3-10"/><path d="M15 17l3.5 3.5L26 13"/></svg>
+      <div><b>Garantia do Trenó.</b> Não emocionou? Você pede o dinheiro de volta em até 7 dias.</div>
+    </div>
+    <a class="btn" href="#criar" data-ir-criar>Fazer o vídeo do meu filho</a>
+  </section>
+
+  <section class="criar" id="criar">
+    <div class="pagina">
+      <form class="criador" id="form" novalidate>
+      <div class="barra"><i id="barra"></i></div>
+
+      <fieldset data-passo="1" style="border:0;padding:0;margin:0">
+        <label for="nome">Nome da criança <small>(como o Papai Noel vai chamar)</small></label>
+        <input id="nome" name="nome" autocomplete="off" maxlength="40" placeholder="Ex.: Miguel">
+        <div class="duas">
+          <div><label for="idade">Idade</label><input id="idade" name="idade" type="number" inputmode="numeric" min="1" max="14" placeholder="Ex.: 5"></div>
+          <div><label>Menino ou menina?</label><div class="escolha"><label><input type="radio" name="genero" value="menino"><span>Menino</span></label><label><input type="radio" name="genero" value="menina"><span>Menina</span></label></div></div>
+        </div>
+      </fieldset>
+
+      <fieldset data-passo="2" hidden style="border:0;padding:0;margin:0">
+        <label>Uma foto da criança <small>(pode mandar até 5)</small></label>
+        <div class="fotos" id="fotos"></div>
+        <label class="addfoto" for="arquivo" id="addfoto">+ Escolher foto</label>
+        <input id="arquivo" type="file" accept="image/*" multiple hidden>
+        <p class="mini">Legenda é opcional. Se escrever, o Papai Noel fala ela: "na praia com o papai". As fotos são apagadas em 30 dias.</p>
+      </fieldset>
+
+      <div class="aviso" id="erro" hidden></div>
+      <div class="nav">
+        <button type="button" class="voltar" id="voltar" hidden>Voltar</button>
+        <button type="submit" class="btn" id="seguir">Continuar</button>
+      </div>
+    </form>
+
+    <div class="criador" id="pedido" hidden>
+      <h2 id="ptitulo">Preparando a prévia</h2>
+      <div class="espera" id="pespera"><div class="giro"></div><span id="ptexto">O Papai Noel está escrevendo…</span></div>
+      <div class="video" id="pvideo" hidden><video controls playsinline></video></div>
+      <div id="oferta" hidden>
+        <p style="margin-top:16px"><b>Gostou?</b> No vídeo completo o Papai Noel mostra todas as fotos no varal, lê o relatório dos duendes, fala do presente e lê a carta da família.</p>
+        <label for="conquista">O que a criança conquistou este ano?</label>
+        <input id="conquista" maxlength="160" placeholder="Ex.: aprendeu a andar de bicicleta sozinho">
+        <label for="presente">O presente que ela pediu <small>(opcional)</small></label>
+        <input id="presente" maxlength="80" placeholder="Ex.: um caminhão de bombeiro">
+        <label for="recado">Recado da família <small>(opcional)</small></label>
+        <textarea id="recado" maxlength="300" placeholder="Ex.: que você continue sendo esse menino carinhoso, que divide os brinquedos com a irmã."></textarea>
+        <label class="extra"><input type="checkbox" value="ligacao" data-extra><span><b>Ligação do Papai Noel · + R$ <span data-preco="ligacao"></span></b>Ele "liga" na véspera de Natal e fala com a criança pelo nome. Um áudio pra tocar no viva-voz.</span></label>
+        <label class="extra"><input type="checkbox" value="certificado" data-extra><span><b>Certificado de Criança Bem-Comportada · + R$ <span data-preco="certificado"></span></b>Pra imprimir, com o nome e a conquista do ano, assinado pelo Papai Noel.</span></label>
+        <label for="cnome">Seu nome completo</label><input id="cnome" autocomplete="name" maxlength="120">
+        <div class="duas">
+          <div><label for="cpf">CPF <small>(pro Pix)</small></label><input id="cpf" inputmode="numeric" autocomplete="off" maxlength="14" placeholder="000.000.000-00"></div>
+          <div><label for="zap">WhatsApp <small>(opcional)</small></label><input id="zap" inputmode="tel" autocomplete="tel" maxlength="16" placeholder="(11) 99999-9999"></div>
+        </div>
+        <label for="email">Seu e-mail <small>(opcional, pra guardar o link)</small></label>
+        <input id="email" type="email" autocomplete="email" maxlength="120" placeholder="voce@email.com">
+        <button class="btn" id="pagar" style="margin-top:16px">Liberar por R$ <span id="total"></span> no Pix</button>
+        <p class="mini">7 dias de garantia: não emocionou, devolvemos.</p>
+      </div>
+      <div id="pix" hidden style="text-align:center">
+        <p style="margin-top:14px"><b>Pague o Pix de R$ <span id="pvalor"></span></b><br>O vídeo libera sozinho assim que o pagamento cair.</p>
+        <img class="qr" id="pqr" alt="QR code do Pix">
+        <button class="btn ouro" id="copiar">Copiar código Pix</button>
+        <div class="copia" id="pemv" style="margin-top:10px"></div>
+        <div class="espera"><div class="giro"></div><span>Esperando o pagamento…</span></div>
+      </div>
+      <div id="entrega" hidden>
+        <p class="ok" id="eok">Pagamento confirmado!</p>
+        <div class="espera" id="eespera"><div class="giro"></div><span>Montando o vídeo completo. Fica pronto em poucos minutos.</span></div>
+        <div id="eprontos" hidden>
+          <a class="btn" id="baixar" download>Baixar o vídeo</a>
+          <a class="btn ouro" id="zapshare" style="margin-top:12px" target="_blank" rel="noopener">Mandar no WhatsApp</a>
+          <div id="extraslinks" style="margin-top:14px"></div>
+          <p class="mini">Guarde este link: o vídeo fica aqui.</p>
+          <a class="btn ouro" href="./" style="margin-top:16px">Fazer pra outra criança</a>
+        </div>
+      </div>
+
+    </div>
+
+    </div>
+  </section>
+
+  <section class="pagina fecho">
+    <p>Daqui a alguns anos ele vai saber quem é o Papai Noel. Até lá, deixa ele ouvir o próprio nome.</p>
+    <a class="btn ouro" href="#criar" data-ir-criar>Começar agora</a>
+  </section>
+
+  <section class="pagina">
+    <h2>Dúvidas</h2>
+    <details><summary>Pra que idade é?</summary><p>De 1 a 14 anos. Quem mais se encanta tem entre 2 e 9.</p></details>
+    <details><summary>A IA mexe no rosto do meu filho?</summary><p>Não. As fotos aparecem do jeito que você mandou, penduradas no varal.</p></details>
+    <details><summary>Dá pra ver na TV e mandar pros avós?</summary><p>Dá. Você baixa o vídeo, manda no WhatsApp ou abre o link na TV.</p></details>
+    <details><summary>E as fotos que eu mandar?</summary><p>São usadas só no seu vídeo e apagadas em 30 dias.</p></details>
+  </section>
+</main>
+<footer>
+  Senhor Noel · vídeos personalizados do Papai Noel<br>
+  Trilha: "music box loop 26" de klankbeeld (freesound.org), CC BY 4.0 · Este site não é afiliado à Meta.
+</footer>
+<script src="neve.js" defer></script>
+<script>window.SN_API="https://senhornoel.72-61-134-210.nip.io"</script>
+<script src="app.js" defer></script>
+</body>
+</html>

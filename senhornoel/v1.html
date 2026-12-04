@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="pt-BR" data-variante="v1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Senhor Noel · o presente de Natal que seu filho vai lembrar</title>
+<meta name="description" content="Um vídeo do Papai Noel que chama seu filho pelo nome e mostra as fotos dele no varal do Polo Norte. Você assiste a prévia antes de pagar.">
+<meta property="og:title" content="O presente de Natal que seu filho vai lembrar quando crescer">
+<meta property="og:description" content="O Papai Noel chama ele pelo nome e mostra as fotos dele no varal do Polo Norte. Prévia grátis antes de pagar.">
+<meta property="og:image" content="https://thallisribeiro.com.br/senhornoel/img/cena-varal.jpg">
+<meta name="theme-color" content="#0B1530">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Nunito:wght@400;600;800;900&family=Great+Vibes&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/sala-tv.jpg">
+<link rel="stylesheet" href="criador.css">
+<style>
+/* v1 · Especial de Natal na TV. A página é a sala na noite de 24: a TV de madeira passa o exemplo e cada parte é um bloco do especial. */
+:root{
+  --noite:#0B1530; --noite2:#14244C; --lampada:#F4B860; --lampada2:#FFD99A; --creme:#FFF4E0; --creme2:#E9DCC4;
+  --treno:#D8342A; --treno-escuro:#8E1A13; --madeira:#5A341C;
+  --tit:"Shrikhand",Georgia,serif; --corpo:"Nunito",system-ui,sans-serif; --mao:"Great Vibes",cursive;
+  --c-fundo:#16244A; --c-tinta:#FFF4E0; --c-suave:#C8C0B4; --c-linha:#34466F; --c-campo:#FFF8EC; --c-campo-tinta:#22160F; --c-campo-suave:#8C7765;
+  --c-acao:var(--treno); --c-acao-escura:var(--treno-escuro); --c-destaque:var(--lampada); --c-destaque-escura:#B9802B;
+  --c-titulo:var(--tit); --c-corpo:var(--corpo); --c-raio:18px;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--noite)}
+body{margin:0;background:var(--noite);color:var(--creme);font:17px/1.55 var(--corpo);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--lampada);color:var(--noite)}
+img,video{max-width:100%;display:block}
+a{color:var(--lampada2);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--lampada);outline-offset:3px;border-radius:6px}
+.coluna{max-width:520px;margin:0 auto;padding-inline:18px}
+h1,h2,h3{font-family:var(--tit);font-weight:400;line-height:1.08;margin:0;text-wrap:balance;letter-spacing:-.01em}
+p{margin:0 0 12px}
+#neve{position:fixed;inset:0;pointer-events:none;z-index:0}
+main,header,footer{position:relative;z-index:1}
+
+/* ---------- abertura: a sala ---------- */
+.sala{position:relative;max-width:520px;margin:0 auto;aspect-ratio:768/1376;max-height:none;background:url(img/sala-tv.jpg) center/cover no-repeat}
+.sala::after{content:"";position:absolute;inset:auto 0 0 0;height:46%;background:linear-gradient(to top,var(--noite) 18%,color-mix(in srgb,var(--noite) 70%,transparent) 55%,transparent);pointer-events:none}
+.sala h1{position:absolute;top:5.5%;left:7%;right:7%;font-size:clamp(1.7rem,7.6vw,2.35rem);text-align:center;color:var(--creme);text-shadow:0 3px 18px rgba(5,10,30,.85)}
+.marca{position:absolute;top:1.6%;left:0;right:0;text-align:center;font:400 1.5rem var(--mao);color:var(--lampada2);text-shadow:0 2px 10px rgba(0,0,0,.6)}
+/* a tela da TV: medida na imagem (x 32,6%, y 42,5%, 31,3% × 13,2%) */
+.tela{position:absolute;left:32.6%;top:42.5%;width:31.3%;height:13.2%;border:0;padding:0;border-radius:18%/26%;overflow:hidden;cursor:pointer;background:#0b0f14;
+  box-shadow:inset 0 0 18px rgba(0,0,0,.9);isolation:isolate}
+.tela video{width:100%;height:100%;object-fit:cover;object-position:50% 22%;filter:saturate(1.1) contrast(1.05)}
+.tela::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 40%,transparent 55%,rgba(0,0,0,.55)),linear-gradient(rgba(255,255,255,.07) 50%,transparent 50%);background-size:100% 100%,100% 3px;mix-blend-mode:multiply;z-index:1}
+.tela .brilho{position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.18),transparent 40%);z-index:2}
+.tela-dica{position:absolute;left:28%;right:28%;top:56.6%;text-align:center;font:800 .72rem/1.2 var(--corpo);color:var(--lampada2);letter-spacing:.02em;text-shadow:0 1px 6px #000;display:flex;align-items:center;justify-content:center;gap:5px}
+.tela-dica svg{width:12px;height:12px;flex:0 0 auto}
+.comeco{position:absolute;left:0;right:0;bottom:3%;padding-inline:18px;z-index:2}
+.comeco label{display:block;font:400 1.35rem var(--tit);color:var(--creme);text-align:center;margin-bottom:10px}
+.comeco .linha{display:grid;gap:10px}
+.comeco input{width:100%;font:800 1.15rem var(--corpo);padding:16px 18px;border-radius:14px;border:2px solid color-mix(in srgb,var(--lampada) 60%,transparent);background:rgba(255,248,236,.97);color:#22160F;text-align:center}
+.comeco input::placeholder{color:#8C7765;font-weight:600}
+.comeco input:focus{outline:3px solid var(--lampada);outline-offset:2px;border-color:var(--lampada)}
+.comeco .mini{color:var(--creme2)}
+
+/* ---------- blocos do especial ---------- */
+.bloco{padding-block:56px 8px}
+.bloco h2{font-size:clamp(1.6rem,6.6vw,2.1rem);color:var(--creme)}
+.bloco .txt{color:var(--creme2);max-width:34em}
+.armario{display:grid;gap:14px}
+.armario p{font:400 clamp(1.45rem,6.2vw,1.9rem)/1.18 var(--tit);margin:0}
+.armario .apagado{color:#A9B1C9}
+.armario .aceso{color:var(--lampada2)}
+.varal{margin:22px -18px 0;position:relative;aspect-ratio:16/10;background:url(img/varal-noite.jpg) center/cover;overflow:hidden}
+.varal .fio{position:absolute;left:0;right:0;top:30%;height:2px;background:color-mix(in srgb,var(--creme) 75%,transparent);}
+.varal figure{position:absolute;top:30%;margin:0;width:29%;background:#fffdf7;padding:5% 4% 3%;border-radius:2px;box-shadow:0 10px 22px rgba(0,0,0,.45);transform-origin:50% 0;animation:balanco 5s ease-in-out infinite}
+.varal figure:nth-child(2){left:4%;rotate:-4deg}
+.varal figure:nth-child(3){left:36%;rotate:2.5deg;animation-delay:-1.6s}
+.varal figure:nth-child(4){left:68%;rotate:-2deg;animation-delay:-3.1s}
+.varal figure::before{content:"";position:absolute;top:-9%;left:44%;width:12%;height:16%;background:#B9855A;border-radius:2px}
+.varal img{width:100%;aspect-ratio:1;object-fit:cover}
+.varal figcaption{font:400 clamp(.62rem,2.6vw,.85rem)/1.2 "Great Vibes",cursive;color:#3a2a20;text-align:center;margin-top:5%;font-size:clamp(.85rem,3.4vw,1.1rem)}
+@keyframes balanco{0%,100%{transform:rotate(-1.2deg)}50%{transform:rotate(1.2deg)}}
+.rotulo-ex{font-size:.75rem;color:var(--creme2);opacity:.8;margin-top:8px;text-align:right}
+.programacao{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:18px;margin:20px -18px 0;padding:4px 18px 14px;scrollbar-width:thin;scrollbar-color:var(--lampada) transparent}
+.programacao figure{flex:0 0 62%;scroll-snap-align:start;margin:0}
+.programacao .tv{border-radius:14%/10%;overflow:hidden;border:5px solid var(--madeira);box-shadow:0 0 0 2px #2b170b,0 12px 26px rgba(0,0,0,.5);aspect-ratio:3/4;background:#000}
+.programacao img{width:100%;height:100%;object-fit:cover}
+.programacao figcaption{font-weight:800;margin-top:10px;color:var(--creme)}
+.programacao figcaption span{display:block;font-weight:400;color:var(--creme2);font-size:.92rem}
+.preco{margin-top:6px;border-radius:20px;padding:26px 22px;background:linear-gradient(180deg,#1C2F5E,#13234A);border:1px solid color-mix(in srgb,var(--lampada) 35%,transparent);text-align:center}
+.preco .valor{font:400 3.4rem/1 var(--tit);color:var(--lampada2);margin:8px 0 4px}
+.preco .valor small{font-size:1.3rem}
+.preco .det{color:var(--creme2);font-size:.95rem}
+.treno{display:flex;gap:12px;align-items:flex-start;text-align:left;margin:18px 0 20px;padding:14px;border-radius:14px;background:rgba(255,244,224,.06)}
+.treno svg{width:34px;height:34px;flex:0 0 auto;color:var(--lampada)}
+.treno b{color:var(--creme)}
+.criar{padding-block:56px 10px;scroll-margin-top:10px}
+.fecho{padding-block:64px 30px;text-align:center}
+.fecho p{font:400 clamp(1.5rem,6.4vw,2rem)/1.2 var(--tit);color:var(--creme);max-width:16em;margin:0 auto 22px}
+.fecho p em{font-style:normal;color:var(--lampada2)}
+.duvidas{padding-block:30px 20px}
+.duvidas h2{font-size:1.5rem;margin-bottom:12px}
+details{border-bottom:1px solid rgba(255,244,224,.14);padding:14px 2px}
+summary{font-weight:800;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px;color:var(--creme)}
+summary::after{content:"+";color:var(--lampada);font-size:1.3rem;line-height:1}
+details[open] summary::after{content:"–"}
+details p{margin:10px 0 0;color:var(--creme2)}
+footer{padding-block:30px 40px;text-align:center;font-size:.8rem;color:#9AA4C4}
+@media (min-width:700px){.sala{border-radius:0 0 26px 26px;overflow:hidden}body{background:linear-gradient(rgba(11,21,48,.88),rgba(11,21,48,.94)),url(img/sala-tv.jpg) center/cover fixed}}
+@media (prefers-reduced-motion:reduce){.varal figure{animation:none}html{scroll-behavior:auto}}
+</style>
+<script>
+  window.PIXEL='1695212241950147';
+  if(window.PIXEL&&/^\d+$/.test(window.PIXEL)){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',window.PIXEL);fbq('track','PageView')}
+  window.evento=function(n,d){try{window.fbq&&fbq('track',n,Object.assign({variante:'v1'},d||{}))}catch(e){}};
+</script>
+</head>
+<body>
+<canvas id="neve" aria-hidden="true"></canvas>
+<header>
+  <div class="sala">
+    <div class="marca">Senhor Noel</div>
+    <h1>O presente de Natal que seu filho vai lembrar quando crescer</h1>
+    <button class="tela" id="tela" type="button" aria-label="Assistir o exemplo com som">
+      <video src="exemplo.mp4" poster="img/cena-noel.jpg" muted loop playsinline autoplay preload="metadata"></video>
+      <span class="brilho"></span>
+    </button>
+    <div class="tela-dica" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M3 1.5v9l7.5-4.5z" fill="currentColor"/></svg>Toque na TV pra ouvir</div>
+    <form class="comeco" id="comeco" novalidate>
+      <label for="nomeRapido">Qual o nome do seu filho?</label>
+      <div class="linha">
+        <input id="nomeRapido" maxlength="40" autocomplete="off" placeholder="Ex.: Miguel" enterkeyhint="go">
+        <button class="btn" type="submit">Ver a prévia grátis</button>
+      </div>
+      <p class="mini">O Papai Noel chama ele pelo nome, num vídeo. Leva 2 minutos e você só paga se gostar.</p>
+    </form>
+  </div>
+</header>
+
+<main class="coluna">
+  <section class="bloco armario" aria-label="Por que um vídeo">
+    <p class="apagado">Em janeiro, o brinquedo já foi pro fundo do armário.</p>
+    <p class="aceso">O dia em que o Papai Noel falou o nome dele, não vai pra lugar nenhum.</p>
+  </section>
+
+  <section class="bloco">
+    <h2>As fotos dele, do jeito que são</h2>
+    <p class="txt">A IA não mexe no rosto do seu filho. As fotos que você manda vão pro varal do Polo Norte, e o Papai Noel comenta cada uma.</p>
+    <div class="varal" role="img" aria-label="Três fotos de exemplo penduradas num varal no Polo Norte">
+      <span class="fio"></span>
+      <figure><img src="img/exemplo-praia.jpg" alt="" loading="lazy"><figcaption>na praia com o papai</figcaption></figure>
+      <figure><img src="img/exemplo-cachorro.jpg" alt="" loading="lazy"><figcaption>com o Thor</figcaption></figure>
+      <figure><img src="img/exemplo-escola.jpg" alt="" loading="lazy"><figcaption>primeiro dia de aula</figcaption></figure>
+    </div>
+    <p class="rotulo-ex">Fotos de exemplo, criança fictícia.</p>
+  </section>
+
+  <section class="bloco">
+    <h2>Um vídeo só dele</h2>
+    <div class="programacao" tabindex="0" aria-label="Cenas do vídeo, arraste pro lado">
+      <figure><div class="tv"><img src="img/cena-noel.jpg" alt="Papai Noel falando" loading="lazy"></div><figcaption>O Papai Noel chama pelo nome<span>e fala a idade dele.</span></figcaption></figure>
+      <figure><div class="tv"><img src="img/cena-relatorio.jpg" alt="Relatório dos Duendes" loading="lazy"></div><figcaption>O Relatório dos Duendes<span>com o que ele conquistou no ano.</span></figcaption></figure>
+      <figure><div class="tv"><img src="img/cena-presente.jpg" alt="Presente com o nome na etiqueta" loading="lazy"></div><figcaption>O presente com o nome dele<span>e o pedido anotado.</span></figcaption></figure>
+      <figure><div class="tv"><img src="img/cena-carta.jpg" alt="Carta da família" loading="lazy"></div><figcaption>A carta da família<span>lida pelo Papai Noel.</span></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="bloco">
+    <div class="preco">
+      <div>O vídeo completo</div>
+      <div class="valor"><small>R$</small> 14,90</div>
+      <div class="det">Uma vez, no Pix. Sem assinatura. Fica pronto em poucos minutos.</div>
+      <div class="treno">
+        <svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22h22a5 5 0 0 0 5-5"/><path d="M8 22v-7h14l3 7"/><path d="M4 26c2 2 20 2 24 0"/><path d="M12 15V9l5 3"/></svg>
+        <div><b>Garantia do Trenó.</b> Não emocionou? Você pede o dinheiro de volta em até 7 dias.</div>
+      </div>
+      <a class="btn" href="#criar" data-ir-criar>Fazer o vídeo do meu filho</a>
+    </div>
+  </section>
+
+  <section class="criar" id="criar">
+    <form class="criador" id="form" novalidate>
+      <div class="barra"><i id="barra"></i></div>
+
+      <fieldset data-passo="1" style="border:0;padding:0;margin:0">
+        <label for="nome">Nome da criança <small>(como o Papai Noel vai chamar)</small></label>
+        <input id="nome" name="nome" autocomplete="off" maxlength="40" placeholder="Ex.: Miguel">
+        <div class="duas">
+          <div><label for="idade">Idade</label><input id="idade" name="idade" type="number" inputmode="numeric" min="1" max="14" placeholder="Ex.: 5"></div>
+          <div><label>Menino ou menina?</label><div class="escolha"><label><input type="radio" name="genero" value="menino"><span>Menino</span></label><label><input type="radio" name="genero" value="menina"><span>Menina</span></label></div></div>
+        </div>
+      </fieldset>
+
+      <fieldset data-passo="2" hidden style="border:0;padding:0;margin:0">
+        <label>Uma foto da criança <small>(pode mandar até 5)</small></label>
+        <div class="fotos" id="fotos"></div>
+        <label class="addfoto" for="arquivo" id="addfoto">+ Escolher foto</label>
+        <input id="arquivo" type="file" accept="image/*" multiple hidden>
+        <p class="mini">Legenda é opcional. Se escrever, o Papai Noel fala ela: "na praia com o papai". As fotos são apagadas em 30 dias.</p>
+      </fieldset>
+
+      <div class="aviso" id="erro" hidden></div>
+      <div class="nav">
+        <button type="button" class="voltar" id="voltar" hidden>Voltar</button>
+        <button type="submit" class="btn" id="seguir">Continuar</button>
+      </div>
+    </form>
+
+    <div class="criador" id="pedido" hidden>
+      <h2 id="ptitulo">Preparando a prévia</h2>
+      <div class="espera" id="pespera"><div class="giro"></div><span id="ptexto">O Papai Noel está escrevendo…</span></div>
+      <div class="video" id="pvideo" hidden><video controls playsinline></video></div>
+      <div id="oferta" hidden>
+        <p style="margin-top:16px"><b>Gostou?</b> No vídeo completo o Papai Noel mostra todas as fotos no varal, lê o relatório dos duendes, fala do presente e lê a carta da família.</p>
+        <label for="conquista">O que a criança conquistou este ano?</label>
+        <input id="conquista" maxlength="160" placeholder="Ex.: aprendeu a andar de bicicleta sozinho">
+        <label for="presente">O presente que ela pediu <small>(opcional)</small></label>
+        <input id="presente" maxlength="80" placeholder="Ex.: um caminhão de bombeiro">
+        <label for="recado">Recado da família <small>(opcional)</small></label>
+        <textarea id="recado" maxlength="300" placeholder="Ex.: que você continue sendo esse menino carinhoso, que divide os brinquedos com a irmã."></textarea>
+        <label class="extra"><input type="checkbox" value="ligacao" data-extra><span><b>Ligação do Papai Noel · + R$ <span data-preco="ligacao"></span></b>Ele "liga" na véspera de Natal e fala com a criança pelo nome. Um áudio pra tocar no viva-voz.</span></label>
+        <label class="extra"><input type="checkbox" value="certificado" data-extra><span><b>Certificado de Criança Bem-Comportada · + R$ <span data-preco="certificado"></span></b>Pra imprimir, com o nome e a conquista do ano, assinado pelo Papai Noel.</span></label>
+        <label for="cnome">Seu nome completo</label><input id="cnome" autocomplete="name" maxlength="120">
+        <div class="duas">
+          <div><label for="cpf">CPF <small>(pro Pix)</small></label><input id="cpf" inputmode="numeric" autocomplete="off" maxlength="14" placeholder="000.000.000-00"></div>
+          <div><label for="zap">WhatsApp <small>(opcional)</small></label><input id="zap" inputmode="tel" autocomplete="tel" maxlength="16" placeholder="(11) 99999-9999"></div>
+        </div>
+        <label for="email">Seu e-mail <small>(opcional, pra guardar o link)</small></label>
+        <input id="email" type="email" autocomplete="email" maxlength="120" placeholder="voce@email.com">
+        <button class="btn" id="pagar" style="margin-top:16px">Liberar por R$ <span id="total"></span> no Pix</button>
+        <p class="mini">7 dias de garantia: não emocionou, devolvemos.</p>
+      </div>
+      <div id="pix" hidden style="text-align:center">
+        <p style="margin-top:14px"><b>Pague o Pix de R$ <span id="pvalor"></span></b><br>O vídeo libera sozinho assim que o pagamento cair.</p>
+        <img class="qr" id="pqr" alt="QR code do Pix">
+        <button class="btn ouro" id="copiar">Copiar código Pix</button>
+        <div class="copia" id="pemv" style="margin-top:10px"></div>
+        <div class="espera"><div class="giro"></div><span>Esperando o pagamento…</span></div>
+      </div>
+      <div id="entrega" hidden>
+        <p class="ok" id="eok">Pagamento confirmado!</p>
+        <div class="espera" id="eespera"><div class="giro"></div><span>Montando o vídeo completo. Fica pronto em poucos minutos.</span></div>
+        <div id="eprontos" hidden>
+          <a class="btn" id="baixar" download>Baixar o vídeo</a>
+          <a class="btn ouro" id="zapshare" style="margin-top:12px" target="_blank" rel="noopener">Mandar no WhatsApp</a>
+          <div id="extraslinks" style="margin-top:14px"></div>
+          <p class="mini">Guarde este link: o vídeo fica aqui.</p>
+          <a class="btn ouro" href="./" style="margin-top:16px">Fazer pra outra criança</a>
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+  <section class="fecho">
+    <p>Daqui a alguns anos ele vai saber quem é o Papai Noel. <em>Até lá, deixa ele ouvir o próprio nome.</em></p>
+    <a class="btn ouro" href="#criar" data-ir-criar>Começar agora</a>
+  </section>
+
+  <section class="duvidas">
+    <h2>Dúvidas</h2>
+    <details><summary>Pra que idade é?</summary><p>De 1 a 14 anos. Quem mais se encanta tem entre 2 e 9.</p></details>
+    <details><summary>A IA mexe no rosto do meu filho?</summary><p>Não. As fotos aparecem do jeito que você mandou, penduradas no varal.</p></details>
+    <details><summary>Dá pra ver na TV e mandar pros avós?</summary><p>Dá. Você baixa o vídeo, manda no WhatsApp ou abre o link na TV.</p></details>
+    <details><summary>E as fotos que eu mandar?</summary><p>São usadas só no seu vídeo e apagadas em 30 dias.</p></details>
+  </section>
+</main>
+<footer>
+  Senhor Noel · vídeos personalizados do Papai Noel<br>
+  Trilha: "music box loop 26" de klankbeeld (freesound.org), CC BY 4.0 · Este site não é afiliado à Meta.
+</footer>
+<script src="neve.js" defer></script>
+<script>window.SN_API="https://senhornoel.72-61-134-210.nip.io"</script>
+<script src="app.js" defer></script>
+</body>
+</html>
