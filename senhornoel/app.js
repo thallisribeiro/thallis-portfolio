@@ -182,6 +182,8 @@
   };
   $('#cpf').addEventListener('input', (e) => { const d = e.target.value.replace(/\D/g, '').slice(0, 11); e.target.value = d.replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d{1,2})$/, '$1-$2'); });
 
+  // página fora do servidor: avisa a visita uma vez por sessão, pra contar o teste A/B/C por versão
+  if (API && variante && !params.get('p')) { let ja = false; try { ja = sessionStorage.getItem('sn_visita'); sessionStorage.setItem('sn_visita', '1'); } catch (x) {} if (!ja) fetch(`${API}/api/visita?v=${variante}`, { method: 'POST' }).catch(() => {}); }
   if (params.get('p') && params.get('t')) abrirPedido(params.get('p'), params.get('t'));
   else irPasso(1);
 })();
