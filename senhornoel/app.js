@@ -1,4 +1,5 @@
-// Senhor Noel: 2 passos (nome/idade, foto) → prévia → o resto do pedido junto do Pix → entrega. Sem biblioteca.
+// Senhor Noel: 3 passos (nome/idade, fotos, o que o Papai Noel fala) → checkout em folha (Pix) → vídeo gravado depois do
+// pagamento → entrega. Sem prévia desde 04/12 (Thallis: os concorrentes não têm). Sem biblioteca.
 // SN_API: endereço do servidor quando a página está em outro domínio (thallisribeiro.com.br/senhornoel); vazio = mesmo domínio.
 (function () {
   const $ = (s) => document.querySelector(s);
@@ -12,9 +13,9 @@
   function irPasso(n) {
     passo = n;
     passos.forEach((f) => (f.hidden = Number(f.dataset.passo) !== n));
-    $('#barra').style.transform = `scaleX(${n / 2})`;
+    $('#barra').style.transform = `scaleX(${n / 3})`;
     $('#voltar').hidden = n === 1;
-    $('#seguir').textContent = n === 2 ? 'Ver a prévia grátis' : 'Continuar';
+    $('#seguir').textContent = n === 3 ? 'Fazer o vídeo do Papai Noel' : 'Continuar';
     mostrarErro('');
   }
   document.querySelectorAll('[data-ir-criar]').forEach((a) => a.addEventListener('click', () => { evento('ViewContent'); setTimeout(() => $('#nome')?.focus({ preventScroll: true }), 500); }));
@@ -84,31 +85,43 @@
       if (!Number.isInteger(idade) || idade < 1 || idade > 14) return 'A idade vai de 1 a 14 anos.';
       if (!form.querySelector('[name=genero]:checked')) return 'Marque se é menino ou menina.';
     }
-    if (n === 2) {
-      if (!fotos.length) return 'Escolha 1 foto da criança.';
-    }
+    if (n === 2 && !fotos.length) return 'Escolha pelo menos 1 foto da criança.';
+    if (n === 3 && $('#conquista').value.trim().length < 3) return 'Conte uma coisa que a criança conquistou este ano: o Papai Noel lê no vídeo.';
     return '';
   }
   $('#voltar').onclick = () => irPasso(passo - 1);
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const m = validar(passo); if (m) return mostrarErro(m);
-    if (passo < 2) return irPasso(passo + 1);
-    const b = $('#seguir'); b.disabled = true; b.textContent = 'Enviando…';
+    if (passo < 3) return irPasso(passo + 1);
+    const b = $('#seguir'); b.disabled = true; b.textContent = 'Enviando as fotos…';
     try {
       const r = await fetch(`${API}/api/pedidos?o=${encodeURIComponent(origem)}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({
-        crianca: { nome: $('#nome').value, idade: Number($('#idade').value), genero: form.querySelector('[name=genero]:checked').value },
-        fotos: fotos.map((f) => ({ dados: f.dados, legenda: f.legenda })), variante }) });
+        crianca: { nome: $('#nome').value, idade: Number($('#idade').value), genero: form.querySelector('[name=genero]:checked').value,
+          conquista: $('#conquista').value, presente: $('#presente').value, recado: $('#recado').value, melhorar: $('#melhorar').value,
+          cidade: $('#cidade').value, cenario: (document.querySelector('[name=cenario]:checked') || {}).value },
+        fotos: fotos.map((f) => ({ dados: f.dados, legenda: f.legenda })), variante, previa: false }) });
       const j = await r.json();
       if (!r.ok) throw new Error(j.erro || 'Não deu certo. Tente de novo.');
       evento('Lead');
       history.replaceState(null, '', `${location.pathname}?p=${j.id}&t=${encodeURIComponent(j.t)}#criar`);
-      abrirPedido(j.id, j.t);
-    } catch (x) { mostrarErro(x.message); } finally { b.disabled = false; b.textContent = 'Ver a prévia grátis'; }
+      abrirPedido(j.id, j.t, true);
+    } catch (x) { mostrarErro(x.message); } finally { b.disabled = false; b.textContent = 'Fazer o vídeo do Papai Noel'; }
   });
 
+  // ---------- folha do checkout ----------
+  function abrirFolha() {
+    $('#folha').hidden = false; $('#folhafundo').hidden = false; document.body.classList.add('folha-aberta');
+    let ja = false; try { ja = sessionStorage.getItem(`ic-${pid}`); sessionStorage.setItem(`ic-${pid}`, '1'); } catch (x) {}
+    if (!ja) evento('InitiateCheckout', { value: totalAtual(), currency: 'BRL' });
+    setTimeout(() => (estado && estado.pix ? $('#copiar') : $('#cnome')).focus({ preventScroll: true }), 350);
+  }
+  function fecharFolha() { $('#folha').hidden = true; $('#folhafundo').hidden = true; document.body.classList.remove('folha-aberta'); }
+  $('#fechar').onclick = fecharFolha; $('#folhafundo').onclick = fecharFolha; $('#reabrir').onclick = abrirFolha;
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('#folha').hidden) fecharFolha(); });
+
   // ---------- pedido ----------
-  let pid, ptok, viuPrevia = false;
+  let pid, ptok;
   const brl = (v) => Number(v).toFixed(2).replace('.', ',');
   function totalAtual() {
     if (!estado) return 0;
@@ -121,32 +134,28 @@
       const r = await fetch(`${API}/api/pedidos/${pid}?t=${encodeURIComponent(ptok)}`); const j = await r.json();
       if (!r.ok) throw new Error(j.erro);
       estado = j; pintar();
-    } catch (x) { $('#ptexto').textContent = x.message || 'Sem conexão. Tentando de novo…'; }
+    } catch (x) { /* sem conexão: tenta de novo no próximo ciclo */ }
   }
   function pintar() {
     const e = estado;
     document.querySelectorAll('[data-preco]').forEach((s) => (s.textContent = brl(e.precos[s.dataset.preco])));
-    $('#ptitulo').textContent = e.pago ? `O vídeo de ${e.nome}` : `A prévia de ${e.nome}`;
-    if (!e.previa && !e.pago) {
-      $('#ptexto').textContent = e.fila > 1 ? `Tem ${e.fila - 1} pedido(s) na frente. O Papai Noel já vai escrever o seu…` : 'O Papai Noel está escrevendo o nome no livro…';
-      return;
-    }
-    $('#pespera').hidden = true;
-    const v = $('#pvideo video'), url = e.pago && e.video ? API + e.video : API + e.previa;
-    if (url && !v.src.endsWith(url)) { v.src = url; $('#pvideo').hidden = false; }
+    document.querySelectorAll('[data-nome]').forEach((s) => (s.textContent = e.nome));
+    $('#ptitulo').textContent = `O vídeo de ${e.nome}`;
     if (!e.pago) {
-      if (!viuPrevia) { viuPrevia = true; evento('ViewContent', { content_name: 'previa' }); }
+      $('#falta').hidden = false; $('#entrega').hidden = true;
       if (e.pix) {
         $('#oferta').hidden = true; $('#pix').hidden = false;
         $('#pvalor').textContent = brl(e.pix.valor); $('#pqr').src = e.pix.qr; $('#pemv').textContent = e.pix.emv;
-      } else { $('#oferta').hidden = false; $('#total').textContent = brl(totalAtual()); }
+      } else { $('#oferta').hidden = false; $('#pix').hidden = true; $('#total').textContent = brl(totalAtual()); }
       return;
     }
     // pago
-    $('#oferta').hidden = true; $('#pix').hidden = true; $('#entrega').hidden = false;
-    if (!sessionStorage.getItem(`comprou-${e.id}`)) { try { sessionStorage.setItem(`comprou-${e.id}`, '1'); } catch (x) {} evento('Purchase', { value: e.valor, currency: 'BRL' }); }
+    fecharFolha(); $('#falta').hidden = true; $('#entrega').hidden = false;
+    let ja = false; try { ja = sessionStorage.getItem(`comprou-${e.id}`); sessionStorage.setItem(`comprou-${e.id}`, '1'); } catch (x) {}
+    if (!ja) evento('Purchase', { value: e.valor, currency: 'BRL' });
     if (e.video) {
       $('#eespera').hidden = true; $('#eprontos').hidden = false;
+      const v = $('#pvideo video'); if (!v.src.endsWith(e.video)) v.src = API + e.video;
       $('#baixar').href = API + e.video; $('#baixar').setAttribute('download', `papai-noel-${e.nome}.mp4`);
       $('#zapshare').href = `https://wa.me/?text=${encodeURIComponent(`Olha o recado que o Papai Noel mandou pra ${e.nome}! ${location.origin}${location.pathname}?p=${e.id}&t=${ptok}`)}`;
       $('#extraslinks').innerHTML = Object.entries(e.extras).map(([k, u]) => (u
@@ -156,34 +165,32 @@
     }
   }
   function parar() { clearInterval(timer); timer = null; }
-  function abrirPedido(id, t) {
+  async function abrirPedido(id, t, folha) {
     pid = id; ptok = t;
     form.hidden = true; $('#pedido').hidden = false;
     $('#criar').scrollIntoView({ behavior: 'smooth' });
-    atualizar(); parar(); timer = setInterval(atualizar, 3000);
+    await atualizar(); parar(); timer = setInterval(atualizar, 3000);
+    if (folha && estado && !estado.pago) abrirFolha();
   }
+  function avisar(m) { $('#ferro').textContent = m; $('#ferro').hidden = !m; }
   $('#pagar').onclick = async () => {
-    if ($('#conquista').value.trim().length < 3) { $('#conquista').focus(); return alertar('Conte uma coisa que a criança conquistou este ano: o Papai Noel lê no vídeo.'); }
-    const b = $('#pagar'); b.disabled = true;
+    const b = $('#pagar'); b.disabled = true; avisar('');
     try {
       const r = await fetch(`${API}/api/pedidos/${pid}/pix?t=${encodeURIComponent(ptok)}`, { method: 'POST', headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ extras: [...document.querySelectorAll('[data-extra]:checked')].map((c) => c.value),
-          crianca: { conquista: $('#conquista').value, presente: $('#presente').value, recado: $('#recado').value, melhorar: $('#melhorar').value,
-            cidade: $('#cidade').value, cenario: (document.querySelector('[name=cenario]:checked') || {}).value }, email: $('#email').value,
+        body: JSON.stringify({ extras: [...document.querySelectorAll('[data-extra]:checked')].map((c) => c.value), email: $('#email').value,
           comprador: { nome: $('#cnome').value, documento: $('#cpf').value, telefone: $('#zap').value } }) });
       const j = await r.json(); if (!r.ok) throw new Error(j.erro);
-      estado = j; evento('InitiateCheckout', { value: j.valor, currency: 'BRL' }); pintar();
-    } catch (x) { alertar(x.message); } finally { b.disabled = false; }
+      estado = j; evento('AddPaymentInfo', { value: j.valor, currency: 'BRL' }); pintar();
+    } catch (x) { avisar(x.message); } finally { b.disabled = false; }
   };
-  function alertar(m) { const a = document.createElement('div'); a.className = 'aviso'; a.textContent = m; $('#oferta').appendChild(a); setTimeout(() => a.remove(), 6000); }
   $('#copiar').onclick = async () => {
-    try { await navigator.clipboard.writeText($('#pemv').textContent); $('#copiar').textContent = 'Código copiado!'; }
+    try { await navigator.clipboard.writeText($('#pemv').textContent); $('#copiar').textContent = 'Código copiado! Cole no app do banco'; }
     catch (x) { const s = getSelection(), r = document.createRange(); r.selectNodeContents($('#pemv')); s.removeAllRanges(); s.addRange(r); $('#copiar').textContent = 'Selecionei o código: copie'; }
   };
   $('#cpf').addEventListener('input', (e) => { const d = e.target.value.replace(/\D/g, '').slice(0, 11); e.target.value = d.replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d{1,2})$/, '$1-$2'); });
 
   // página fora do servidor: avisa a visita uma vez por sessão, pra contar o teste A/B/C por versão
   if (API && variante && !params.get('p')) { let ja = false; try { ja = sessionStorage.getItem('sn_visita'); sessionStorage.setItem('sn_visita', '1'); } catch (x) {} if (!ja) fetch(`${API}/api/visita?v=${variante}`, { method: 'POST' }).catch(() => {}); }
-  if (params.get('p') && params.get('t')) abrirPedido(params.get('p'), params.get('t'));
+  if (params.get('p') && params.get('t')) abrirPedido(params.get('p'), params.get('t'), false);
   else irPasso(1);
 })();

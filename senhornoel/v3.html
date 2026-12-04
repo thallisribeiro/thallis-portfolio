@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Senhor Noel · o presente de Natal que seu filho vai lembrar</title>
-<meta name="description" content="Um vídeo do Papai Noel que chama seu filho pelo nome e mostra as fotos dele no varal do Polo Norte. Você assiste a prévia antes de pagar.">
+<meta name="description" content="Um vídeo do Papai Noel que chama seu filho pelo nome e mostra as fotos dele no varal do Polo Norte. Pronto em poucos minutos, com 7 dias de garantia.">
 <meta property="og:title" content="O presente de Natal que seu filho vai lembrar quando crescer">
-<meta property="og:description" content="O Papai Noel chama ele pelo nome. Prévia grátis antes de pagar.">
+<meta property="og:description" content="O Papai Noel chama ele pelo nome. Pronto em poucos minutos.">
 <meta property="og:image" content="https://thallisribeiro.com.br/senhornoel/img/cena-noel.jpg">
 <meta name="theme-color" content="#B71C1C">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -95,9 +95,9 @@ footer{background:var(--verde2);color:#B9D3C4;font-size:.8rem;text-align:center;
       <label for="nomeRapido">Qual o nome do seu filho?</label>
       <div class="linha">
         <input id="nomeRapido" maxlength="40" autocomplete="off" placeholder="Ex.: Miguel" enterkeyhint="go">
-        <button class="btn" type="submit">Ver a prévia grátis</button>
+        <button class="btn" type="submit">Fazer o vídeo dele</button>
       </div>
-      <p class="mini">Leva 2 minutos. Você só paga se gostar.</p>
+      <p class="mini">R$ 14,90 no Pix, pronto em poucos minutos. 7 dias de garantia.</p>
     </form>
   </div>
 </header>
@@ -106,7 +106,7 @@ footer{background:var(--verde2);color:#B9D3C4;font-size:.8rem;text-align:center;
     <h2>Como funciona</h2>
     <ol class="passos">
       <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg><div><b>Conte sobre ele</b><span>Nome, idade, até 5 fotos e o que ele conquistou no ano.</span></div></li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5 3.5-5 3.5z"/></svg><div><b>Veja a prévia grátis</b><span>O Papai Noel chamando ele pelo nome, em poucos minutos.</span></div></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5 3.5-5 3.5z"/></svg><div><b>Escolha o que ele fala</b><span>O cenário, o presente, a cidade e até um pedido pra melhorar.</span></div></li>
       <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M12 7v13M3 11h18M12 7c-2-4-6-4-6-1s6 1 6 1 6 2 6-1-4-3-6 1"/></svg><div><b>Pague no Pix</b><span>O vídeo completo fica pronto em poucos minutos, na tela e no e-mail.</span></div></li>
     </ol>
   </div></section>
@@ -143,26 +143,14 @@ footer{background:var(--verde2);color:#B9D3C4;font-size:.8rem;text-align:center;
       </fieldset>
 
       <fieldset data-passo="2" hidden style="border:0;padding:0;margin:0">
-        <label>Uma foto da criança <small>(pode mandar até 5)</small></label>
+        <label>Fotos da criança <small>(de 1 a 5)</small></label>
         <div class="fotos" id="fotos"></div>
         <label class="addfoto" for="arquivo" id="addfoto">+ Escolher foto</label>
         <input id="arquivo" type="file" accept="image/*" multiple hidden>
         <p class="mini">Legenda é opcional. Se escrever, o Papai Noel fala ela: "na praia com o papai". As fotos são apagadas em 30 dias.</p>
       </fieldset>
 
-      <div class="aviso" id="erro" hidden></div>
-      <div class="nav">
-        <button type="button" class="voltar" id="voltar" hidden>Voltar</button>
-        <button type="submit" class="btn" id="seguir">Continuar</button>
-      </div>
-    </form>
-
-    <div class="criador" id="pedido" hidden>
-      <h2 id="ptitulo">Preparando a prévia</h2>
-      <div class="espera" id="pespera"><div class="giro"></div><span id="ptexto">O Papai Noel está escrevendo…</span></div>
-      <div class="video" id="pvideo" hidden><video controls playsinline></video></div>
-      <div id="oferta" hidden>
-        <p style="margin-top:16px"><b>Gostou?</b> No vídeo completo o Papai Noel mostra todas as fotos no varal, lê o relatório dos duendes, fala do presente e lê a carta da família.</p>
+      <fieldset data-passo="3" hidden style="border:0;padding:0;margin:0">
         <label for="conquista">O que a criança conquistou este ano?</label>
         <input id="conquista" maxlength="160" placeholder="Ex.: aprendeu a andar de bicicleta sozinho">
         <label for="presente">O presente que ela pediu <small>(opcional)</small></label>
@@ -192,6 +180,42 @@ footer{background:var(--verde2);color:#B9D3C4;font-size:.8rem;text-align:center;
         </div>
         <label for="recado">Recado da família <small>(opcional)</small></label>
         <textarea id="recado" maxlength="300" placeholder="Ex.: que você continue sendo esse menino carinhoso, que divide os brinquedos com a irmã."></textarea>
+      </fieldset>
+
+      <div class="aviso" id="erro" hidden></div>
+      <div class="nav">
+        <button type="button" class="voltar" id="voltar" hidden>Voltar</button>
+        <button type="submit" class="btn" id="seguir">Continuar</button>
+      </div>
+    </form>
+
+    <div class="criador" id="pedido" hidden>
+      <h2 id="ptitulo">O vídeo</h2>
+      <div id="falta" hidden>
+        <p>Falta só o Pix pra o Papai Noel gravar.</p>
+        <button class="btn" id="reabrir">Pagar e gerar o vídeo</button>
+      </div>
+      <div id="entrega" hidden>
+        <p class="ok" id="eok">Pagamento confirmado!</p>
+        <div class="espera" id="eespera"><div class="giro"></div><span>O Papai Noel está gravando. Fica pronto em poucos minutos, aqui nesta tela.</span></div>
+        <div id="eprontos" hidden>
+          <div class="video" id="pvideo"><video controls playsinline></video></div>
+          <a class="btn" id="baixar" download style="margin-top:14px">Baixar o vídeo</a>
+          <a class="btn ouro" id="zapshare" style="margin-top:12px" target="_blank" rel="noopener">Mandar no WhatsApp</a>
+          <div id="extraslinks" style="margin-top:14px"></div>
+          <p class="mini">Guarde este link: o vídeo fica aqui.</p>
+          <a class="btn ouro" href="./" style="margin-top:16px">Fazer pra outra criança</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- checkout em folha (04/12, Thallis: "o checkout é bom aparecer em folha") -->
+    <div class="folha-fundo" id="folhafundo" hidden></div>
+    <div class="criador folha" id="folha" role="dialog" aria-modal="true" aria-labelledby="ftitulo" hidden>
+      <button type="button" class="folha-fechar" id="fechar" aria-label="Fechar">✕</button>
+      <div id="oferta">
+        <h2 id="ftitulo">Vídeo do Papai Noel para <span data-nome></span></h2>
+        <p class="resumo"><span>Vídeo personalizado</span><b>R$ <span data-preco="video"></span></b></p>
         <label class="extra"><input type="checkbox" value="ligacao" data-extra><span><b>Ligação do Papai Noel · + R$ <span data-preco="ligacao"></span></b>Ele "liga" na véspera de Natal e fala com a criança pelo nome. Um áudio pra tocar no viva-voz.</span></label>
         <label class="extra"><input type="checkbox" value="certificado" data-extra><span><b>Certificado de Criança Bem-Comportada · + R$ <span data-preco="certificado"></span></b>Pra imprimir, com o nome e a conquista do ano, assinado pelo Papai Noel.</span></label>
         <label for="cnome">Seu nome completo</label><input id="cnome" autocomplete="name" maxlength="120">
@@ -201,28 +225,18 @@ footer{background:var(--verde2);color:#B9D3C4;font-size:.8rem;text-align:center;
         </div>
         <label for="email">Seu e-mail <small>(opcional, pra guardar o link)</small></label>
         <input id="email" type="email" autocomplete="email" maxlength="120" placeholder="voce@email.com">
-        <button class="btn" id="pagar" style="margin-top:16px">Liberar por R$ <span id="total"></span> no Pix</button>
-        <p class="mini">7 dias de garantia: não emocionou, devolvemos.</p>
+        <div class="aviso" id="ferro" hidden></div>
+        <button class="btn" id="pagar" style="margin-top:16px">Pagar R$ <span id="total"></span> no Pix</button>
+        <p class="mini">Pronto em poucos minutos depois do Pix. 7 dias de garantia: não emocionou, devolvemos.</p>
       </div>
       <div id="pix" hidden style="text-align:center">
-        <p style="margin-top:14px"><b>Pague o Pix de R$ <span id="pvalor"></span></b><br>O vídeo libera sozinho assim que o pagamento cair.</p>
+        <h2>Pague o Pix de R$ <span id="pvalor"></span></h2>
+        <p class="mini" style="margin-top:0">O Papai Noel começa a gravar assim que o pagamento cair.</p>
         <img class="qr" id="pqr" alt="QR code do Pix">
         <button class="btn ouro" id="copiar">Copiar código Pix</button>
         <div class="copia" id="pemv" style="margin-top:10px"></div>
         <div class="espera"><div class="giro"></div><span>Esperando o pagamento…</span></div>
       </div>
-      <div id="entrega" hidden>
-        <p class="ok" id="eok">Pagamento confirmado!</p>
-        <div class="espera" id="eespera"><div class="giro"></div><span>Montando o vídeo completo. Fica pronto em poucos minutos.</span></div>
-        <div id="eprontos" hidden>
-          <a class="btn" id="baixar" download>Baixar o vídeo</a>
-          <a class="btn ouro" id="zapshare" style="margin-top:12px" target="_blank" rel="noopener">Mandar no WhatsApp</a>
-          <div id="extraslinks" style="margin-top:14px"></div>
-          <p class="mini">Guarde este link: o vídeo fica aqui.</p>
-          <a class="btn ouro" href="./" style="margin-top:16px">Fazer pra outra criança</a>
-        </div>
-      </div>
-
     </div>
 
   </div></section>
