@@ -130,73 +130,97 @@ footer{background:var(--verde2);color:#B9D3C4;font-size:.8rem;text-align:center;
     </div>
   </div></section>
   <section class="criar" id="criar"><div class="wrap">
-    <form class="criador" id="form" novalidate>
-      <div class="barra"><i id="barra"></i></div>
-
-      <fieldset data-passo="1" style="border:0;padding:0;margin:0">
-        <label for="nome">Nome da criança <small>(como o Papai Noel vai chamar)</small></label>
-        <input id="nome" name="nome" autocomplete="off" maxlength="40" placeholder="Ex.: Miguel">
-        <div class="duas">
-          <div><label for="idade">Idade</label><input id="idade" name="idade" type="number" inputmode="numeric" min="1" max="14" placeholder="Ex.: 5"></div>
-          <div><label>Menino ou menina?</label><div class="escolha"><label><input type="radio" name="genero" value="menino"><span>Menino</span></label><label><input type="radio" name="genero" value="menina"><span>Menina</span></label></div></div>
-        </div>
-      </fieldset>
-
-      <fieldset data-passo="2" hidden style="border:0;padding:0;margin:0">
-        <label>Fotos da criança <small>(de 1 a 5)</small></label>
-        <div class="fotos" id="fotos"></div>
-        <label class="addfoto" for="arquivo" id="addfoto">+ Escolher foto</label>
-        <input id="arquivo" type="file" accept="image/*" multiple hidden>
-        <p class="mini">Legenda é opcional. Se escrever, o Papai Noel fala ela: "na praia com o papai". As fotos são apagadas em 30 dias.</p>
-      </fieldset>
-
-      <fieldset data-passo="3" hidden style="border:0;padding:0;margin:0">
-        <label for="conquista">O que a criança conquistou este ano?</label>
-        <input id="conquista" maxlength="160" placeholder="Ex.: aprendeu a andar de bicicleta sozinho">
-        <label for="presente">O presente que ela pediu <small>(opcional)</small></label>
-        <input id="presente" maxlength="80" placeholder="Ex.: um caminhão de bombeiro">
-        <label for="melhorar">O Papai Noel pede pra melhorar alguma coisa? <small>(opcional)</small></label>
-        <select id="melhorar">
-          <option value="">Não, só elogios</option>
-          <option value="obedecer">Obedecer o papai e a mamãe</option>
-          <option value="birra">Não fazer birra</option>
-          <option value="telas">Largar um pouco o celular e a TV</option>
-          <option value="dormir">Ir dormir na hora certa</option>
-          <option value="comer">Comer frutas e verduras</option>
-          <option value="dentes">Escovar os dentes</option>
-          <option value="arrumar">Guardar os brinquedos</option>
-          <option value="dividir">Dividir e ser carinhoso com os irmãos</option>
-          <option value="escola">Prestar atenção na escola</option>
-        </select>
-        <label for="cidade">Cidade onde ela mora <small>(opcional, o Papai Noel fala)</small></label>
-        <input id="cidade" maxlength="40" autocomplete="address-level2" placeholder="Ex.: Salvador">
-        <label>Onde o Papai Noel grava o vídeo</label>
-        <div class="cenarios" id="cenarios">
-          <label><input type="radio" name="cenario" value="sala" checked><img src="img/cenario-sala.jpg" alt=""><span>Sala da lareira</span></label>
-          <label><input type="radio" name="cenario" value="oficina"><img src="img/cenario-oficina.jpg" alt=""><span>Oficina dos duendes</span></label>
-          <label><input type="radio" name="cenario" value="aurora"><img src="img/cenario-aurora.jpg" alt=""><span>Noite de aurora</span></label>
-          <label><input type="radio" name="cenario" value="correio"><img src="img/cenario-correio.jpg" alt=""><span>Correio das cartas</span></label>
-          <label><input type="radio" name="cenario" value="vila"><img src="img/cenario-vila.jpg" alt=""><span>Vila do Polo Norte</span></label>
-        </div>
-        <label for="recado">Recado da família <small>(opcional)</small></label>
-        <textarea id="recado" maxlength="300" placeholder="Ex.: que você continue sendo esse menino carinhoso, que divide os brinquedos com a irmã."></textarea>
-      </fieldset>
-
-      <div class="aviso" id="erro" hidden></div>
-      <div class="nav">
-        <button type="button" class="voltar" id="voltar" hidden>Voltar</button>
-        <button type="submit" class="btn" id="seguir">Continuar</button>
-      </div>
-    </form>
+    <!-- 04/12: primeiro paga (folha), depois conta sobre a criança (Thallis: "só é pra perguntar nome, idade e etc depois da pessoa pagar") -->
+    <div class="criador" id="comecar">
+      <h2>O vídeo do Papai Noel pro seu filho</h2>
+      <ul class="inclui">
+        <li>O Papai Noel chama ele pelo nome e fala a idade</li>
+        <li>As fotos dele penduradas no varal do Polo Norte</li>
+        <li>A conquista do ano, o presente que ele pediu e o recado da família</li>
+        <li>Você escolhe o estilo do Papai Noel e onde ele grava</li>
+      </ul>
+      <p class="resumo"><span>Vídeo personalizado</span><b>R$ <span data-preco="video">14,90</span></b></p>
+      <button class="btn" type="button" data-comprar>Quero o vídeo do meu filho</button>
+      <p class="mini">Pix. Depois do pagamento você conta sobre ele e o vídeo fica pronto em poucos minutos. 7 dias de garantia.</p>
+    </div>
 
     <div class="criador" id="pedido" hidden>
-      <h2 id="ptitulo">O vídeo</h2>
       <div id="falta" hidden>
-        <p>Falta só o Pix pra o Papai Noel gravar.</p>
-        <button class="btn" id="reabrir">Pagar e gerar o vídeo</button>
+        <h2>Falta só o Pix</h2>
+        <p>Assim que o pagamento cair, você conta pro Papai Noel sobre o seu filho.</p>
+        <button class="btn" id="reabrir" type="button">Pagar no Pix</button>
       </div>
+
+      <form id="form" novalidate hidden>
+        <p class="ok" style="text-align:left;margin:0 0 6px">Pagamento confirmado!</p>
+        <h2>Agora conta pro Papai Noel sobre o seu filho</h2>
+        <div class="barra"><i id="barra"></i></div>
+
+        <fieldset data-passo="1" style="border:0;padding:0;margin:0">
+          <label for="nome">Nome da criança <small>(como o Papai Noel vai chamar)</small></label>
+          <input id="nome" name="nome" autocomplete="off" maxlength="40" placeholder="Ex.: Miguel">
+          <div class="duas">
+            <div><label for="idade">Idade</label><input id="idade" name="idade" type="number" inputmode="numeric" min="1" max="14" placeholder="Ex.: 5"></div>
+            <div><label>Menino ou menina?</label><div class="escolha"><label><input type="radio" name="genero" value="menino"><span>Menino</span></label><label><input type="radio" name="genero" value="menina"><span>Menina</span></label></div></div>
+          </div>
+          <label for="conquista">O que ela conquistou este ano?</label>
+          <input id="conquista" maxlength="160" placeholder="Ex.: aprendeu a andar de bicicleta sozinho">
+        </fieldset>
+
+        <fieldset data-passo="2" hidden style="border:0;padding:0;margin:0">
+          <label>Fotos da criança <small>(de 1 a 5)</small></label>
+          <div class="fotos" id="fotos"></div>
+          <label class="addfoto" for="arquivo" id="addfoto">+ Escolher foto</label>
+          <input id="arquivo" type="file" accept="image/*" multiple hidden>
+          <p class="mini">Legenda é opcional. Se escrever, o Papai Noel fala ela: "na praia com o papai". As fotos são apagadas em 30 dias.</p>
+        </fieldset>
+
+        <fieldset data-passo="3" hidden style="border:0;padding:0;margin:0">
+          <label>Estilo do Papai Noel</label>
+          <div class="cenarios" id="estilos">
+            <label><input type="radio" name="estilo" value="3d" checked><img src="img/estilo-3d.jpg" alt=""><span>Desenho 3D</span></label>
+            <label><input type="radio" name="estilo" value="real"><img src="img/estilo-real.jpg" alt=""><span>De verdade</span></label>
+            <label><input type="radio" name="estilo" value="classico"><img src="img/estilo-classico.jpg" alt=""><span>Livro ilustrado</span></label>
+            <label><input type="radio" name="estilo" value="massinha"><img src="img/estilo-massinha.jpg" alt=""><span>Massinha</span></label>
+          </div>
+          <label>Onde o Papai Noel grava</label>
+          <div class="cenarios" id="cenarios">
+            <label><input type="radio" name="cenario" value="sala" checked><img src="img/cenario-sala.jpg" alt=""><span>Sala da lareira</span></label>
+            <label><input type="radio" name="cenario" value="oficina"><img src="img/cenario-oficina.jpg" alt=""><span>Oficina dos duendes</span></label>
+            <label><input type="radio" name="cenario" value="aurora"><img src="img/cenario-aurora.jpg" alt=""><span>Noite de aurora</span></label>
+            <label><input type="radio" name="cenario" value="correio"><img src="img/cenario-correio.jpg" alt=""><span>Correio das cartas</span></label>
+            <label><input type="radio" name="cenario" value="vila"><img src="img/cenario-vila.jpg" alt=""><span>Vila do Polo Norte</span></label>
+          </div>
+          <label for="presente">O presente que ela pediu <small>(opcional)</small></label>
+          <input id="presente" maxlength="80" placeholder="Ex.: um caminhão de bombeiro">
+          <label for="melhorar">O Papai Noel pede pra melhorar alguma coisa? <small>(opcional)</small></label>
+          <select id="melhorar">
+            <option value="">Não, só elogios</option>
+            <option value="obedecer">Obedecer o papai e a mamãe</option>
+            <option value="birra">Não fazer birra</option>
+            <option value="telas">Largar um pouco o celular e a TV</option>
+            <option value="dormir">Ir dormir na hora certa</option>
+            <option value="comer">Comer frutas e verduras</option>
+            <option value="dentes">Escovar os dentes</option>
+            <option value="arrumar">Guardar os brinquedos</option>
+            <option value="dividir">Dividir e ser carinhoso com os irmãos</option>
+            <option value="escola">Prestar atenção na escola</option>
+          </select>
+          <label for="cidade">Cidade onde ela mora <small>(opcional, o Papai Noel fala)</small></label>
+          <input id="cidade" maxlength="40" autocomplete="address-level2" placeholder="Ex.: Salvador">
+          <label for="recado">Recado da família <small>(opcional)</small></label>
+          <textarea id="recado" maxlength="300" placeholder="Ex.: que você continue sendo esse menino carinhoso, que divide os brinquedos com a irmã."></textarea>
+        </fieldset>
+
+        <div class="aviso" id="erro" hidden></div>
+        <div class="nav">
+          <button type="button" class="voltar" id="voltar" hidden>Voltar</button>
+          <button type="submit" class="btn" id="seguir">Continuar</button>
+        </div>
+      </form>
+
       <div id="entrega" hidden>
-        <p class="ok" id="eok">Pagamento confirmado!</p>
+        <h2 id="ptitulo">O vídeo</h2>
         <div class="espera" id="eespera"><div class="giro"></div><span>O Papai Noel está gravando. Fica pronto em poucos minutos, aqui nesta tela.</span></div>
         <div id="eprontos" hidden>
           <div class="video" id="pvideo"><video controls playsinline></video></div>
@@ -214,10 +238,10 @@ footer{background:var(--verde2);color:#B9D3C4;font-size:.8rem;text-align:center;
     <div class="criador folha" id="folha" role="dialog" aria-modal="true" aria-labelledby="ftitulo" hidden>
       <button type="button" class="folha-fechar" id="fechar" aria-label="Fechar">✕</button>
       <div id="oferta">
-        <h2 id="ftitulo">Vídeo do Papai Noel para <span data-nome></span></h2>
-        <p class="resumo"><span>Vídeo personalizado</span><b>R$ <span data-preco="video"></span></b></p>
-        <label class="extra"><input type="checkbox" value="ligacao" data-extra><span><b>Ligação do Papai Noel · + R$ <span data-preco="ligacao"></span></b>Ele "liga" na véspera de Natal e fala com a criança pelo nome. Um áudio pra tocar no viva-voz.</span></label>
-        <label class="extra"><input type="checkbox" value="certificado" data-extra><span><b>Certificado de Criança Bem-Comportada · + R$ <span data-preco="certificado"></span></b>Pra imprimir, com o nome e a conquista do ano, assinado pelo Papai Noel.</span></label>
+        <h2 id="ftitulo">Vídeo do Papai Noel pro seu filho</h2>
+        <p class="resumo"><span>Vídeo personalizado</span><b>R$ <span data-preco="video">14,90</span></b></p>
+        <label class="extra"><input type="checkbox" value="ligacao" data-extra><span><b>Ligação do Papai Noel · + R$ <span data-preco="ligacao">9,90</span></b>Ele "liga" na véspera de Natal e fala com a criança pelo nome. Um áudio pra tocar no viva-voz.</span></label>
+        <label class="extra"><input type="checkbox" value="certificado" data-extra><span><b>Certificado de Criança Bem-Comportada · + R$ <span data-preco="certificado">4,90</span></b>Pra imprimir, com o nome e a conquista do ano, assinado pelo Papai Noel.</span></label>
         <label for="cnome">Seu nome completo</label><input id="cnome" autocomplete="name" maxlength="120">
         <div class="duas">
           <div><label for="cpf">CPF <small>(pro Pix)</small></label><input id="cpf" inputmode="numeric" autocomplete="off" maxlength="14" placeholder="000.000.000-00"></div>
@@ -226,14 +250,14 @@ footer{background:var(--verde2);color:#B9D3C4;font-size:.8rem;text-align:center;
         <label for="email">Seu e-mail <small>(opcional, pra guardar o link)</small></label>
         <input id="email" type="email" autocomplete="email" maxlength="120" placeholder="voce@email.com">
         <div class="aviso" id="ferro" hidden></div>
-        <button class="btn" id="pagar" style="margin-top:16px">Pagar R$ <span id="total"></span> no Pix</button>
-        <p class="mini">Pronto em poucos minutos depois do Pix. 7 dias de garantia: não emocionou, devolvemos.</p>
+        <button class="btn" id="pagar" type="button" style="margin-top:16px">Pagar R$ <span id="total">14,90</span> no Pix</button>
+        <p class="mini">Depois do Pix você conta sobre o seu filho e o vídeo fica pronto em poucos minutos. 7 dias de garantia.</p>
       </div>
       <div id="pix" hidden style="text-align:center">
         <h2>Pague o Pix de R$ <span id="pvalor"></span></h2>
-        <p class="mini" style="margin-top:0">O Papai Noel começa a gravar assim que o pagamento cair.</p>
+        <p class="mini" style="margin-top:0">Assim que o pagamento cair, esta tela muda sozinha.</p>
         <img class="qr" id="pqr" alt="QR code do Pix">
-        <button class="btn ouro" id="copiar">Copiar código Pix</button>
+        <button class="btn ouro" id="copiar" type="button">Copiar código Pix</button>
         <div class="copia" id="pemv" style="margin-top:10px"></div>
         <div class="espera"><div class="giro"></div><span>Esperando o pagamento…</span></div>
       </div>
@@ -255,6 +279,6 @@ footer{background:var(--verde2);color:#B9D3C4;font-size:.8rem;text-align:center;
 <footer><div class="wrap">Senhor Noel · vídeos personalizados do Papai Noel<br>Trilha: "music box loop 26" de klankbeeld (freesound.org), CC BY 4.0 · Este site não é afiliado à Meta.</div></footer>
 <script src="neve.js?v=6e9bd111" defer></script>
 <script>window.SN_API="https://senhornoel.72-61-134-210.nip.io"</script>
-<script src="app.js?v=e439e140" defer></script>
+<script src="app.js?v=f0076068" defer></script>
 </body>
 </html>

@@ -1,51 +1,84 @@
-// Senhor Noel: 3 passos (nome/idade, fotos, o que o Papai Noel fala) → checkout em folha (Pix) → vídeo gravado depois do
-// pagamento → entrega. Sem prévia desde 04/12 (Thallis: os concorrentes não têm). Sem biblioteca.
+// Senhor Noel: [data-comprar] → checkout em folha (Pix) → pago → 3 passos sobre a criança (nome/idade/conquista, fotos, estilo e
+// o resto) → o Papai Noel grava → entrega. Desde 04/12 paga antes e conta depois (Thallis); sem prévia. Sem biblioteca.
 // SN_API: endereço do servidor quando a página está em outro domínio (thallisribeiro.com.br/senhornoel); vazio = mesmo domínio.
 (function () {
   const $ = (s) => document.querySelector(s);
   const API = window.SN_API || '';
   const form = $('#form'), erro = $('#erro'), passos = [...form.querySelectorAll('[data-passo]')];
-  let passo = 1, fotos = [], estado = null, timer = null;
+  let passo = 1, fotos = [], estado = null, timer = null, pid, ptok, criando = false;
   const params = new URLSearchParams(location.search);
   const origem = params.get('utm_content') || params.get('utm_campaign') || '';
+  const variante = document.documentElement.dataset.variante || '';
+  const brl = (v) => Number(v).toFixed(2).replace('.', ',');
+  const evt = (n, d) => { try { window.evento && window.evento(n, d); } catch (x) {} };
+  const umaVez = (k) => { let ja = false; try { ja = sessionStorage.getItem(k); sessionStorage.setItem(k, '1'); } catch (x) {} return !ja; };
 
+  // ---------- vídeo de exemplo ----------
+  document.querySelectorAll('[data-tocar]').forEach((b) => b.addEventListener('click', () => {
+    const v = b.parentElement.querySelector('video'); v.muted = false; v.controls = true; v.currentTime = 0; v.play().catch(() => {}); b.hidden = true; evt('ViewContent', { content_name: 'exemplo' });
+  }));
+  const tela = $('#tela');
+  if (tela) tela.addEventListener('click', () => {
+    const v = tela.querySelector('video'); v.muted = false; v.loop = false; v.currentTime = 0; v.controls = true; v.play().catch(() => {});
+    try { (v.requestFullscreen || v.webkitRequestFullscreen || v.webkitEnterFullscreen).call(v); } catch (x) {}
+    evt('ViewContent', { content_name: 'exemplo' });
+  });
+  document.addEventListener('fullscreenchange', () => { const v = tela && tela.querySelector('video'); if (v && !document.fullscreenElement) { v.muted = true; v.loop = true; v.controls = false; v.play().catch(() => {}); } });
+
+  // ---------- comprar: cria o pedido vazio e abre a folha ----------
+  document.querySelectorAll('[data-comprar]').forEach((b) => b.addEventListener('click', async () => {
+    if (pid) { $('#criar').scrollIntoView({ behavior: 'smooth' }); return estado && !estado.pago ? abrirFolha() : null; }
+    if (criando) return; criando = true; b.disabled = true;
+    try {
+      const r = await fetch(`${API}/api/pedidos/novo?o=${encodeURIComponent(origem)}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ variante }) });
+      const j = await r.json(); if (!r.ok) throw new Error(j.erro || 'Não deu certo. Tente de novo.');
+      history.replaceState(null, '', `${location.pathname}?p=${j.id}&t=${encodeURIComponent(j.t)}#criar`);
+      await abrirPedido(j.id, j.t, true);
+    } catch (x) { alert(x.message); } finally { criando = false; b.disabled = false; }
+  }));
+
+  // ---------- folha do checkout ----------
+  function abrirFolha() {
+    $('#folha').hidden = false; $('#folhafundo').hidden = false; document.body.classList.add('folha-aberta');
+    if (umaVez(`ic-${pid}`)) evt('InitiateCheckout', { value: totalAtual(), currency: 'BRL' });
+    setTimeout(() => (estado && estado.pix ? $('#copiar') : $('#cnome')).focus({ preventScroll: true }), 350);
+  }
+  function fecharFolha() { $('#folha').hidden = true; $('#folhafundo').hidden = true; document.body.classList.remove('folha-aberta'); }
+  $('#fechar').onclick = fecharFolha; $('#folhafundo').onclick = fecharFolha; $('#reabrir').onclick = abrirFolha;
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('#folha').hidden) fecharFolha(); });
+  function totalAtual() {
+    const precos = estado ? estado.precos : { video: 14.9, ligacao: 9.9, certificado: 4.9 };
+    return precos.video + [...document.querySelectorAll('[data-extra]:checked')].reduce((s, c) => s + precos[c.value], 0);
+  }
+  document.querySelectorAll('[data-extra]').forEach((c) => (c.onchange = () => ($('#total').textContent = brl(totalAtual()))));
+  function avisar(m) { $('#ferro').textContent = m; $('#ferro').hidden = !m; }
+  $('#pagar').onclick = async () => {
+    const b = $('#pagar'); b.disabled = true; avisar('');
+    try {
+      const r = await fetch(`${API}/api/pedidos/${pid}/pix?t=${encodeURIComponent(ptok)}`, { method: 'POST', headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ extras: [...document.querySelectorAll('[data-extra]:checked')].map((c) => c.value), email: $('#email').value,
+          comprador: { nome: $('#cnome').value, documento: $('#cpf').value, telefone: $('#zap').value } }) });
+      const j = await r.json(); if (!r.ok) throw new Error(j.erro);
+      estado = j; evt('AddPaymentInfo', { value: j.valor, currency: 'BRL' }); pintar();
+    } catch (x) { avisar(x.message); } finally { b.disabled = false; }
+  };
+  $('#copiar').onclick = async () => {
+    try { await navigator.clipboard.writeText($('#pemv').textContent); $('#copiar').textContent = 'Código copiado! Cole no app do banco'; }
+    catch (x) { const s = getSelection(), r = document.createRange(); r.selectNodeContents($('#pemv')); s.removeAllRanges(); s.addRange(r); $('#copiar').textContent = 'Selecionei o código: copie'; }
+  };
+  $('#cpf').addEventListener('input', (e) => { const d = e.target.value.replace(/\D/g, '').slice(0, 11); e.target.value = d.replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d{1,2})$/, '$1-$2'); });
+
+  // ---------- depois do pagamento: os 3 passos sobre a criança ----------
   function mostrarErro(m) { erro.textContent = m; erro.hidden = !m; if (m) erro.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
   function irPasso(n) {
     passo = n;
     passos.forEach((f) => (f.hidden = Number(f.dataset.passo) !== n));
     $('#barra').style.transform = `scaleX(${n / 3})`;
     $('#voltar').hidden = n === 1;
-    $('#seguir').textContent = n === 3 ? 'Fazer o vídeo do Papai Noel' : 'Continuar';
+    $('#seguir').textContent = n === 3 ? 'Mandar pro Papai Noel gravar' : 'Continuar';
     mostrarErro('');
   }
-  document.querySelectorAll('[data-ir-criar]').forEach((a) => a.addEventListener('click', () => { evento('ViewContent'); setTimeout(() => $('#nome')?.focus({ preventScroll: true }), 500); }));
-  const variante = document.documentElement.dataset.variante || '';
-
-  // começo rápido: o nome digitado no topo já entra no formulário e a pessoa segue da idade
-  const comeco = $('#comeco');
-  if (comeco) comeco.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const n = $('#nomeRapido').value.trim();
-    if (!/^[\p{L}][\p{L} '’.-]{0,39}$/u.test(n)) { $('#nomeRapido').focus(); $('#nomeRapido').setAttribute('aria-invalid', 'true'); $('#nomeRapido').placeholder = 'Escreva o nome dele aqui'; return; }
-    $('#nome').value = n; evento('ViewContent', { content_name: 'comeco' });
-    $('#criar').scrollIntoView({ behavior: 'smooth' });
-    setTimeout(() => $('#idade').focus({ preventScroll: true }), 650);
-  });
-  // v3: botão desenhado de tocar o exemplo com som (sem os controles do navegador)
-  document.querySelectorAll('[data-tocar]').forEach((b) => b.addEventListener('click', () => {
-    const v = b.parentElement.querySelector('video'); v.muted = false; v.controls = true; v.play().catch(() => {}); b.hidden = true; evento('ViewContent', { content_name: 'exemplo' });
-  }));
-  // v1: tocar na TV abre o exemplo em tela cheia, com som
-  const tela = $('#tela');
-  if (tela) tela.addEventListener('click', () => {
-    const v = tela.querySelector('video'); v.muted = false; v.loop = false; v.currentTime = 0; v.controls = true; v.play().catch(() => {});
-    try { (v.requestFullscreen || v.webkitRequestFullscreen || v.webkitEnterFullscreen).call(v); } catch (x) {}
-    evento('ViewContent', { content_name: 'exemplo' });
-  });
-  document.addEventListener('fullscreenchange', () => { const v = tela && tela.querySelector('video'); if (v && !document.fullscreenElement) { v.muted = true; v.loop = true; v.controls = false; v.play().catch(() => {}); } });
-
-  // fotos: reduz no próprio celular (lado maior 1280, JPEG) antes de mandar
-  function reduzir(arquivo) {
+  function reduzir(arquivo) { // lado maior 1280, JPEG, no próprio celular
     return new Promise((ok, falha) => {
       const img = new Image(), url = URL.createObjectURL(arquivo);
       img.onload = () => {
@@ -76,17 +109,15 @@
     }
     e.target.value = ''; desenharFotos();
   });
-
   function validar(n) {
-    const nome = $('#nome').value.trim();
     if (n === 1) {
-      if (!/^[\p{L}][\p{L} '’.-]{0,39}$/u.test(nome)) return 'Escreva o primeiro nome da criança, só com letras.';
+      if (!/^[\p{L}][\p{L} '’.-]{0,39}$/u.test($('#nome').value.trim())) return 'Escreva o primeiro nome da criança, só com letras.';
       const idade = Number($('#idade').value);
       if (!Number.isInteger(idade) || idade < 1 || idade > 14) return 'A idade vai de 1 a 14 anos.';
       if (!form.querySelector('[name=genero]:checked')) return 'Marque se é menino ou menina.';
+      if ($('#conquista').value.trim().length < 3) return 'Conte uma coisa que a criança conquistou este ano: o Papai Noel lê no vídeo.';
     }
     if (n === 2 && !fotos.length) return 'Escolha pelo menos 1 foto da criança.';
-    if (n === 3 && $('#conquista').value.trim().length < 3) return 'Conte uma coisa que a criança conquistou este ano: o Papai Noel lê no vídeo.';
     return '';
   }
   $('#voltar').onclick = () => irPasso(passo - 1);
@@ -95,40 +126,20 @@
     const m = validar(passo); if (m) return mostrarErro(m);
     if (passo < 3) return irPasso(passo + 1);
     const b = $('#seguir'); b.disabled = true; b.textContent = 'Enviando as fotos…';
+    const marcado = (n) => (form.querySelector(`[name=${n}]:checked`) || {}).value;
     try {
-      const r = await fetch(`${API}/api/pedidos?o=${encodeURIComponent(origem)}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({
-        crianca: { nome: $('#nome').value, idade: Number($('#idade').value), genero: form.querySelector('[name=genero]:checked').value,
-          conquista: $('#conquista').value, presente: $('#presente').value, recado: $('#recado').value, melhorar: $('#melhorar').value,
-          cidade: $('#cidade').value, cenario: (document.querySelector('[name=cenario]:checked') || {}).value },
-        fotos: fotos.map((f) => ({ dados: f.dados, legenda: f.legenda })), variante, previa: false }) });
+      const r = await fetch(`${API}/api/pedidos/${pid}/dados?t=${encodeURIComponent(ptok)}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({
+        crianca: { nome: $('#nome').value, idade: Number($('#idade').value), genero: marcado('genero'), conquista: $('#conquista').value,
+          presente: $('#presente').value, recado: $('#recado').value, melhorar: $('#melhorar').value, cidade: $('#cidade').value,
+          cenario: marcado('cenario'), estilo: marcado('estilo') },
+        fotos: fotos.map((f) => ({ dados: f.dados, legenda: f.legenda })) }) });
       const j = await r.json();
       if (!r.ok) throw new Error(j.erro || 'Não deu certo. Tente de novo.');
-      evento('Lead');
-      history.replaceState(null, '', `${location.pathname}?p=${j.id}&t=${encodeURIComponent(j.t)}#criar`);
-      abrirPedido(j.id, j.t, true);
-    } catch (x) { mostrarErro(x.message); } finally { b.disabled = false; b.textContent = 'Fazer o vídeo do Papai Noel'; }
+      estado = j; pintar(); $('#criar').scrollIntoView({ behavior: 'smooth' });
+    } catch (x) { mostrarErro(x.message); } finally { b.disabled = false; b.textContent = 'Mandar pro Papai Noel gravar'; }
   });
 
-  // ---------- folha do checkout ----------
-  function abrirFolha() {
-    $('#folha').hidden = false; $('#folhafundo').hidden = false; document.body.classList.add('folha-aberta');
-    let ja = false; try { ja = sessionStorage.getItem(`ic-${pid}`); sessionStorage.setItem(`ic-${pid}`, '1'); } catch (x) {}
-    if (!ja) evento('InitiateCheckout', { value: totalAtual(), currency: 'BRL' });
-    setTimeout(() => (estado && estado.pix ? $('#copiar') : $('#cnome')).focus({ preventScroll: true }), 350);
-  }
-  function fecharFolha() { $('#folha').hidden = true; $('#folhafundo').hidden = true; document.body.classList.remove('folha-aberta'); }
-  $('#fechar').onclick = fecharFolha; $('#folhafundo').onclick = fecharFolha; $('#reabrir').onclick = abrirFolha;
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('#folha').hidden) fecharFolha(); });
-
-  // ---------- pedido ----------
-  let pid, ptok;
-  const brl = (v) => Number(v).toFixed(2).replace('.', ',');
-  function totalAtual() {
-    if (!estado) return 0;
-    const ex = [...document.querySelectorAll('[data-extra]:checked')].map((c) => c.value);
-    return estado.precos.video + ex.reduce((s, e) => s + estado.precos[e], 0);
-  }
-  document.querySelectorAll('[data-extra]').forEach((c) => (c.onchange = () => ($('#total').textContent = brl(totalAtual()))));
+  // ---------- estado do pedido ----------
   async function atualizar() {
     try {
       const r = await fetch(`${API}/api/pedidos/${pid}?t=${encodeURIComponent(ptok)}`); const j = await r.json();
@@ -139,20 +150,23 @@
   function pintar() {
     const e = estado;
     document.querySelectorAll('[data-preco]').forEach((s) => (s.textContent = brl(e.precos[s.dataset.preco])));
-    document.querySelectorAll('[data-nome]').forEach((s) => (s.textContent = e.nome));
-    $('#ptitulo').textContent = `O vídeo de ${e.nome}`;
+    $('#comecar').hidden = true; $('#pedido').hidden = false;
     if (!e.pago) {
-      $('#falta').hidden = false; $('#entrega').hidden = true;
+      $('#falta').hidden = false; form.hidden = true; $('#entrega').hidden = true;
       if (e.pix) {
         $('#oferta').hidden = true; $('#pix').hidden = false;
         $('#pvalor').textContent = brl(e.pix.valor); $('#pqr').src = e.pix.qr; $('#pemv').textContent = e.pix.emv;
       } else { $('#oferta').hidden = false; $('#pix').hidden = true; $('#total').textContent = brl(totalAtual()); }
       return;
     }
-    // pago
-    fecharFolha(); $('#falta').hidden = true; $('#entrega').hidden = false;
-    let ja = false; try { ja = sessionStorage.getItem(`comprou-${e.id}`); sessionStorage.setItem(`comprou-${e.id}`, '1'); } catch (x) {}
-    if (!ja) evento('Purchase', { value: e.valor, currency: 'BRL' });
+    fecharFolha(); $('#falta').hidden = true;
+    if (umaVez(`comprou-${e.id}`)) evt('Purchase', { value: e.valor, currency: 'BRL' });
+    if (!e.dados) { // pago, falta contar sobre a criança
+      if (form.hidden) { form.hidden = false; $('#entrega').hidden = true; irPasso(1); $('#criar').scrollIntoView({ behavior: 'smooth' }); }
+      return;
+    }
+    form.hidden = true; $('#entrega').hidden = false;
+    $('#ptitulo').textContent = `O vídeo de ${e.nome}`;
     if (e.video) {
       $('#eespera').hidden = true; $('#eprontos').hidden = false;
       const v = $('#pvideo video'); if (!v.src.endsWith(e.video)) v.src = API + e.video;
@@ -161,36 +175,17 @@
       $('#extraslinks').innerHTML = Object.entries(e.extras).map(([k, u]) => (u
         ? `<a class="btn ouro" style="margin-top:10px" href="${API + u}" download>${k === 'ligacao' ? 'Baixar a Ligação do Papai Noel' : 'Baixar o Certificado'}</a>`
         : `<p class="mini">${k === 'ligacao' ? 'A ligação' : 'O certificado'} está sendo preparado…</p>`)).join('');
-      if (Object.values(e.extras).every(Boolean)) return parar();
+      if (Object.values(e.extras).every(Boolean)) parar();
     }
   }
   function parar() { clearInterval(timer); timer = null; }
   async function abrirPedido(id, t, folha) {
     pid = id; ptok = t;
-    form.hidden = true; $('#pedido').hidden = false;
-    $('#criar').scrollIntoView({ behavior: 'smooth' });
     await atualizar(); parar(); timer = setInterval(atualizar, 3000);
     if (folha && estado && !estado.pago) abrirFolha();
   }
-  function avisar(m) { $('#ferro').textContent = m; $('#ferro').hidden = !m; }
-  $('#pagar').onclick = async () => {
-    const b = $('#pagar'); b.disabled = true; avisar('');
-    try {
-      const r = await fetch(`${API}/api/pedidos/${pid}/pix?t=${encodeURIComponent(ptok)}`, { method: 'POST', headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ extras: [...document.querySelectorAll('[data-extra]:checked')].map((c) => c.value), email: $('#email').value,
-          comprador: { nome: $('#cnome').value, documento: $('#cpf').value, telefone: $('#zap').value } }) });
-      const j = await r.json(); if (!r.ok) throw new Error(j.erro);
-      estado = j; evento('AddPaymentInfo', { value: j.valor, currency: 'BRL' }); pintar();
-    } catch (x) { avisar(x.message); } finally { b.disabled = false; }
-  };
-  $('#copiar').onclick = async () => {
-    try { await navigator.clipboard.writeText($('#pemv').textContent); $('#copiar').textContent = 'Código copiado! Cole no app do banco'; }
-    catch (x) { const s = getSelection(), r = document.createRange(); r.selectNodeContents($('#pemv')); s.removeAllRanges(); s.addRange(r); $('#copiar').textContent = 'Selecionei o código: copie'; }
-  };
-  $('#cpf').addEventListener('input', (e) => { const d = e.target.value.replace(/\D/g, '').slice(0, 11); e.target.value = d.replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d{1,2})$/, '$1-$2'); });
 
-  // página fora do servidor: avisa a visita uma vez por sessão, pra contar o teste A/B/C por versão
-  if (API && variante && !params.get('p')) { let ja = false; try { ja = sessionStorage.getItem('sn_visita'); sessionStorage.setItem('sn_visita', '1'); } catch (x) {} if (!ja) fetch(`${API}/api/visita?v=${variante}`, { method: 'POST' }).catch(() => {}); }
+  // página fora do servidor: avisa a visita uma vez por sessão, pra contar o teste A/B por versão
+  if (API && variante && !params.get('p') && umaVez('sn_visita')) fetch(`${API}/api/visita?v=${variante}`, { method: 'POST' }).catch(() => {});
   if (params.get('p') && params.get('t')) abrirPedido(params.get('p'), params.get('t'), false);
-  else irPasso(1);
 })();
