@@ -38,7 +38,7 @@ img{max-width:100%;display:block}
 .prosa{max-width:660px}
 h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
 h1{font-size:clamp(2.05rem,7.4vw,3.7rem);letter-spacing:-.035em}
-h1 em,h2 em{font-style:normal;background:linear-gradient(100deg,var(--primary),var(--primary-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 em,h2 em{font-style:normal;color:var(--primary)}
 h2{font-size:clamp(1.6rem,5.2vw,2.6rem);letter-spacing:-.025em;margin-bottom:22px}
 h3{font-size:1.12rem}
 p{margin:0 0 16px}
@@ -46,9 +46,8 @@ p b{color:#fff}
 .muted{color:var(--muted)}
 .centro{text-align:center}
 section{padding:64px 0;position:relative}
-.olho{font:500 .78rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--primary);margin-bottom:14px;display:flex;align-items:center;gap:10px}
-.olho::before{content:"";width:22px;height:1px;background:var(--primary)}
-.centro .olho{justify-content:center}
+.olho{font:600 .92rem Inter,system-ui,sans-serif;color:var(--primary);margin-bottom:12px}
+
 
 /* topo */
 .topo{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(11,15,20,.72);border-bottom:1px solid var(--line)}
@@ -58,39 +57,23 @@ section{padding:64px 0;position:relative}
 .topo .btn{display:none}
 
 /* botão */
-.btn{position:relative;overflow:hidden;display:inline-block;background:linear-gradient(180deg,#F5B654,var(--primary));color:#0B0F14;font-weight:700;text-decoration:none;padding:18px 30px;border-radius:14px;font-size:1.08rem;box-shadow:0 10px 34px -10px rgba(232,163,61,.65),inset 0 1px 0 rgba(255,255,255,.4);transition:transform .2s,box-shadow .2s}
-.btn::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-20deg);animation:brilho 4.2s infinite}
-.btn:hover,.btn:focus-visible{transform:translateY(-2px);box-shadow:0 16px 44px -10px rgba(232,163,61,.85),inset 0 1px 0 rgba(255,255,255,.4)}
+.btn{position:relative;overflow:hidden;display:inline-block;background:linear-gradient(180deg,#F5B654,var(--primary));color:#0B0F14;font-weight:700;text-decoration:none;padding:18px 30px;border-radius:14px;font-size:1.08rem;box-shadow:0 8px 20px -12px rgba(0,0,0,.8);transition:transform .2s,box-shadow .2s}
+.btn:hover,.btn:focus-visible{transform:translateY(-2px);box-shadow:0 12px 26px -12px rgba(0,0,0,.9)}
 .btn:focus-visible{outline:2px solid var(--text);outline-offset:3px}
 .btn.p{padding:11px 18px;font-size:.92rem;border-radius:10px}
-@keyframes brilho{0%,60%{left:-60%}100%{left:130%}}
 .nota s,.caixa s{color:var(--muted);text-decoration-thickness:1.5px}
-.nota{font-size:.88rem;color:var(--muted);margin:14px 0 0}
+.nota{font-size:.92rem;color:var(--muted);margin:14px 0 0}
+.hero .nota{font-size:1.02rem;color:var(--text)}
 
 /* hero */
 .hero{padding:44px 0 56px;text-align:center}
-.hero::before{content:"";position:absolute;inset:-140px 0 auto;height:760px;z-index:-1;background:radial-gradient(520px 340px at 50% 30%,rgba(232,163,61,.22),transparent 70%),linear-gradient(var(--line) 1px,transparent 1px) 0 0/44px 44px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/44px 44px;-webkit-mask-image:radial-gradient(60% 70% at 50% 35%,#000,transparent);mask-image:radial-gradient(60% 70% at 50% 35%,#000,transparent)}
+.hero::before{content:"";position:absolute;inset:-140px 0 auto;height:760px;z-index:-1;background:radial-gradient(520px 340px at 50% 30%,rgba(232,163,61,.14),transparent 70%)}
 .selo{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(232,163,61,.35);background:rgba(232,163,61,.08);color:var(--primary-2);font-size:.82rem;font-weight:600;padding:7px 14px;border-radius:999px;margin-bottom:22px}
-.selo i{width:8px;height:8px;border-radius:50%;background:var(--verde);box-shadow:0 0 0 0 rgba(63,185,80,.7);animation:pulso 2s infinite}
-@keyframes pulso{70%{box-shadow:0 0 0 9px rgba(63,185,80,0)}100%{box-shadow:0 0 0 0 rgba(63,185,80,0)}}
+.selo i{display:none}
 .hero .lead{font-size:1.12rem;color:var(--muted);margin:20px auto 28px;max-width:52ch}
 .hero-arte{margin-top:44px;display:flex;justify-content:center}
 
 /* celular */
-.cel{position:relative;width:min(300px,82vw);aspect-ratio:300/560;border-radius:44px;padding:12px;background:linear-gradient(160deg,#2A323D,#0E1319);box-shadow:0 40px 90px -30px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.08),0 0 120px -30px rgba(232,163,61,.5);animation:flutua 6s ease-in-out infinite}
-@keyframes flutua{50%{transform:translateY(-10px)}}
-.tela{height:100%;border-radius:33px;background:radial-gradient(120% 60% at 50% 0,#27364a,#0B0F14 70%);padding:22px 12px 14px;display:flex;flex-direction:column;overflow:hidden;position:relative}
-.tela::before{content:"";position:absolute;top:9px;left:50%;width:74px;height:20px;margin-left:-37px;border-radius:12px;background:#05070a}
-.hora{font:600 3.1rem/1 "Space Grotesk",sans-serif;text-align:center;margin-top:34px;letter-spacing:-.03em}
-.dia{text-align:center;color:var(--muted);font-size:.8rem;margin:4px 0 22px}
-.notif{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(8px);border-radius:16px;padding:10px 12px;margin-bottom:8px;display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:center;text-align:left;font-size:.76rem;line-height:1.3;opacity:0;animation:chega 9s infinite}
-.notif:nth-of-type(4){animation-delay:.9s}.notif:nth-of-type(5){animation-delay:1.8s}.notif:nth-of-type(6){animation-delay:2.7s}
-.notif .ico{width:30px;height:30px;border-radius:9px;background:linear-gradient(180deg,#F5B654,var(--primary));display:grid;place-items:center;color:#0B0F14;font-weight:700}
-.notif b{display:block;color:#fff;font-size:.8rem}
-.notif span{color:#c5ced8}
-.notif time{color:var(--muted);font-size:.68rem;align-self:start}
-@keyframes chega{0%{opacity:0;transform:translateY(-14px) scale(.96)}6%,88%{opacity:1;transform:none}96%,100%{opacity:0;transform:none}}
-.legenda{font:400 .7rem var(--mono);color:var(--muted);text-align:center;margin-top:14px;letter-spacing:.04em}
 
 /* terminal */
 .term{background:#080B0F;border:1px solid var(--line);border-radius:16px;font:400 .8rem/1.75 var(--mono);box-shadow:0 30px 70px -30px #000;overflow:hidden}
@@ -105,27 +88,16 @@ section{padding:64px 0;position:relative}
 .dores{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:12px}
 .dores li{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 16px 16px 46px;position:relative;font-size:.98rem;transition:border-color .25s,transform .25s}
 .dores li::before{content:"✕";position:absolute;left:16px;top:15px;color:var(--vermelho);font-weight:700}
-.dores li:hover{border-color:rgba(240,115,106,.4);transform:translateY(-2px)}
-.destaque{font:600 clamp(1.25rem,4.2vw,1.7rem)/1.3 "Space Grotesk",sans-serif;border-left:3px solid var(--primary);padding-left:18px;margin:28px 0;color:#fff}
+.destaque{font:600 clamp(1.35rem,4.6vw,1.9rem)/1.25 "Space Grotesk",sans-serif;margin:30px 0;color:#fff;max-width:30ch}
 
 /* comparação */
-.versus{display:grid;gap:14px;margin-top:30px}
-.painel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px}
-.painel.bom{border-color:rgba(232,163,61,.45);background:linear-gradient(180deg,rgba(232,163,61,.09),var(--surface) 60%)}
-.painel h3{font-size:1rem;margin-bottom:4px}
-.painel p{font-size:.88rem;color:var(--muted);margin:0}
-.painel svg{width:100%;height:auto;margin-top:14px;display:block}
-.js .traco{stroke-dasharray:700;stroke-dashoffset:700}
-.js .vis .traco{animation:desenha 2.2s ease-out forwards}
-@keyframes desenha{to{stroke-dashoffset:0}}
 
 /* cartões */
 .grade{display:grid;gap:14px}
-.cartao{background:linear-gradient(180deg,var(--surface-2),var(--surface));border:1px solid var(--line);border-radius:18px;padding:24px;transition:transform .25s,border-color .25s,box-shadow .25s}
-.cartao:hover{transform:translateY(-4px);border-color:rgba(232,163,61,.45);box-shadow:0 24px 50px -30px rgba(232,163,61,.6)}
+.cartao{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px}
 .cartao p:last-child{margin-bottom:0}
-.cartao p{font-size:.97rem;color:#c9d1d9}
-.cartao .rot{font:500 .72rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--primary);margin-bottom:10px}
+.cartao p{font-size:1rem;color:var(--text)}
+.cartao .rot{font:600 .88rem Inter,system-ui,sans-serif;color:var(--primary);margin-bottom:8px}
 .cartao h3{margin-bottom:10px;font-size:1.2rem}
 
 /* trilha */
@@ -137,21 +109,24 @@ section{padding:64px 0;position:relative}
 .trilha b{display:block;font:600 1.08rem "Space Grotesk",sans-serif;color:#fff;margin-bottom:4px}
 .trilha span{color:#c9d1d9;font-size:.96rem}
 
+/* carrossel dos exemplos: arrasta de lado, um cartão por vez */
+.telas{list-style:none;margin:30px -20px 0;padding:4px 20px 18px;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:20px;-webkit-overflow-scrolling:touch}
+.telas>li{flex:0 0 min(76vw,270px);scroll-snap-align:start;display:flex;flex-direction:column;padding:14px 14px 20px}
+.telas figure{margin:0 0 14px}
+.telas video,.telas img{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:14px;border:1px solid var(--line);background:#000}
+.telas figcaption{font-size:.82rem;color:var(--muted);text-align:center;margin-top:8px}
+.telas h3{font-size:1rem;margin-bottom:6px}
+.telas p{font-size:.95rem;color:var(--text);margin:0}
+.arraste{font-size:.85rem;color:var(--muted);margin:0}
+.carrossel{position:relative}
+.seta{display:none;position:absolute;top:50%;z-index:2;width:56px;height:56px;margin-top:-37px;border-radius:50%;border:1px solid rgba(232,163,61,.6);background:rgba(8,11,16,.92);color:var(--primary);font:400 2.2rem/1 "Space Grotesk",sans-serif;cursor:pointer;place-items:center;padding:0 0 4px;box-shadow:0 10px 30px -10px #000;transition:background .2s,color .2s,opacity .2s}
+.seta:hover{background:var(--primary);color:#0b0f14}
+.seta:disabled{opacity:0;pointer-events:none}
+.seta.ant{left:-16px}.seta.prox{right:-16px}
+
 /* autor */
 .autor{display:grid;gap:26px;align-items:center}
-.foto{width:168px;height:168px;border-radius:28px;object-fit:cover;border:1px solid rgba(232,163,61,.5);box-shadow:0 0 0 6px rgba(232,163,61,.08),0 30px 60px -20px rgba(232,163,61,.45);margin:0 auto}
-.numeros{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0}
-.numeros div{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px}
-.numeros div:last-child:nth-child(odd){grid-column:1/-1}
-.raiox-box{display:grid;gap:10px;margin:26px 0 8px;padding:18px;border:1px solid rgba(232,163,61,.45);border-radius:18px;background:linear-gradient(180deg,rgba(232,163,61,.08),rgba(232,163,61,.02));box-shadow:0 0 40px -16px rgba(232,163,61,.6)}
-.raiox-box label{font-weight:600;color:var(--text)}
-.raiox-box span{font-size:.88rem;color:var(--muted)}
-.raiox-linha{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
-.raiox-linha input{flex:1 1 220px;min-width:0;height:54px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit;font-size:1rem}
-.raiox-linha input:focus{outline:2px solid var(--primary);outline-offset:2px}
-.raiox-linha .btn{flex:0 0 auto}
-.numeros strong{display:block;font:700 clamp(1.5rem,6vw,2.1rem)/1.1 "Space Grotesk",sans-serif;color:var(--primary)}
-.numeros span{font-size:.82rem;color:var(--muted)}
+.foto{width:168px;height:168px;border-radius:28px;object-fit:cover;border:1px solid rgba(232,163,61,.5);box-shadow:0 24px 50px -24px rgba(0,0,0,.9);margin:0 auto}
 
 /* oferta */
 .oferta{display:grid;gap:20px}
@@ -159,8 +134,8 @@ ul.lista{list-style:none;padding:0;margin:0;display:grid;gap:12px}
 ul.lista li{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 18px 18px 60px;position:relative;font-size:.97rem;color:#c9d1d9}
 ul.lista li b{display:block;color:#fff;font-size:1.02rem;margin-bottom:2px}
 ul.lista li::before{content:attr(data-n);position:absolute;left:16px;top:18px;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font:500 .78rem var(--mono);color:#0B0F14;background:linear-gradient(180deg,#F5B654,var(--primary))}
-.caixa{position:relative;border-radius:24px;padding:30px 22px;text-align:center;background:linear-gradient(180deg,#1A212B,var(--surface));border:1px solid rgba(232,163,61,.55);box-shadow:0 0 90px -30px rgba(232,163,61,.7)}
-.preco{font:700 clamp(3.6rem,17vw,5.4rem)/1 "Space Grotesk",sans-serif;letter-spacing:-.04em;background:linear-gradient(180deg,#FFE2B0,var(--primary));-webkit-background-clip:text;background-clip:text;color:transparent;margin:6px 0 8px}
+.caixa{position:relative;border-radius:24px;padding:30px 22px;text-align:center;background:linear-gradient(180deg,#1A212B,var(--surface));border:1px solid rgba(232,163,61,.55);box-shadow:0 30px 60px -30px rgba(0,0,0,.9)}
+.preco{font:700 clamp(3.6rem,17vw,5.4rem)/1 "Space Grotesk",sans-serif;letter-spacing:-.04em;color:var(--primary);margin:6px 0 8px}
 .preco small{font-size:.38em;letter-spacing:0;vertical-align:.9em;margin-right:4px}
 .caixa .btn{display:block;margin-top:18px}
 .garantia{display:grid;justify-items:center;text-align:center;gap:14px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:24px}
@@ -172,7 +147,7 @@ ul.lista li::before{content:attr(data-n);position:absolute;left:16px;top:18px;wi
 .caminhos{display:grid;gap:14px;margin:26px 0}
 .caminho{border-radius:18px;padding:22px;border:1px solid var(--line);background:var(--surface)}
 .caminho.b{border-color:rgba(232,163,61,.55);background:linear-gradient(180deg,rgba(232,163,61,.12),var(--surface))}
-.caminho .rot{font:500 .72rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.caminho .rot{font:600 .88rem Inter,system-ui,sans-serif;color:var(--muted);margin-bottom:8px}
 .caminho.b .rot{color:var(--primary)}
 .caminho p{margin:0}
 
@@ -201,8 +176,9 @@ footer a{color:var(--muted)}
 /* entrada ao rolar */
 .js .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
 .js .rv.vis{opacity:1;transform:none}
-.js .rv.d1{transition-delay:.1s}.js .rv.d2{transition-delay:.2s}.js .rv.d3{transition-delay:.3s}
 
+
+@media (max-width:899px){.hero-arte{display:none}}
 /* PC: outro desenho */
 @media (min-width:900px){
   body{font-size:18px;padding-bottom:0}
@@ -212,20 +188,21 @@ footer a{color:var(--muted)}
   .hero{text-align:left;padding:84px 0 96px}
   .hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
   .hero .lead{margin-left:0}
-  .hero::before{background:radial-gradient(560px 420px at 76% 40%,rgba(232,163,61,.24),transparent 70%),linear-gradient(var(--line) 1px,transparent 1px) 0 0/56px 56px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/56px 56px;-webkit-mask-image:radial-gradient(70% 80% at 60% 40%,#000,transparent);mask-image:radial-gradient(70% 80% at 60% 40%,#000,transparent)}
+  .hero::before{background:radial-gradient(560px 420px at 76% 40%,rgba(232,163,61,.16),transparent 70%)}
   .hero-arte{margin-top:0}
-  .cel{width:320px;transform:rotate(4deg)}
-  @keyframes flutua{0%,100%{transform:rotate(4deg)}50%{transform:rotate(3deg) translateY(-14px)}}
   .duas{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
   .duas.inv>:first-child{order:2}
   .dores{grid-template-columns:1fr 1fr}
-  .versus{grid-template-columns:1fr 1fr;gap:20px}
   .grade.tres{grid-template-columns:repeat(3,1fr);gap:20px}
-  .trilha{grid-template-columns:repeat(6,1fr);gap:18px;margin-top:48px}
+  .trilha{grid-template-columns:repeat(3,1fr);gap:18px 28px;margin-top:48px}
   .trilha li{padding:58px 0 0}
   .trilha li::after{left:50px;right:-18px;top:20px;bottom:auto;width:auto;height:1px;background:linear-gradient(90deg,var(--primary),rgba(232,163,61,.15))}
+  .trilha li:nth-child(3n)::after{display:none}
   .trilha b{font-size:1rem}
   .trilha span{font-size:.88rem}
+  .telas{margin-inline:0;padding-inline:0;scroll-padding:0;scrollbar-width:none}
+  .telas::-webkit-scrollbar{display:none}
+  .seta{display:grid}
   .autor{grid-template-columns:300px 1fr;gap:64px}
   .foto{width:300px;height:340px;border-radius:36px;transform:rotate(-3deg)}
   .oferta{grid-template-columns:1.25fr .75fr;gap:32px;align-items:start}
@@ -240,7 +217,6 @@ footer a{color:var(--muted)}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
-  .notif{opacity:1}.traco{stroke-dashoffset:0}
   .js .rv{opacity:1;transform:none}
   html{scroll-behavior:auto}
 }
@@ -250,7 +226,7 @@ footer a{color:var(--muted)}
 <header class="topo">
   <div class="wrap">
     <a class="marca" href="/criativosquevendem/">Criativos <span>que Vendem</span></a>
-    <a class="btn p" href="https://pay.cakto.com.br/39mjmjw">Quero por R$ 47</a>
+    <a class="btn p" href="#exemplos">Ver exemplos</a>
   </div>
 </header>
 
@@ -261,8 +237,7 @@ footer a{color:var(--muted)}
       <div class="selo"><i></i>Skill do Claude Code · para quem anuncia o próprio produto</div>
       <h1>Como ter <em>anúncios novos toda semana que vendem</em> sem gravar, sem editor e sem agência</h1>
       <p class="lead">Mesmo que você nunca tenha escrito um roteiro, não saiba o que é gancho e ache que "não é de marketing".</p>
-      <a class="btn" href="https://pay.cakto.com.br/39mjmjw">Quero os meus criativos</a>
-      <p class="nota">R$ 47, uma vez só · instala em 10 minutos · 7 dias de garantia</p>
+      <p class="nota">Lê até o fim. Os criativos de exemplo estão no meio da página, e o preço no fim.</p>
     </div>
     <div class="hero-arte" aria-hidden="true">
       <div class="term" style="width:min(420px,88vw)">
@@ -290,7 +265,7 @@ footer a{color:var(--muted)}
       <h2>Imagina a cena.</h2>
       <p>Segunda de manhã. Você abre o gerenciador e tem cinco anúncios novos rodando, cada um com um ângulo diferente, cada um parecendo um vídeo que alguém postou de verdade.</p>
       <p>Você não gravou nada. Não abriu editor. Não ficou até meia-noite tentando escrever um gancho que não fosse vergonhoso.</p>
-      <p>Na quinta, você olha os números e um deles vendeu barato. Você diz "esse ganha o conjunto", e o próximo lote já nasce dele.</p>
+      <p>Na quinta, você olha os números e um deles vendeu barato. Você deixa só ele rodando, e os cinco seguintes já nascem dele.</p>
       <p class="destaque">O anúncio deixa de ser a parte que você adia e vira uma rotina de 20 minutos por semana.</p>
       <p>É isso que acontece quando o seu Claude sabe fazer criativo do jeito que quem vive disso faz. E é isso que a skill coloca dentro dele.</p>
     </div>
@@ -342,7 +317,7 @@ footer a{color:var(--muted)}
       <div class="cartao rv d2">
         <div class="rot">Mentira nº 3</div>
         <h3>"Eu testo um, se não vender, troco."</h3>
-        <p>Um por vez é aposta. Cinco diferentes no mesmo conjunto, lidos por custo por início de checkout e custo por venda, é teste. O que vende ganha o conjunto e vira o molde do próximo lote. Em três semanas você sabe o que o seu público responde.</p>
+        <p>Um por vez é aposta. Cinco diferentes rodando juntos, julgados por quanto custou cada pessoa que chegou na tela de pagamento e cada venda, é teste. O que vende fica sozinho no ar e vira o molde dos próximos cinco. Em três semanas você sabe o que o seu público responde.</p>
       </div>
     </div>
   </div>
@@ -363,47 +338,37 @@ footer a{color:var(--muted)}
       <li class="rv"><b>Plano</b><span>Lote de 5 criativos, diferentes em ângulo, formato e nível. Com a verba certa pro seu ticket.</span></li>
       <li class="rv d1"><b>Roteiro</b><span>Gancho do banco, 6 partes, nota mínima 90. Plano de câmera cena por cena.</span></li>
       <li class="rv d2"><b>Produção</b><span>Cenas e takes por IA com personagem e lugar travados. Custo na tela antes de gerar.</span></li>
+      <li class="rv"><b>Edição</b><span>Corte a cada 2 a 3 s, legenda palavra por palavra, trilha baixa, chamada no fim. Duas versões: a que parece conteúdo e a completa.</span></li>
+      <li class="rv d1"><b>Orgânico</b><span>3 vídeos por dia pra TikTok, Reels e Shorts, 30 dias planejados. O que viralizar de graça vira anúncio pago.</span></li>
+      <li class="rv d2"><b>Leitura</b><span>Você cola os números do gerenciador e ele diz o que ganhou, o que pausa e como nasce o próximo lote.</span></li>
     </ol>
   </div>
 </section>
 
-<section>
+<section id="exemplos">
   <div class="wrap">
     <div class="prosa rv">
-      <div class="olho">Por dentro</div>
-      <h2>O que vem instalado</h2>
+      <div class="olho">Exemplos de verdade</div>
+      <h2>Criativos que saíram <em>deste método</em></h2>
+      <p>Tudo aqui foi feito do jeito que a skill faz: pesquisa, gancho do banco, roteiro em 6 partes, personagem travado, cenas e takes por IA, voz, legenda dinâmica. Formatos diferentes, níveis diferentes, o mesmo processo. Nenhum foi gravado com câmera.</p>
+      <p>Os cinco primeiros são de um produto meu e os cinco últimos são a campanha de outro produto meu, um anúncio pra cada momento do cliente. Todos rodaram de verdade no Meta Ads.</p>
+      <p class="arraste">Arraste para o lado</p>
     </div>
-    <div class="grade tres" style="margin-top:30px">
-      <div class="cartao rv">
-        <div class="rot">Swipe file</div>
-        <h3>201 ganchos, 78 ângulos, 50 formatos</h3>
-        <p>Cada formato com câmera, edição, por que prende, cuidados e a transcrição dos vídeos de referência. Cada gancho com o ângulo e o nível de consciência. O Claude escolhe de lá, não inventa.</p>
-      </div>
-      <div class="cartao rv d1">
-        <div class="rot">Roteiro</div>
-        <h3>O anúncio da descoberta</h3>
-        <p>Gancho, espelho, crença, quebra, atalho, chamada. O produto só entra no último terço. Uma régua automática dá a nota e aponta frase de IA, enchimento e promessa que a Meta reprova.</p>
-      </div>
-      <div class="cartao rv d2">
-        <div class="rot">Produção</div>
-        <h3>Cenas, takes e voz pela API do Google</h3>
-        <p>Imagens de cada cena com o mesmo personagem, takes animados de 3 a 6 s com um movimento de câmera por plano, e 8 vozes pra você ouvir e escolher. Funciona também com Higgsfield, Freepik e o Flow.</p>
-      </div>
-      <div class="cartao rv">
-        <div class="rot">Edição</div>
-        <h3>Corte a cada 2 a 3 s, legenda dinâmica, trilha</h3>
-        <p>Cinco modelos de legenda palavra por palavra, cor e fonte da sua marca, manchete no gancho, trilha por baixo da voz, fecho com a chamada. Sai em duas versões: a que parece conteúdo e a completa.</p>
-      </div>
-      <div class="cartao rv d1">
-        <div class="rot">Orgânico</div>
-        <h3>3 vídeos por dia, 30 dias planejados</h3>
-        <p>TikTok, Reels e Shorts com o mesmo arquivo. Mesmo personagem o mês inteiro. O que viralizar de graça vira anúncio pago no lote seguinte.</p>
-      </div>
-      <div class="cartao rv d2">
-        <div class="rot">Leitura</div>
-        <h3>Vendeu faz isso, não vendeu faz aquilo</h3>
-        <p>Você cola os números do gerenciador e ele dá o veredito de cada criativo. Nunca por clique. O vencedor vira molde; o livro de criativos guarda o que já morreu pra não refazer.</p>
-      </div>
+    <div class="carrossel">
+    <button type="button" class="seta ant" aria-label="Ver anterior" aria-controls="telas-exemplos" disabled>‹</button>
+    <button type="button" class="seta prox" aria-label="Ver próximo" aria-controls="telas-exemplos">›</button>
+    <ul class="telas" id="telas-exemplos" tabindex="0" aria-label="Criativos de exemplo feitos com o método">
+      <li class="cartao"><figure><video src="exemplos/hq-obra.mp4" poster="exemplos/hq-obra.jpg" width="540" height="960" controls playsinline preload="none" aria-label="O mestre de obras que descobriu a prefeitura"></video><figcaption>vídeo 100% por IA, estilo animado</figcaption></figure><div class="rot">Pra quem ainda não sabe que tem o problema</div><h3>O mestre de obras que descobriu a prefeitura</h3><p>Abre com um número real na primeira imagem, mesmo personagem em todas as cenas, corte a cada 2 s, legenda palavra por palavra.</p></li>
+      <li class="cartao"><figure><video src="exemplos/novelinha-marcos.mp4" poster="exemplos/novelinha-marcos.jpg" width="540" height="960" controls playsinline preload="none" aria-label="Capítulo 1 da série do Marcos"></video><figcaption>vídeo 100% por IA, estilo realista</figcaption></figure><div class="rot">Pra quem sente o problema</div><h3>Capítulo 1 da série do Marcos</h3><p>Cena de verdade, com fala nativa em português. Parece conteúdo: ninguém olha pra lente até a chamada.</p></li>
+      <li class="cartao"><figure><video src="exemplos/dialogo-padaria.mp4" poster="exemplos/dialogo-padaria.jpg" width="540" height="960" controls playsinline preload="none" aria-label="Duas pessoas conversando na padaria"></video><figcaption>vídeo 100% por IA, estilo desenho</figcaption></figure><div class="rot">Pra quem ainda não sabe que tem o problema</div><h3>Duas pessoas conversando na padaria</h3><p>O formato que mais vende hoje: a crença do público na boca de um personagem e a quebra na boca do outro.</p></li>
+      <li class="cartao"><figure><video src="exemplos/anjinho-oficina.mp4" poster="exemplos/anjinho-oficina.jpg" width="540" height="960" controls playsinline preload="none" aria-label="Anjinho e diabinho na oficina"></video><figcaption>vídeo 100% por IA, estilo animado</figcaption></figure><div class="rot">Pra quem está comparando saídas</div><h3>Anjinho e diabinho na oficina</h3><p>O diabinho fala o que o cliente pensa; o anjinho responde com o fato.</p></li>
+      <li class="cartao"><figure><video src="exemplos/hq-marmita-conta.mp4" poster="exemplos/hq-marmita-conta.jpg" width="540" height="960" controls playsinline preload="none" aria-label="A marmiteira faz a conta"></video><figcaption>vídeo 100% por IA, com a tela do produto</figcaption></figure><div class="rot">Pra quem já conhece o produto</div><h3>A marmiteira faz a conta</h3><p>A prova aparece na tela do produto, real. O produto só entra no último terço.</p></li>
+      <li class="cartao"><figure><video src="https://marketeiro.pro/demo/anuncio-nivel1.mp4" poster="https://marketeiro.pro/demo/anuncio-nivel1.webp" width="540" height="960" controls playsinline preload="none" aria-label="A história do Caio no dia do lançamento"></video><figcaption>vídeo 100% por IA</figcaption></figure><div class="rot">Pra quem ainda não sabe que tem o problema</div><h3>A história do Caio no dia do lançamento</h3><p>Uma história em que o cliente se enxerga, sem o produto aparecer.</p></li>
+      <li class="cartao"><figure><video src="https://marketeiro.pro/demo/anuncio-nivel2.mp4" poster="https://marketeiro.pro/demo/anuncio-nivel2.webp" width="540" height="960" controls playsinline preload="none" aria-label="Vender todo dia sem agência"></video><figcaption>vídeo 100% por IA</figcaption></figure><div class="rot">Pra quem sente o problema</div><h3>Vender todo dia sem agência</h3><p>O problema ganha nome e aparece a saída.</p></li>
+      <li class="cartao"><figure><video src="https://marketeiro.pro/demo/anuncio-nivel3.mp4" poster="https://marketeiro.pro/demo/anuncio-nivel3.webp" width="540" height="960" controls playsinline preload="none" aria-label="Agência, freelancer, sozinho ou um quarto caminho"></video><figcaption>vídeo 100% por IA</figcaption></figure><div class="rot">Pra quem está comparando saídas</div><h3>Agência, freelancer, sozinho ou um quarto caminho</h3><p>Os caminhos lado a lado, e o seu no meio deles.</p></li>
+      <li class="cartao"><figure><img src="https://marketeiro.pro/demo/anuncio-nivel4.webp" width="540" height="960" loading="lazy" alt="Sua campanha pronta, sem agência e sem contrato"><figcaption>imagem, feita por IA</figcaption></figure><div class="rot">Pra quem já conhece o produto</div><h3>Sua campanha pronta, sem agência e sem contrato</h3><p>O estático do lote: promessa sem o que travava a compra.</p></li>
+      <li class="cartao"><figure><img src="https://marketeiro.pro/demo/anuncio-nivel5.webp" width="540" height="960" loading="lazy" alt="Receba os anúncios prontos"><figcaption>imagem, feita por IA</figcaption></figure><div class="rot">Pra quem já quer comprar</div><h3>Receba os anúncios prontos</h3><p>Pra quem já quer comprar: só o próximo passo.</p></li>
+    </ul>
     </div>
   </div>
 </section>
@@ -414,7 +379,7 @@ footer a{color:var(--muted)}
       <img class="foto rv" src="/assets/thallis.webp" alt="Thallis Ribeiro" width="300" height="340">
       <div class="rv d1">
         <div class="olho">Quem fez</div>
-        <h2>É o que eu uso nos meus produtos</h2>
+        <h2>Os exemplos acima são meus</h2>
         <p>Sou o Thallis Ribeiro. Construo software e vendo por anúncio, com o meu dinheiro, todo dia. Já investi mais de R$ 800 mil em anúncios nos meus próprios produtos.</p>
         <p>Essa skill é o método que o meu Claude segue pra fazer os meus criativos, escrito pra funcionar no seu. Sem aula, sem teoria: é ele trabalhando com você.</p>
       </div>
@@ -442,7 +407,8 @@ footer a{color:var(--muted)}
         <div class="preco"><small>R$</small>47</div>
         <p class="muted" style="margin-bottom:0">Uma vez só. Sem mensalidade. Atualizações da versão 1 incluídas.</p>
         <a class="btn" href="https://pay.cakto.com.br/39mjmjw">Quero por R$ 47</a>
-        <p class="nota">Pix ou cartão. O link de acesso chega no seu e-mail assim que o pagamento cai.</p>
+        <p class="nota">Pix ou cartão. Na hora: o link de acesso chega no seu e-mail, com o arquivo e os 5 passos de instalação.</p>
+        <p class="nota">Você precisa do Claude Code e de uma chave do Google, que é grátis de criar. Cada vídeo gerado custa uns R$ 12 de IA, e a skill mostra o custo antes de gerar.</p>
       </div>
     </div>
   </div>
@@ -466,7 +432,7 @@ footer a{color:var(--muted)}
         </svg>
         <div>
           <h3 style="font-size:1.35rem;margin-bottom:8px">O risco é meu</h3>
-          <p>Instale, rode o primeiro lote. Se em 7 dias depois da compra você achar que não é pra você, por qualquer motivo, me chama no WhatsApp e eu devolvo os seus R$ 47 no Pix. Sem pergunta.</p>
+          <p>Instale, rode o primeiro lote. Se em 7 dias depois da compra você achar que não é pra você, por qualquer motivo, me chama no <a href="https://wa.me/5573988899345?text=Oi%20Thallis%2C%20comprei%20a%20skill%20Criativos%20que%20Vendem" target="_blank" rel="noopener">WhatsApp</a> e eu devolvo os seus R$ 47 no Pix. Sem pergunta.</p>
         </div>
       </div>
     </div>
@@ -490,7 +456,7 @@ footer a{color:var(--muted)}
       </div>
     </div>
     <p class="centro rv">O produto você já tem. Falta ele aparecer do jeito certo.</p>
-    <p class="centro rv" style="margin-top:28px"><a class="btn" href="https://pay.cakto.com.br/39mjmjw">Quero os meus criativos</a></p>
+    <p class="centro rv" style="margin-top:28px"><a class="btn" href="https://pay.cakto.com.br/39mjmjw">Quero a skill por R$ 47</a></p>
   </div>
 </section>
 
@@ -520,14 +486,22 @@ footer a{color:var(--muted)}
 </section>
 </main>
 <footer>
-  <div class="wrap">Criativos que Vendem é uma skill feita por <a href="/">Thallis Ribeiro</a>. Este site não é afiliado à Meta, ao Google ou à Anthropic. A tela do terminal nesta página é ilustração. Não prometemos resultado: o resultado com anúncio depende do produto, da oferta e da execução de cada um.</div>
+  <div class="wrap">Criativos que Vendem é uma skill feita por <a href="/">Thallis Ribeiro</a>. Este site não é afiliado à Meta, ao Google ou à Anthropic. A tela do terminal nesta página é ilustração; os vídeos de exemplo são anúncios reais de produtos do autor. Não prometemos resultado: o resultado com anúncio depende do produto, da oferta e da execução de cada um.</div>
 </footer>
 <div class="barra" id="barra">
   <div><b>R$ 47</b>uma vez só · 7 dias de garantia</div>
-  <a class="btn" href="https://pay.cakto.com.br/39mjmjw">Quero</a>
+  <a class="btn" href="https://pay.cakto.com.br/39mjmjw">Quero por R$ 47</a>
 </div>
 <script>
 (function(){
+  // setas do carrossel (PC): um cartão por clique; somem no começo e no fim
+  [].forEach.call(document.querySelectorAll('.carrossel'),function(c){
+    var telas=c.querySelector('.telas'),ant=c.querySelector('.seta.ant'),prox=c.querySelector('.seta.prox');
+    function passo(dir){var li=telas.querySelector('li');telas.scrollBy({left:dir*(li.offsetWidth+parseFloat(getComputedStyle(telas).columnGap||0)),behavior:'smooth'})}
+    function setas(){ant.disabled=telas.scrollLeft<=2;prox.disabled=telas.scrollLeft+telas.clientWidth>=telas.scrollWidth-2}
+    ant.addEventListener('click',function(){passo(-1)});prox.addEventListener('click',function(){passo(1)});
+    telas.addEventListener('scroll',setas,{passive:true});addEventListener('resize',setas);setas();
+  });
   var barra=document.getElementById('barra');
   if(!('IntersectionObserver' in window)){
     document.querySelectorAll('.rv').forEach(function(e){e.classList.add('vis')});
@@ -537,7 +511,7 @@ footer a{color:var(--muted)}
   document.querySelectorAll('.rv').forEach(function(e){io.observe(e)});
   var foraHero=false,naOferta=false;
   function pinta(){barra.classList.toggle('on',foraHero&&!naOferta)}
-  new IntersectionObserver(function(es){foraHero=!es[0].isIntersecting;pinta()}).observe(document.querySelector('.hero .btn'));
+  new IntersectionObserver(function(es){foraHero=!es[0].isIntersecting;pinta()}).observe(document.querySelector('.hero'));
   new IntersectionObserver(function(es){naOferta=es[0].isIntersecting;pinta()}).observe(document.querySelector('.caixa'));
 })();
 </script>
