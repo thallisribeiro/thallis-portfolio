@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Criativos que Vendem: seu acesso</title>
+<meta name="theme-color" content="#0B0F14">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<!-- Página de entrega do produto da Cakto (07/12/2026). O link chega por e-mail depois do pagamento. Sem índice. -->
+<style>
+:root{--primary:#E8A33D;--primary-2:#FFD08A;--bg:#0B0F14;--surface:#11161C;--text:#E6EDF3;--muted:#8B949E;--line:rgba(255,255,255,.08);--mono:"JetBrains Mono",ui-monospace,Consolas,monospace;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 Inter,system-ui,sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:48px 20px 80px}
+h1,h2{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.1;margin:0 0 16px;letter-spacing:-.025em}
+h1{font-size:clamp(1.9rem,6vw,2.8rem)}
+h1 em{font-style:normal;color:var(--primary)}
+h2{font-size:1.35rem;margin-top:40px}
+p{margin:0 0 14px}
+.btn{display:inline-block;background:linear-gradient(180deg,#F5B654,var(--primary));color:#0B0F14;font-weight:700;text-decoration:none;padding:18px 30px;border-radius:14px;font-size:1.08rem;box-shadow:0 10px 34px -10px rgba(232,163,61,.65)}
+.nota{font-size:.88rem;color:var(--muted)}
+ol{padding-left:22px}
+li{margin-bottom:12px}
+code,pre{font-family:var(--mono);font-size:.86rem}
+pre{background:#080B0F;border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow-x:auto}
+code{background:rgba(255,255,255,.06);padding:2px 6px;border-radius:6px}
+.caixa{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;margin:24px 0}
+a{color:var(--primary-2)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Pronto. A skill <em>Criativos que Vendem</em> é sua.</h1>
+  <p>Guarde esta página: ela é o seu acesso. Baixe o arquivo, siga os 5 passos abaixo e em 10 minutos o Claude está fazendo o primeiro lote de criativos com você.</p>
+  <p><a class="btn" href="criativos-que-vendem.zip" download>Baixar a skill (.zip, 500 KB)</a></p>
+  <p class="nota">Versão 1 · 07/12/2026. Quando sair versão nova, o link desta página passa a entregar a nova.</p>
+
+  <h2>Instalar (uma vez)</h2>
+  <ol>
+    <li><b>Tenha o Claude Code.</b> É o Claude no terminal ou no VS Code. Se ainda não tem: <a href="https://claude.com/claude-code" target="_blank" rel="noopener">claude.com/claude-code</a>.</li>
+    <li><b>Descompacte o zip</b> dentro da pasta de skills do Claude:
+      <pre>Windows:   C:\Users\&lt;seu usuário&gt;\.claude\skills\
+Mac/Linux: ~/.claude/skills/</pre>
+      Tem que ficar assim: <code>.claude/skills/criativos-que-vendem/SKILL.md</code>.</li>
+    <li><b>Rode o doctor.</b> Abra o terminal dentro da pasta <code>criativos-que-vendem</code> e digite:
+      <pre>node scripts/doctor.js</pre>
+      Ele diz o que falta (ffmpeg, yt-dlp, faster-whisper) e o comando pra instalar cada um. Repita até ficar tudo OK.</li>
+    <li><b>Cole a chave do Google.</b> Copie <code>.env.exemplo</code> pra <code>.env</code> e cole a chave de <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>. É a única chave. Imagens, takes e voz saem dela, com preço por unidade conhecido (um vídeo de 30 s custa uns US$ 2,50).</li>
+    <li><b>Música.</b> Coloque 1 ou 2 faixas sem Content ID em <code>trilhas/</code> (Pixabay serve). Nomeie pelo clima: <code>descoberta.mp3</code>, <code>tensao.mp3</code>, <code>leve.mp3</code>.</li>
+  </ol>
+
+  <h2>Usar</h2>
+  <div class="caixa">
+    <p>No Claude Code, digite:</p>
+    <pre>/criativos-que-vendem https://o-seu-produto.com.br</pre>
+    <p class="nota" style="margin:0">Ele faz o onboarding, a pesquisa de público, a espionagem, o plano e os criativos, uma etapa por vez, pedindo o seu ok em cada uma. Pode parar e voltar: ele retoma de onde parou.</p>
+  </div>
+  <p>Quer só uma parte? <code>/criativos-que-vendem meu-produto espionagem</code>, <code>... roteiros</code>, <code>... leitura</code>.</p>
+
+  <h2>Dúvida ou problema</h2>
+  <p>Me chama no WhatsApp: <a href="https://wa.me/5573988899345?text=Oi%20Thallis%2C%20comprei%20a%20skill%20Criativos%20que%20Vendem%20e%20preciso%20de%20ajuda" target="_blank" rel="noopener">(73) 98889-9345</a>. Se dentro de 7 dias você achar que não é pra você, o mesmo WhatsApp devolve os R$ 47.</p>
+</div>
+</body>
+</html>
