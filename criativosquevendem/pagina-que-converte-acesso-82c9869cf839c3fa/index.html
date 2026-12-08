@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Página que Converte: seu acesso</title>
+<meta name="theme-color" content="#0B0F14">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<!-- Página de entrega do order bump Página que Converte (08/12/2026). O link chega por e-mail depois do pagamento. Sem índice. -->
+<style>
+:root{--primary:#E8A33D;--primary-2:#FFD08A;--bg:#0B0F14;--surface:#11161C;--text:#E6EDF3;--muted:#8B949E;--line:rgba(255,255,255,.08);--mono:"JetBrains Mono",ui-monospace,Consolas,monospace;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 Inter,system-ui,sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:48px 20px 80px}
+h1,h2{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.1;margin:0 0 16px;letter-spacing:-.025em}
+h1{font-size:clamp(1.9rem,6vw,2.8rem)}
+h1 em{font-style:normal;color:var(--primary)}
+h2{font-size:1.35rem;margin-top:40px}
+p{margin:0 0 14px}
+.btn{display:inline-block;background:linear-gradient(180deg,#F5B654,var(--primary));color:#0B0F14;font-weight:700;text-decoration:none;padding:18px 30px;border-radius:14px;font-size:1.08rem;box-shadow:0 10px 34px -10px rgba(232,163,61,.65)}
+.nota{font-size:.88rem;color:var(--muted)}
+ol{padding-left:22px}
+li{margin-bottom:12px}
+code,pre{font-family:var(--mono);font-size:.86rem}
+pre{background:#080B0F;border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow-x:auto}
+code{background:rgba(255,255,255,.06);padding:2px 6px;border-radius:6px}
+.caixa{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;margin:24px 0}
+a{color:var(--primary-2)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Pronto. A skill <em>Página que Converte</em> é sua.</h1>
+  <p>Guarde esta página: ela é o seu acesso. Baixe o arquivo, siga os 3 passos abaixo e o Claude escreve e monta a página de vendas pra onde os seus anúncios vão mandar gente.</p>
+  <p><a class="btn" href="pagina-que-converte.zip" download>Baixar a skill (.zip, 34 KB)</a></p>
+  <p class="nota">Versão 1 · 08/12/2026. Quando sair versão nova, o link desta página passa a entregar a nova.</p>
+
+  <h2>Instalar (uma vez)</h2>
+  <ol>
+    <li><b>Tenha o Claude Code.</b> É o Claude no terminal ou no VS Code. Se ainda não tem: <a href="https://claude.com/claude-code" target="_blank" rel="noopener">claude.com/claude-code</a>.</li>
+    <li><b>Descompacte o zip</b> dentro da pasta de skills do Claude (a mesma do Criativos que Vendem):
+      <pre>Windows:   C:\Users\&lt;seu usuário&gt;\.claude\skills\
+Mac/Linux: ~/.claude/skills/</pre>
+      Tem que ficar assim: <code>.claude/skills/pagina-que-converte/SKILL.md</code>.</li>
+    <li><b>Rode o doctor.</b> Abra o terminal dentro da pasta <code>pagina-que-converte</code> e digite:
+      <pre>node scripts/doctor.js</pre>
+      Só precisa do Node 18 ou mais. Se aparecer "node não é reconhecido", instale a versão LTS em <a href="https://nodejs.org" target="_blank" rel="noopener">nodejs.org</a>, feche e abra o terminal, e rode de novo. Não precisa de chave nem de conta paga.</li>
+  </ol>
+
+  <h2>Usar</h2>
+  <div class="caixa">
+    <p>No Claude Code, digite:</p>
+    <pre>/pagina-que-converte https://o-seu-produto.com.br</pre>
+    <p class="nota" style="margin:0">Ele lê o seu produto, pergunta só o que falta (se você já fez o briefing no Criativos que Vendem, ele reaproveita), escreve a carta de vendas, monta a página num arquivo só, revisa com nota e mostra como publicar de graça na Netlify, no GitHub Pages ou na Vercel.</p>
+  </div>
+  <p>Quer só uma parte? <code>/pagina-que-converte meu-produto carta</code>, <code>... revisar</code>, <code>... publicar</code>.</p>
+  <p>Já tem página e quer a nota dela? Salve o HTML e rode <code>node scripts/revisar-pagina.js minha-pagina.html</code>.</p>
+
+  <h2>Dúvida ou problema</h2>
+  <p>Me chama no WhatsApp: <a href="https://wa.me/5573988899345?text=Oi%20Thallis%2C%20comprei%20a%20skill%20P%C3%A1gina%20que%20Converte%20e%20preciso%20de%20ajuda" target="_blank" rel="noopener">(73) 98889-9345</a>. Se dentro de 7 dias você achar que não é pra você, o mesmo WhatsApp devolve os R$ 27.</p>
+</div>
+</body>
+</html>

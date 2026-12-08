@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Carrossel em Massa: seu acesso</title>
+<meta name="theme-color" content="#0B0F14">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<!-- Página de entrega do order bump Carrossel em Massa (08/12/2026). O link chega por e-mail depois do pagamento. Sem índice. -->
+<style>
+:root{--primary:#E8A33D;--primary-2:#FFD08A;--bg:#0B0F14;--surface:#11161C;--text:#E6EDF3;--muted:#8B949E;--line:rgba(255,255,255,.08);--mono:"JetBrains Mono",ui-monospace,Consolas,monospace;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 Inter,system-ui,sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:48px 20px 80px}
+h1,h2{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.1;margin:0 0 16px;letter-spacing:-.025em}
+h1{font-size:clamp(1.9rem,6vw,2.8rem)}
+h1 em{font-style:normal;color:var(--primary)}
+h2{font-size:1.35rem;margin-top:40px}
+p{margin:0 0 14px}
+.btn{display:inline-block;background:linear-gradient(180deg,#F5B654,var(--primary));color:#0B0F14;font-weight:700;text-decoration:none;padding:18px 30px;border-radius:14px;font-size:1.08rem;box-shadow:0 10px 34px -10px rgba(232,163,61,.65)}
+.nota{font-size:.88rem;color:var(--muted)}
+ol,ul{padding-left:22px}
+li{margin-bottom:12px}
+code,pre{font-family:var(--mono);font-size:.86rem}
+pre{background:#080B0F;border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow-x:auto}
+code{background:rgba(255,255,255,.06);padding:2px 6px;border-radius:6px}
+.caixa{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;margin:24px 0}
+a{color:var(--primary-2)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Pronto. A skill <em>Carrossel em Massa</em> é sua.</h1>
+  <p>Guarde esta página: ela é o seu acesso. Baixe o arquivo, siga os 3 passos abaixo e cada roteiro que você já tem vira carrossel, post no X e texto no LinkedIn.</p>
+  <p><a class="btn" href="carrossel-em-massa.zip" download>Baixar a skill (.zip, 215 KB)</a></p>
+  <p class="nota">Versão 1 · 08/12/2026. Quando sair versão nova, o link desta página passa a entregar a nova.</p>
+
+  <h2>O que ela faz com cada conteúdo</h2>
+  <ul>
+    <li>Carrossel de 7 a 10 slides pro Instagram e TikTok, já desenhado, com o seu @ no rodapé.</li>
+    <li>O mesmo carrossel em PDF, que o LinkedIn mostra como carrossel.</li>
+    <li>Um vídeo dos slides passando, pro Reels, TikTok e Shorts.</li>
+    <li>Um post longo pro X e um texto pro LinkedIn.</li>
+    <li>Um plano de 30 dias com 3 posts por dia, reaproveitando cada peça.</li>
+  </ul>
+
+  <h2>Instalar (uma vez)</h2>
+  <ol>
+    <li><b>Tenha o Claude Code.</b> É o Claude no terminal ou no VS Code. Se ainda não tem: <a href="https://claude.com/claude-code" target="_blank" rel="noopener">claude.com/claude-code</a>.</li>
+    <li><b>Descompacte o zip</b> dentro da pasta de skills do Claude, ao lado da Criativos que Vendem se você tiver:
+      <pre>Windows:   C:\Users\&lt;seu usuário&gt;\.claude\skills\
+Mac/Linux: ~/.claude/skills/</pre>
+      Tem que ficar assim: <code>.claude/skills/carrossel-em-massa/SKILL.md</code>.</li>
+    <li><b>Rode o doctor.</b> Abra o terminal dentro da pasta <code>carrossel-em-massa</code> e digite:
+      <pre>python scripts/doctor.py</pre>
+      Ele confere o Python e o ffmpeg (quem já usa a Criativos que Vendem tem os dois) e diz como instalar o que faltar. Repita até ficar tudo OK. Não precisa de chave nem de Canva: os slides são desenhados no seu computador, de graça.</li>
+  </ol>
+
+  <h2>Usar</h2>
+  <div class="caixa">
+    <p>No Claude Code, digite:</p>
+    <pre>/carrossel-em-massa</pre>
+    <p class="nota" style="margin:0">Ele pergunta o nome do seu negócio, o seu @ e o modelo dos slides (claro, escuro ou amarelo), uma coisa por vez. Se você tem a Criativos que Vendem, ele acha os seus roteiros sozinho. Se não tem, cole um texto ou mande o arquivo de um vídeo.</p>
+  </div>
+  <p>Quer só uma parte? <code>/carrossel-em-massa meu-app carrossel</code>, <code>... textos</code>, <code>... plano</code>.</p>
+
+  <h2>Dúvida ou problema</h2>
+  <p>Me chama no WhatsApp: <a href="https://wa.me/5573988899345?text=Oi%20Thallis%2C%20comprei%20a%20skill%20Carrossel%20em%20Massa%20e%20preciso%20de%20ajuda" target="_blank" rel="noopener">(73) 98889-9345</a>. Se dentro de 7 dias você achar que não é pra você, o mesmo WhatsApp devolve os R$ 17.</p>
+</div>
+</body>
+</html>
