@@ -6,7 +6,7 @@
 <title>Criativos que Vendem: anúncios que parecem conteúdo, feitos pelo seu Claude</title>
 <meta name="description" content="Como ter 5 anúncios novos por semana que parecem conteúdo e vendem, sem gravar, sem editor e sem agência. A skill do Claude Code com o método inteiro, por R$ 47.">
 <link rel="canonical" href="https://thallisribeiro.com.br/criativosquevendem/">
-<meta name="theme-color" content="#EDEFF2">
+<meta name="theme-color" content="#FFD400">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Como ter anúncios que vendem toda semana sem gravar, sem editor e sem agência">
 <meta property="og:description" content="Criativos que Vendem: a skill do Claude Code com pesquisa, espionagem, roteiro, produção e edição. R$ 47, uma vez só.">
@@ -29,7 +29,7 @@
      tráfego pago (API da Meta, 08/12/2026). Nunca custo, CPA nem valor de venda (Thallis, 08/12). Copy da carta mantida. Sem
      botão de compra até os exemplos ("pra pessoa ler"). Checkout na Cakto (produto 4ZYR7DH, oferta 39mjmjw, R$ 47). -->
 <style>
-:root{--chao:#EDEFF2;--ficha:#FFFFFF;--tinta:#121418;--texto:#2B2F37;--suave:#565C68;--fio:#D7DBE1;--vivo:#178A4C;--legenda:#FFD400;--tela:#0E1013;
+:root{--chao:#EDEFF2;--ficha:#FFFFFF;--tinta:#121418;--texto:#2B2F37;--suave:#565C68;--fio:#D7DBE1;--vivo:#178A4C;--legenda:#FFD400;--sol:#FFD400;--noite:#14161B;--noite-2:#1D2027;--noite-fio:#2C303A;--noite-texto:#C7CBD4;--noite-suave:#9AA0AC;--vivo-claro:#3FD07E;--tela:#0E1013;
 --tit:"Archivo","Segoe UI",system-ui,sans-serif;--corpo:"Hanken Grotesk","Segoe UI",system-ui,sans-serif;color-scheme:light}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -205,6 +205,61 @@ footer a{color:var(--suave)}
   html{scroll-behavior:auto}
   .btn,.barra{transition:none}
 }
+
+/* ===== cor (08/12 noite): campos de cor inteiros, não detalhes espalhados ===== */
+section.sol{background:var(--sol);border-top:0}
+section.sol+section,section.noite+section{border-top:0}
+.sol mark{background:var(--tinta);color:var(--sol)}
+.sol .quem,.sol p.lead{color:#2A2500}
+.sol .trio-dica{color:#3D3500}
+.topo{background:var(--sol);border-bottom-color:rgba(18,20,24,.12)}
+.topo a.ver{border-color:rgba(18,20,24,.18)}
+.topo .marca i{background:var(--tinta)}
+section.noite{background:var(--noite);color:var(--noite-texto);border-top:0}
+.noite h2,.noite h3,.noite p b,.noite .dores li b{color:#fff}
+.noite .painel-sub,.noite .fonte{color:var(--noite-suave)}
+.noite .ficha{background:var(--noite-2);border-color:var(--noite-fio)}
+.noite .ficha header,.noite .num dt{color:var(--noite-suave)}
+.noite .num dd,.noite .formato b{color:#fff}
+.noite .formato{color:var(--noite-texto);border-top-color:var(--noite-fio)}
+.noite .status{color:var(--vivo-claro)}
+.noite .status::before{background:var(--vivo-claro);box-shadow:0 0 0 3px rgba(63,208,126,.18)}
+.noite .status.neutro{color:var(--noite-suave)}
+.noite .status.neutro::before{background:var(--noite-suave);box-shadow:none}
+.noite .tela{background:#000;box-shadow:0 18px 40px -20px rgba(0,0,0,.8)}
+.noite .abas button{background:transparent;color:#fff;border-color:var(--noite-fio)}
+.noite .abas button[aria-selected="true"]{background:var(--sol);color:var(--tinta);border-color:var(--sol)}
+.noite .dores li::before{background-color:var(--sol);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 7l10 10M17 7L7 17' stroke='%23121418' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E")}
+.sol .recebe li::before{background-color:var(--tinta);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5.5 12.5l4.2 4.2L18.5 8' fill='none' stroke='%23FFD400' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.sol .recebe span{color:#2A2500}
+
+/* faixa com as capas dos anúncios, rolando sozinha */
+.faixa{background:var(--noite);padding:22px 0;overflow:hidden}
+.faixa .trilho{display:flex;gap:12px;width:max-content;animation:rola 70s linear infinite}
+.faixa img{width:112px;height:199px;object-fit:cover;border-radius:14px;border:4px solid #000;flex:none}
+.faixa:hover .trilho{animation-play-state:paused}
+@keyframes rola{to{transform:translateX(-50%)}}
+
+/* cena com vídeo ao lado */
+.cena{display:grid;gap:28px;align-items:center}
+.cena .tela{max-width:300px;width:100%;justify-self:center}
+
+/* anatomia de um criativo */
+.anatomia{display:grid;gap:22px;align-items:center;margin:34px 0 10px;background:var(--ficha);border:1px solid var(--fio);border-radius:18px;padding:16px}
+.anatomia .tela{max-width:260px;width:100%;justify-self:center}
+.partes{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.partes button{width:100%;text-align:left;display:flex;flex-direction:column;gap:2px;background:var(--chao);border:1px solid var(--fio);border-radius:14px;padding:14px 16px;cursor:pointer;font:inherit;color:var(--texto)}
+.partes button[aria-pressed="true"]{background:var(--sol);border-color:var(--sol)}
+.partes .t{font:700 .8rem var(--corpo);color:var(--suave);font-variant-numeric:tabular-nums}
+.partes b{font:750 1.05rem var(--tit);color:var(--tinta)}
+.partes span:not(.t){font-size:.95rem}
+.partes button[aria-pressed="true"] .t{color:#3D3500}
+@media (min-width:900px){
+  .cena{grid-template-columns:1.2fr .8fr;gap:56px}
+  .anatomia{grid-template-columns:260px 1fr;gap:36px;padding:24px}
+  .faixa img{width:132px;height:235px}
+}
+@media (prefers-reduced-motion:reduce){.faixa{overflow-x:auto}.faixa .trilho{animation:none}}
 </style>
 </head>
 <body>
@@ -216,7 +271,7 @@ footer a{color:var(--suave)}
 </header>
 
 <main>
-<section class="hero">
+<section class="hero sol">
   <div class="wrap">
     <div>
       <p class="quem">Uma skill do Claude Code, pra quem anuncia o próprio produto</p>
@@ -233,9 +288,10 @@ footer a{color:var(--suave)}
     </div>
   </div>
 </section>
+<div class="faixa" aria-label="Capas de anúncios feitos com o método"><div class="trilho"><img src="exemplos/edyv6b.jpg" alt="Capa de um anúncio feito com o método" loading="lazy" width="132" height="235"><img src="exemplos/v5.jpg" alt="Capa de um anúncio feito com o método" loading="lazy" width="132" height="235"><img src="exemplos/festa2conta.jpg" alt="Capa de um anúncio feito com o método" loading="lazy" width="132" height="235"><img src="exemplos/ruacima.jpg" alt="Capa de um anúncio feito com o método" loading="lazy" width="132" height="235"><img src="exemplos/edybalcao1.jpg" alt="Capa de um anúncio feito com o método" loading="lazy" width="132" height="235"><img src="exemplos/natal1.jpg" alt="Capa de um anúncio feito com o método" loading="lazy" width="132" height="235"><img src="exemplos/hq-obra.jpg" alt="Capa de um anúncio feito com o método" loading="lazy" width="132" height="235"><img src="exemplos/novelinha-marcos.jpg" alt="Capa de um anúncio feito com o método" loading="lazy" width="132" height="235"><img src="exemplos/anjinho-oficina.jpg" alt="Capa de um anúncio feito com o método" loading="lazy" width="132" height="235"><img src="exemplos/hq-marmita-conta.jpg" alt="Capa de um anúncio feito com o método" loading="lazy" width="132" height="235"><img src="exemplos/eve1sd.jpg" alt="Capa de um anúncio feito com o método" loading="lazy" width="132" height="235"><img src="exemplos/rua-oficina.jpg" alt="Capa de um anúncio feito com o método" loading="lazy" width="132" height="235"><img src="exemplos/dialogo-padaria.jpg" alt="Capa de um anúncio feito com o método" loading="lazy" width="132" height="235"><img src="exemplos/graficahq.jpg" alt="Capa de um anúncio feito com o método" loading="lazy" width="132" height="235"><img src="exemplos/rua-buffet.jpg" alt="Capa de um anúncio feito com o método" loading="lazy" width="132" height="235"><img src="exemplos/ruacima-obra.jpg" alt="Capa de um anúncio feito com o método" loading="lazy" width="132" height="235"><img src="exemplos/edy1.jpg" alt="Capa de um anúncio feito com o método" loading="lazy" width="132" height="235"><img src="exemplos/edyv6b.jpg" alt="" loading="lazy" width="132" height="235" aria-hidden="true"><img src="exemplos/v5.jpg" alt="" loading="lazy" width="132" height="235" aria-hidden="true"><img src="exemplos/festa2conta.jpg" alt="" loading="lazy" width="132" height="235" aria-hidden="true"><img src="exemplos/ruacima.jpg" alt="" loading="lazy" width="132" height="235" aria-hidden="true"><img src="exemplos/edybalcao1.jpg" alt="" loading="lazy" width="132" height="235" aria-hidden="true"><img src="exemplos/natal1.jpg" alt="" loading="lazy" width="132" height="235" aria-hidden="true"><img src="exemplos/hq-obra.jpg" alt="" loading="lazy" width="132" height="235" aria-hidden="true"><img src="exemplos/novelinha-marcos.jpg" alt="" loading="lazy" width="132" height="235" aria-hidden="true"><img src="exemplos/anjinho-oficina.jpg" alt="" loading="lazy" width="132" height="235" aria-hidden="true"><img src="exemplos/hq-marmita-conta.jpg" alt="" loading="lazy" width="132" height="235" aria-hidden="true"><img src="exemplos/eve1sd.jpg" alt="" loading="lazy" width="132" height="235" aria-hidden="true"><img src="exemplos/rua-oficina.jpg" alt="" loading="lazy" width="132" height="235" aria-hidden="true"><img src="exemplos/dialogo-padaria.jpg" alt="" loading="lazy" width="132" height="235" aria-hidden="true"><img src="exemplos/graficahq.jpg" alt="" loading="lazy" width="132" height="235" aria-hidden="true"><img src="exemplos/rua-buffet.jpg" alt="" loading="lazy" width="132" height="235" aria-hidden="true"><img src="exemplos/ruacima-obra.jpg" alt="" loading="lazy" width="132" height="235" aria-hidden="true"><img src="exemplos/edy1.jpg" alt="" loading="lazy" width="132" height="235" aria-hidden="true"></div></div>
 
 <section>
-  <div class="wrap">
+  <div class="wrap cena">
     <div class="prosa">
       <h2>Imagina a cena.</h2>
       <p>Segunda de manhã. Você abre o gerenciador e tem cinco anúncios novos rodando, cada um com um ângulo diferente, cada um parecendo um vídeo que alguém postou de verdade.</p>
@@ -244,10 +300,11 @@ footer a{color:var(--suave)}
       <p class="destaque">O anúncio deixa de ser a parte que você adia e vira <mark>uma rotina de 20 minutos por semana.</mark></p>
       <p>É isso que acontece quando o seu Claude sabe fazer criativo do jeito que quem vive disso faz. E é isso que a skill coloca dentro dele.</p>
     </div>
+    <div class="tela"><video src="exemplos/hq-obra.mp4" poster="exemplos/hq-obra.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Anúncio em história animada, feito por IA"></video></div>
   </div>
 </section>
 
-<section>
+<section class="noite">
   <div class="wrap">
     <div class="prosa">
       <h2>Agora a cena de verdade.</h2>
@@ -272,8 +329,16 @@ footer a{color:var(--suave)}
     <div class="prosa">
       <h2>Criativo que vende não é arte. <mark>É conta.</mark></h2>
       <p>Quem vive de anúncio não "tem ideias". Segue uma conta: um gancho do banco, um ângulo, um formato que o público já assiste, uma prova real, uma chamada. Troca uma peça, nasce outro criativo. Cinco por lote, todos diferentes, e o número decide.</p>
-      <p>O que separa quem vende de quem gasta são três mentiras.</p>
     </div>
+    <div class="anatomia">
+      <div class="tela"><video id="anat" src="exemplos/festa2conta.mp4" poster="exemplos/festa2conta.jpg" muted playsinline controls preload="metadata" aria-label="Anúncio FESTA2CONTA"></video></div>
+      <ol class="partes" aria-label="As três partes do anúncio, toque pra ir até cada uma">
+        <li><button type="button" data-t="0" aria-pressed="true"><span class="t">0–3 s</span><b>Gancho</b><span>A frase e a imagem que fazem a pessoa parar de rolar. Sai do banco de ganchos, com o fato real do seu produto.</span></button></li>
+        <li><button type="button" data-t="3" aria-pressed="false"><span class="t">3 s em diante</span><b>Corpo</b><span>Derruba a crença que impede a compra, com uma prova real. O produto só entra no último terço.</span></button></li>
+        <li><button type="button" data-t="-4" aria-pressed="false"><span class="t">últimos segundos</span><b>Chamada</b><span>Uma ação só, dita em voz e na tela.</span></button></li>
+      </ol>
+    </div>
+    <div class="prosa"><p>O que separa quem vende de quem gasta são três mentiras.</p></div>
     <div class="mentiras">
       <div>
         <h3>"Preciso gravar ou aparecer."</h3>
@@ -312,7 +377,7 @@ footer a{color:var(--suave)}
   </div>
 </section>
 
-<section id="exemplos">
+<section id="exemplos" class="noite">
   <div class="wrap">
     <div class="prosa">
       <h2>Os anúncios que saíram <mark>deste método</mark></h2>
@@ -362,7 +427,7 @@ footer a{color:var(--suave)}
   </div>
 </section>
 
-<section id="oferta">
+<section id="oferta" class="sol">
   <div class="wrap">
     <h2>Tudo o que você recebe</h2>
     <div class="oferta">
@@ -462,6 +527,11 @@ footer a{color:var(--suave)}
   new IntersectionObserver(function(es){naCaixa=es[0].isIntersecting;pinta()}).observe(document.querySelector('.caixa'));
   // no celular, só o primeiro vídeo da primeira dobra toca sozinho (dados)
   if(matchMedia('(max-width:899px)').matches){document.querySelectorAll('.hero .ficha video').forEach(function(v,i){if(i>0){v.removeAttribute('autoplay');v.pause();v.controls=true;}});}
+  // anatomia: cada parte leva o vídeo até ela
+  var anat=document.getElementById('anat'),partes=[].slice.call(document.querySelectorAll('.partes button'));
+  partes.forEach(function(b){b.addEventListener('click',function(){var t=+b.dataset.t;var vai=function(){anat.currentTime=t<0?Math.max(0,anat.duration+t):t;anat.play().catch(function(){});};
+    if(anat.readyState>=1)vai();else{anat.addEventListener('loadedmetadata',vai,{once:true});anat.load();}
+    partes.forEach(function(x){x.setAttribute('aria-pressed',x===b)});});});
   // abas da biblioteca (setas trocam de aba, como manda o padrão de tablist)
   var abas=[].slice.call(document.querySelectorAll('[role=tab]'));
   function abre(a){abas.forEach(function(b){var on=b===a;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;document.getElementById(b.getAttribute('aria-controls')).hidden=!on;});
