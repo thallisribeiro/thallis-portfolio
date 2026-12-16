@@ -97,7 +97,7 @@
   <ul class="provas">
     <li><div class="icone">1</div><div><b>Nada de conversa no grupo</b><small>Só oferta. Você não recebe "bom dia" nem corrente.</small></div></li>
     <li><div class="icone">2</div><div><b>Poucas e boas</b><small>Oferta passa por filtro de nota, quantidade vendida e desconto antes de ir pro grupo.</small></div></li>
-    <li><div class="icone">3</div><div><b>De bike de entrada a MTB top</b><small>Aro 29, speed, BMX, peça Shimano, capacete, luz, câmara, roupa e o que mais tiver bom preço.</small></div></li>
+    <li><div class="icone">3</div><div><b>Grau, MTB e BMX</b><small>Bike de grau, MTB aro 29, BMX aro 20, peça, capacete, câmara e o que mais tiver bom preço.</small></div></li>
   </ul>
 
   <h2>Como chega no seu celular</h2>
@@ -129,7 +129,9 @@
         ? CANAL_TELEGRAM
         : GRUPOS_WHATSAPP[Math.floor(Math.random() * GRUPOS_WHATSAPP.length)];
       if (!destino) { alert('O grupo abre em instantes. Tente de novo daqui a pouco.'); return; }
-      if (window.fbq) fbq('track', 'Lead', { content_name: canal });
+      // ?n=grau|mtb|bmx no link do anúncio: mostra qual público entra mais barato
+      var nicho = (new URLSearchParams(location.search).get('n') || 'geral').toLowerCase();
+      if (window.fbq) fbq('track', 'Lead', { content_name: canal, content_category: nicho });
       // dá tempo do pixel sair antes de trocar de página
       setTimeout(function () { location.href = destino; }, 300);
     });
