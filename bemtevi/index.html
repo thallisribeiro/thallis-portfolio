@@ -3,11 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<!-- rascunho com notas internas do time (nos balões "?"): noindex até virar a página final -->
+<!-- noindex até a página ir pro domínio próprio -->
 <meta name="robots" content="noindex, nofollow">
 <title>BemTeVi · Provador virtual com IA para lojas de moda</title>
 <meta name="description" content="Sua cliente se vê com a sua roupa antes de comprar. Provador com IA para lojas de moda na Nuvemshop, no site, no Instagram e na loja física.">
 <meta name="theme-color" content="#600a20">
+<meta property="og:type" content="website">
+<meta property="og:title" content="BemTeVi · Sua cliente se vê com a sua roupa antes de comprar">
+<meta property="og:description" content="Provador com IA pra lojas de moda na Nuvemshop. A primeira prova é grátis, numa peça sua.">
+<meta property="og:image" content="https://thallisribeiro.com.br/bemtevi/img/og.jpg">
+<meta property="og:url" content="https://thallisribeiro.com.br/bemtevi/">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,7 +27,6 @@ body{padding-bottom:76px}
 .hero h1.texto em{font-style:normal;color:var(--pink);position:relative;white-space:nowrap}
 .hero h1.texto em svg{position:absolute;left:0;bottom:-.14em;width:100%;height:.24em;color:var(--pink)}
 .hero .subtitle.longo{max-width:30em;margin:clamp(22px,2vw,32px) auto 0;padding:0 5vw;font-size:clamp(18px,1.4vw,23px);line-height:1.5;letter-spacing:-.005em;opacity:.92}
-.hero .nota.canto{position:absolute;right:4vw;top:clamp(80px,7vw,120px)}
 .hero .acoes-hero{display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:clamp(26px,2.4vw,38px)}
 .hero .acoes-hero .btn{font-size:clamp(17px,1.3vw,24px);padding:.75em 1.5em}
 .selos{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;font-size:max(14px,.75em);opacity:.9}
@@ -51,20 +55,12 @@ body{padding-bottom:76px}
 .lead{font-size:clamp(18px,1.5vw,25px);max-width:34em;margin-top:1em}
 .centro .lead{margin-inline:auto}
 .p{max-width:36em;margin-top:1em}
-.duas-col{display:grid;grid-template-columns:1.05fr .95fr;gap:6%;align-items:center}
+.duas-col{display:grid;grid-template-columns:1.05fr .95fr;gap:32px 6%;align-items:center}
 .duas-col.inv{grid-template-columns:.95fr 1.05fr}
 .grande{font-family:Montserrat,sans-serif;font-weight:800;letter-spacing:-.05em;line-height:1.02;font-size:clamp(28px,3.4vw,54px);text-wrap:balance}
 .grande em{font-style:normal;color:var(--berry)}
 .vinho .grande em{color:var(--pink)}
 .mt{margin-top:clamp(36px,4vw,64px)}
-/* nota de copy em balão */
-.nota{position:relative;display:inline-flex;vertical-align:middle}
-.nota>button{width:24px;height:24px;border-radius:50%;background:var(--wine);color:var(--paper);font:700 14px/24px 'DM Sans',sans-serif;text-align:center;border:2px solid var(--paper);box-shadow:0 2px 6px #0003;flex:none}
-.vinho .nota>button{background:var(--pink);color:var(--wine);border-color:var(--wine)}
-.nota .balao{position:absolute;z-index:50;left:50%;bottom:calc(100% + 10px);transform:translateX(-50%);width:min(340px,82vw);background:#173a3d;color:#e9f4f3;font:400 14px/1.45 'DM Sans',sans-serif;letter-spacing:0;text-align:left;border-radius:14px;padding:14px 16px;box-shadow:0 14px 34px #0005;visibility:hidden;opacity:0;transition:opacity .15s}
-.nota .balao:after{content:'';position:absolute;top:100%;left:50%;margin-left:-8px;border:8px solid transparent;border-top-color:#173a3d}
-.nota .balao b{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#8fd3cd;margin-bottom:4px}
-.nota:hover .balao,.nota:focus-within .balao,.nota.aberta .balao{visibility:visible;opacity:1}
 /* celular com vídeo */
 .fone{width:min(100%,300px);aspect-ratio:9/18.6;background:#120a0c;border-radius:42px;padding:11px;box-shadow:0 30px 60px #3b000455,0 0 0 2px #ffffff22 inset;margin-inline:auto;position:relative}
 .fone video,.fone img{width:100%;height:100%;object-fit:cover;border-radius:32px;display:block;background:#2a1318}
@@ -83,13 +79,11 @@ body{padding-bottom:76px}
 .card h3{font-size:clamp(21px,1.6vw,27px);letter-spacing:-.045em;line-height:1.05;margin-bottom:8px}
 .card p{font-size:max(16px,.86em)}
 .fonte{font-size:13px;opacity:.75;margin-top:8px;display:block}
-.falta{display:inline-block;background:#ffe2a8;color:#6b3a00;border-radius:6px;padding:1px 7px;font-size:12px;font-weight:700;letter-spacing:0;vertical-align:middle}
 /* números grandes */
 .numeros{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
 .numero{border:2px solid var(--pink);border-radius:26px;padding:24px 26px}
 .numero b{display:block;font:800 clamp(54px,6vw,96px)/.9 Montserrat,sans-serif;letter-spacing:-.06em;color:var(--pink)}
 .numero span{display:block;margin-top:10px;font-size:max(16px,.86em)}
-.numero span.falta{display:inline-block;margin-top:0;font-size:12px}
 /* carrossel */
 .carrossel{display:grid;grid-auto-flow:column;grid-auto-columns:min(78%,330px);gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 4px 22px;margin:0 -4px;scrollbar-width:thin;scrollbar-color:var(--berry) transparent}
 .carrossel>*{scroll-snap-align:start}
@@ -216,6 +210,8 @@ body{padding-bottom:76px}
 .calc .res b{display:block;white-space:nowrap;font:800 clamp(20px,1.9vw,32px)/1 Montserrat,sans-serif;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
 .calc .res span{display:block;font-size:14px;margin-top:6px;opacity:.85}
 .calc .res div:last-child{background:var(--pink);color:var(--wine)}
+.indica{margin-top:18px;font-size:max(16px,.9em)}
+.indica b{color:var(--pink)}
 /* tabela ✓ ✗ */
 .tabela{overflow-x:auto;border-radius:28px;box-shadow:0 14px 34px #600a2022}
 .tabela table{border-collapse:collapse;width:100%;min-width:680px;background:#fff;font-size:max(15px,.84em)}
@@ -229,26 +225,15 @@ body{padding-bottom:76px}
 .no{background:#f3d7dc;color:var(--berry)}
 .meio{background:#ffe2a8;color:#6b3a00;font-size:13px;width:auto;padding:0 10px;border-radius:99px;height:26px}
 .tabela small{display:block;font-size:12px;opacity:.75;margin-top:4px;font-weight:400}
-/* pilha e bônus */
-.pilha{display:grid;grid-template-columns:repeat(2,1fr);gap:12px 22px}
-.pilha div{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start;padding:14px 0;border-bottom:1.5px solid var(--linha)}
-.pilha div:before{content:"✓";width:30px;height:30px;border-radius:50%;background:var(--berry);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
-.pilha p{font-size:max(16px,.88em)}
-.cupons{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.cupom{background:var(--paper);border:3px dashed var(--wine);border-radius:26px;padding:24px;position:relative}
-.cupom:before,.cupom:after{content:'';position:absolute;top:50%;width:26px;height:26px;border-radius:50%;background:var(--creme2);margin-top:-13px;border:3px dashed var(--wine)}
-.cupom:before{left:-15px}.cupom:after{right:-15px}
-.cupom .n{font-family:Caveat,cursive;font-weight:700;font-size:28px;color:var(--berry);line-height:1}
-.cupom h3{font-size:23px;letter-spacing:-.045em;line-height:1.05;margin:6px 0 8px}
-.cupom p{font-size:max(15px,.84em)}
 /* planos: só ajustes */
+.plans .terms,.plans .lead{text-wrap:balance}
 .plans .terms b{color:var(--berry)}
 .porprova{align-self:flex-start;display:inline-block;margin-top:.5em;font:700 14px/1 'DM Sans',sans-serif;background:var(--pink);color:var(--wine);border-radius:99px;padding:6px 12px}
 .featured .porprova{background:var(--paper)}
 /* garantia */
 .garantia2{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:center}
 .carimbo{width:clamp(150px,16vw,230px);aspect-ratio:1;border-radius:50%;background:var(--pink);color:var(--wine);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;rotate:-10deg;box-shadow:0 0 0 8px var(--wine),0 0 0 12px var(--pink);font-family:Montserrat,sans-serif}
-.carimbo b{font:800 clamp(60px,7vw,100px)/.85 Montserrat,sans-serif;letter-spacing:-.06em}
+.carimbo b{white-space:nowrap;font:800 clamp(46px,4.6vw,68px)/.9 Montserrat,sans-serif;letter-spacing:-.06em}
 .carimbo span{font-weight:800;font-size:clamp(13px,1.1vw,17px);letter-spacing:.12em;margin-top:6px}
 /* dois caminhos */
 .caminhos2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
@@ -261,18 +246,19 @@ body{padding-bottom:76px}
 /* barra fixa */
 .barra-fixa{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--wine);color:var(--paper);display:flex;justify-content:center;align-items:center;gap:18px;flex-wrap:wrap;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));box-shadow:0 -10px 30px #0003}
 .barra-fixa span{font-size:max(14px,.8em)}
+.barra-fixa i{font-style:normal}
 .barra-fixa .btn{font-size:16px;padding:.65em 1.2em}
 /* revelar suave (o conteúdo já está visível em repouso) */
 .rev{transition:transform .7s cubic-bezier(.2,.7,.2,1)}
 .rev.fora{transform:translateY(26px) scale(.985)}
-@media(max-width:1000px){.cards3,.ganhos6,.crencas3,.cupons{grid-template-columns:1fr 1fr}.passos3{grid-template-columns:1fr 1fr 1fr;gap:14px}.vitr-extra{grid-template-columns:1fr}}
+@media(max-width:1000px){.cards3,.ganhos6,.crencas3{grid-template-columns:1fr 1fr}.passos3{grid-template-columns:1fr 1fr 1fr;gap:14px}.vitr-extra{grid-template-columns:1fr}}
 @media(max-width:760px){
   body{padding-bottom:96px}
   .hero h1.texto{margin-top:7vw;font-size:clamp(36px,10.5vw,60px)}
   .hero .subtitle.longo{margin-top:4vw}
   .hero .acoes-hero{margin-top:5vw}
   .duas-col,.duas-col.inv,.semcom,.caminhos2,.garantia2{grid-template-columns:1fr}
-  .cards3,.ganhos6,.crencas3,.cupons,.passos3,.pilha,.numeros{grid-template-columns:1fr}
+  .cards3,.ganhos6,.crencas3,.passos3,.numeros{grid-template-columns:1fr}
   .passos3{gap:40px}
   .calc .res{grid-template-columns:1fr}
   .vitr-card{grid-template-columns:120px minmax(0,1fr);gap:16px}
@@ -292,7 +278,7 @@ h2+.lead,h2+.p{margin-top:24px}
 .centro .olho{justify-content:flex-start}
 .centro .lead,.centro .grande{margin-inline:0}
 .sec .mt{margin-top:clamp(40px,4.4vw,72px)}
-.card h3,.x-card h3,.passo3 h3,.ganho6 h3,.crenca3 .verdade,.cupom h3,.vitr-card h3,.semcom h3,.caminhos2 h3{letter-spacing:-.025em;line-height:1.15;font-weight:700}
+.card h3,.x-card h3,.passo3 h3,.ganho6 h3,.crenca3 .verdade,.vitr-card h3,.semcom h3,.caminhos2 h3{letter-spacing:-.025em;line-height:1.15;font-weight:700}
 .crenca3 .diz{letter-spacing:-.02em;line-height:1.2;font-weight:700}
 .ic svg,.x-card .ic svg{width:26px;height:26px;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .x-card .ic{width:52px;height:52px;border-radius:16px;background:var(--pink);color:var(--wine);display:flex;align-items:center;justify-content:center}
@@ -317,9 +303,31 @@ h2+.lead,h2+.p{margin-top:24px}
   .hero .acoes-hero{align-items:stretch;padding:0 6vw}
   .hero .acoes-hero .btn{width:100%;font-size:17px;padding:15px 18px}
   .selos{justify-content:flex-start;gap:6px 12px;font-size:12.5px;white-space:nowrap}
-  .hero .nota.canto{display:none}
   .duas-col .fone{margin-bottom:28px}
   h2{font-size:clamp(30px,8.4vw,42px)}
+  .sec{padding:60px 0}
+  /* blocos de cartões passam com o dedo, com o próximo aparecendo na ponta */
+  .cards3,.passos3,.ganhos6,.crencas3{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:84%;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-6vw;padding:4px 6vw 18px;scroll-padding-inline:6vw;scrollbar-width:none}
+  .cards3>*,.passos3>*,.ganhos6>*,.crencas3>*{scroll-snap-align:start}
+  .passos3{padding-top:26px}
+  .passo3 .mini{aspect-ratio:1}
+  .numero{padding:18px 22px}
+  #carta .fone{width:min(62%,240px)}
+  .caminhos2 .fone{display:none}
+  .ig .perfil{flex-direction:column;align-items:flex-start;padding:8px 6px 4px}
+  .ig .av{width:26px;height:26px}
+  /* comparação inteira na tela */
+  .tabela{border-radius:20px}
+  .tabela table{min-width:0;table-layout:fixed;font-size:14px}
+  .tabela th,.tabela td{padding:12px 4px}
+  .tabela th{font-size:12.5px;letter-spacing:-.03em}
+  .tabela th:first-child{width:28%}
+  .tabela th:last-child{width:28%}
+  .tabela td:first-child{padding-left:12px}
+  .meio{height:auto;padding:4px 7px;font-size:12px;line-height:1.15}
+  .barra-fixa{flex-wrap:nowrap;justify-content:space-between}
+  .barra-fixa i{display:none}
+  body{padding-bottom:70px}
 }
 </style>
 </head>
@@ -346,12 +354,12 @@ h2+.lead,h2+.p{margin-top:24px}
 <header>
 <a class="logo" href="#inicio"><img class="marca-arredondada" src="assets/arredondada-nome.svg" alt="BemTeVi"></a>
 <nav id="menu" aria-label="Navegação principal"><a href="#como">Como funciona</a><a href="#vitrines">Onde usar</a><a href="#planos">Planos</a><a href="#duvidas">Dúvidas</a></nav>
-<div class="actions"><a class="btn" href="#planos">Quero o provador <svg><use href="#arrow"/></svg></a><button class="hamb" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><span></span><span></span></button></div>
+<div class="actions"><a class="btn" data-app href="https://bemtevi.vertraweb.app/criar-conta">Provar grátis <svg><use href="#arrow"/></svg></a><button class="hamb" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><span></span><span></span></button></div>
 </header>
 <h1 class="texto">Sua cliente se vê com a sua roupa <em>antes de comprar.<svg><use href="#under"/></svg></em></h1>
 <p class="subtitle longo">Um botão <b>"Provar em mim"</b> entra sozinho em todas as peças da sua Nuvemshop. Ela manda uma selfie e se vê vestida em segundos.</p>
-<span class="nota canto"><button type="button" aria-label="Nota de copy">?</button><span class="balao" role="tooltip"><b>Brunson · Ogilvy · Hopkins</b>Manchete no molde resultado + objeção removida. Ogilvy: a manchete faz 80% do trabalho. Hopkins: a amostra vende mais que o argumento, por isso o provador interativo fica no primeiro quadro. Tirei "Provou. Curtiu. Levou." porque é quase o nome do concorrente "Provou Levou".</span></span>
-<div class="acoes-hero"><a class="btn" href="#planos">Quero o provador na minha loja <svg><use href="#arrow"/></svg></a><div class="selos"><span>No ar hoje</span><span>Sem fidelidade</span><span>Garantia de 7 dias</span></div></div>
+
+<div class="acoes-hero"><a class="btn" data-app href="https://bemtevi.vertraweb.app/criar-conta">Testar numa peça minha, grátis <svg><use href="#arrow"/></svg></a><div class="selos"><span>1ª prova sem pagar</span><span>Sem fidelidade</span><span>No ar hoje</span></div></div>
 <div class="stage" aria-label="Demonstração do provador com três looks" role="group">
 <div class="models" aria-hidden="true">
 <img class="model red left" src="assets/look0.webp" draggable="false" alt="">
@@ -372,13 +380,27 @@ h2+.lead,h2+.p{margin-top:24px}
 </div>
 </section>
 
-<div class="faixa" aria-hidden="true"><div><span>Compra sem a dúvida &quot;fica bom em mim?&quot;</span><span>Quem não compra deixa o WhatsApp</span><span>Sem programador, sem mexer no tema</span><span>No ar no mesmo dia</span><span>Funciona no site, no Instagram e na loja física</span><span>A partir de R$ 3,30 por dia</span><span>7 dias de garantia</span><span>Compra sem a dúvida &quot;fica bom em mim?&quot;</span><span>Quem não compra deixa o WhatsApp</span><span>Sem programador, sem mexer no tema</span><span>No ar no mesmo dia</span><span>Funciona no site, no Instagram e na loja física</span><span>A partir de R$ 3,30 por dia</span><span>7 dias de garantia</span></div></div>
+<div class="faixa" aria-hidden="true"><div><span>Compra sem a dúvida &quot;fica bom em mim?&quot;</span><span>O WhatsApp de quem provou</span><span>Sem programador, sem mexer no tema</span><span>No ar no mesmo dia</span><span>Funciona no site, no Instagram e na loja física</span><span>A partir de R$ 3,30 por dia</span><span>Primeira prova grátis, numa peça sua</span><span>Compra sem a dúvida &quot;fica bom em mim?&quot;</span><span>O WhatsApp de quem provou</span><span>Sem programador, sem mexer no tema</span><span>No ar no mesmo dia</span><span>Funciona no site, no Instagram e na loja física</span><span>A partir de R$ 3,30 por dia</span><span>Primeira prova grátis, numa peça sua</span></div></div>
+
+<!-- ============ ARRASTE E VEJA ============ -->
+<section id="veja" class="sec creme2">
+<div class="wrap duas-col inv">
+<div class="rev"><div class="ad-grande" data-ad><img src="img/prova-depois.jpg" width="720" height="984" alt="A mesma mulher, na mesma pose, com o vestido coral da loja"><div class="sobre"><img src="img/prova-antes.jpg" width="720" height="984" alt="A foto que ela mandou, de camiseta cinza"></div><div class="barra"></div><span class="rot e">A foto dela</span><span class="rot d">Com o vestido da loja</span></div></div>
+<div class="rev">
+<div class="olho">arraste e veja o que ela vê</div>
+<h2>Mesmo corpo. Mesma pose. <em>Só a roupa muda.<svg><use href="#under"/></svg></em></h2>
+<p class="p">Nada de afinar cintura nem alongar perna. A cliente precisa se reconhecer na foto, senão ela não compra. O time testou mais de 50 modelos de inteligência artificial pra chegar nesse resultado.</p>
+<p class="fonte">Prova gerada pelo próprio BemTeVi, na loja de demonstração.</p>
+<p style="margin-top:1.4em"><a class="btn dark" data-app href="https://bemtevi.vertraweb.app/criar-conta">Provar com a minha foto <svg><use href="#arrow"/></svg></a></p>
+</div>
+</div>
+</section>
 
 <!-- ============ CARTA: ZARA ============ -->
 <section id="carta" class="sec">
 <div class="wrap duas-col">
 <div class="rev">
-<div class="olho">se você vende roupa pela internet, leia isso <span class="nota"><button type="button" aria-label="Nota de copy">?</button><span class="balao" role="tooltip"><b>Halbert · Brunson</b>Lead em formato de carta (Gary Halbert). A história da Zara é a "ponte da epifania" do Brunson: transforma o produto numa nova oportunidade, e não numa melhoria. Fato: lançado no fim de 2025 (highxtar.com, fashionunited.es). Sem o logo da Zara.</span></span></div>
+<div class="olho">se você vende roupa pela internet, leia isso</div>
 <h2>O que a Zara <em>descobriu<svg><use href="#under"/></svg></em></h2>
 <p class="lead">E por que isso importa pra uma loja do tamanho da sua.</p>
 <p class="p">No fim de 2025, a Zara colocou uma coisa nova no aplicativo. A cliente manda uma foto do rosto e uma de corpo inteiro e, em uns dois minutos, aparece ela mesma vestindo as peças do catálogo. Ela gira, vê de lado, vê de costas.</p>
@@ -387,7 +409,7 @@ h2+.lead,h2+.p{margin-top:24px}
 <p class="grande mt">Você não precisa mais ter <em>nenhuma das duas.</em></p>
 </div>
 <div class="rev" style="position:relative">
-<div class="fone"><video src="v/x01.mp4" muted loop playsinline autoplay preload="metadata" aria-label="Avatar da cliente girando com a roupa"></video><span class="etq">O provador que a Zara colocou no app</span></div>
+<div class="fone"><video src="v/x01.mp4" muted loop playsinline autoplay preload="metadata" aria-label="Avatar da cliente girando com a roupa"></video><span class="etq">Ilustração do provador da Zara</span></div>
 <div class="rabisco" style="right:-2%;top:6%">ela gira,<br>vê de costas…</div>
 </div>
 </div>
@@ -397,7 +419,7 @@ h2+.lead,h2+.p{margin-top:24px}
 <section id="dor" class="sec vinho">
 <div class="wrap">
 <div class="centro rev">
-<div class="olho">o problema que ninguém te conta <span class="nota"><button type="button" aria-label="Nota de copy">?</button><span class="balao" role="tooltip"><b>Eugene Schwartz · PAS</b>A lojista sente a dor (troca, cliente que some), mas não tem nome pra causa. A seção nomeia a causa e mostra os três vazamentos. O 11% tem fonte; o 49% da CNDL/SPC precisa ser conferido na pesquisa original.</span></span></div>
+<div class="olho">o problema que ninguém te conta</div>
 <h2>A cliente não desiste da roupa. Ela desiste de não saber <em>como fica nela.<svg><use href="#under"/></svg></em></h2>
 <p class="lead">Pensa na última vez que alguém entrou na sua loja, olhou uma peça por um tempão e foi embora. Não foi preço. Não foi a foto. Foi a pergunta que passa na cabeça de toda cliente de moda online: <b>"será que fica bom em mim?"</b> Quando ela fica sem resposta, a sua loja vaza dinheiro por três lugares:</p>
 </div>
@@ -407,8 +429,8 @@ h2+.lead,h2+.p{margin-top:24px}
 <div class="card rev"><div class="midia"><img src="img/m12.jpg" alt="Cliente no espelho, decepcionada com a blusa" loading="lazy"><span class="num">3</span></div><div class="txt"><h3>Ela pergunta no WhatsApp e some</h3><p>"Essa fica boa em quem é mais baixinha?" Você responde do jeito que dá, ela visualiza e não volta. Ninguém consegue responder essa pergunta por mensagem.</p></div></div>
 </div>
 <div class="numeros mt">
-<div class="numero rev"><b data-conta="11" data-suf="%">11%</b><span>dos pedidos de moda online voltam em troca ou devolução, quase quatro vezes a média do comércio eletrônico.</span><span class="fonte">Confi.NeoTrust e Aftersale, citadas pela Nuvemshop</span></div>
-<div class="numero rev"><b data-conta="49" data-suf="%">49%</b><span>dos brasileiros dizem que a maior desvantagem de comprar pela internet é não poder ver nem experimentar o produto.</span><span class="fonte">CNDL e SPC Brasil <span class="falta">conferir fonte</span></span></div>
+<div class="numero rev"><b data-conta="11" data-suf="%">11%</b><span>dos pedidos de moda online voltam em troca ou devolução, quase quatro vezes a média do comércio eletrônico.</span><span class="fonte">Confi.NeoTrust e Aftersale, 2024</span></div>
+<div class="numero rev"><b data-conta="49" data-suf="%">49%</b><span>de quem compra pela internet reclama de não poder ver ou tocar o produto. É a desvantagem mais citada.</span><span class="fonte">CNDL, SPC Brasil e Offerwise, julho de 2026</span></div>
 </div>
 </div>
 </section>
@@ -417,7 +439,7 @@ h2+.lead,h2+.p{margin-top:24px}
 <section id="tentou" class="sec">
 <div class="wrap">
 <div class="rev">
-<div class="olho">você já tentou resolver isso <span class="nota"><button type="button" aria-label="Nota de copy">?</button><span class="balao" role="tooltip"><b>April Dunford · Brunson</b>O concorrente de verdade é o que a lojista já faz hoje. Desmontar cada "alternativa competitiva" cria o vazio que o produto preenche (Brunson: falsa crença no veículo).</span></span></div>
+<div class="olho">você já tentou resolver isso</div>
 <h2>E provavelmente foi por <em>um destes caminhos<svg><use href="#under"/></svg></em></h2>
 </div>
 <div class="carrossel mt" tabindex="0" aria-label="Caminhos que não resolvem">
@@ -440,12 +462,12 @@ h2+.lead,h2+.p{margin-top:24px}
 <section id="conheca" class="sec rosa tracejada">
 <div class="wrap duas-col">
 <div class="rev">
-<div class="olho">conheça o BemTeVi <span class="nota"><button type="button" aria-label="Nota de copy">?</button><span class="balao" role="tooltip"><b>Wes Bush · Hopkins · molde do Robô</b>Sem teste grátis, a amostra precisa acontecer na página. Product-Led Growth: reduzir o tempo até o valor. É o papel do "Veja uma peça que o Robô escreveu, antes de pagar". O botão "Provar com a minha foto" precisa de um demo público (1 prova por pessoa).</span></span></div>
+<div class="olho">conheça o BemTeVi</div>
 <h2>O provador com IA que entra sozinho na sua <em>Nuvemshop<svg><use href="#under"/></svg></em></h2>
 <p class="p">O BemTeVi coloca um botão <b>"Provar em mim"</b> na página de cada produto. A cliente toca, manda uma selfie e, em segundos, se vê com a peça: o corpo dela, o rosto dela, o tom de pele dela. Gostou? O "Adicionar à sacola" já está ali do lado.</p>
-<p class="p">Sem app pra ela baixar. Sem cadastro pra ela criar. Sem você mexer em código.</p>
-<p class="p"><b>Quer ver com você mesma?</b> Antes de assinar, faça uma prova com a sua própria foto, aqui na página. <span class="falta">recurso a construir</span></p>
-<p style="margin-top:1.4em"><a class="btn dark" href="#demo-propria">Provar com a minha foto <svg><use href="#arrow"/></svg></a></p>
+<p class="p">Sem app pra ela baixar. Sem senha pra ela criar. Sem você mexer em código.</p>
+<p class="p"><b>Quer ver com você mesma?</b> Crie a conta, mande uma foto sua e prove uma peça da sua loja. A primeira prova é grátis, antes de escolher o plano.</p>
+<p style="margin-top:1.4em"><a class="btn dark" data-app href="https://bemtevi.vertraweb.app/criar-conta">Provar com a minha foto <svg><use href="#arrow"/></svg></a></p>
 </div>
 <div class="rev" style="position:relative">
 <div class="fone"><video src="v/fluxo.mp4" muted loop playsinline autoplay preload="metadata" aria-label="Fluxo: tocar em provar, mandar a selfie e ver o resultado"></video><span class="etq">Toca, manda a foto, se vê</span></div>
@@ -454,24 +476,11 @@ h2+.lead,h2+.p{margin-top:24px}
 </div>
 </section>
 
-<!-- ============ ARRASTE E VEJA ============ -->
-<section id="veja" class="sec">
-<div class="wrap duas-col inv">
-<div class="rev"><div class="ad-grande" data-ad><img src="img/ana-resultado.jpg" alt="A cliente vestindo a blusa magenta da loja"><div class="sobre"><img src="img/ana-selfie.jpg" alt="A selfie que a cliente mandou"></div><div class="barra"></div><span class="rot e">A selfie dela</span><span class="rot d">Com a sua blusa</span></div></div>
-<div class="rev">
-<div class="olho">arraste e veja o que ela vê</div>
-<h2>Mesmo corpo. Mesma pose. <em>Só a roupa muda.<svg><use href="#under"/></svg></em></h2>
-<p class="p">Nada de afinar cintura nem alongar perna. A cliente precisa se reconhecer na foto, senão ela não compra. O time testou mais de 50 modelos de inteligência artificial pra chegar nesse resultado.</p>
-<p class="fonte">Ilustração feita com IA. Na página final, trocar por uma prova real.</p>
-</div>
-</div>
-</section>
-
 <!-- ============ COMO FUNCIONA ============ -->
 <section id="como" class="sec creme2">
 <div class="wrap">
 <div class="centro rev">
-<div class="olho">como funciona <span class="nota"><button type="button" aria-label="Nota de copy">?</button><span class="balao" role="tooltip"><b>Hormozi · equação de valor</b>"Tempo até o resultado" e "esforço" ficam no denominador: quanto menores, maior o valor. A Sizebay fala em 30 dias até entrar no ar; o Provou Levou e a dressy vendem por demonstração. "Instala sozinha hoje" é nosso.</span></span></div>
+<div class="olho">como funciona</div>
 <h2>Três passos. <em>No ar no mesmo dia.<svg><use href="#under"/></svg></em></h2>
 </div>
 <div class="passos3 mt">
@@ -479,8 +488,8 @@ h2+.lead,h2+.p{margin-top:24px}
 <div class="passo3 rev"><h3>Ligue o botão</h3><p>O "Provar em mim" aparece em todas as peças. Você escolhe cor, texto e posição, e desliga onde quiser. Antes de ir pro ar, faz a primeira prova com uma peça sua.</p><div class="mini"><img src="img/manequim.jpg" alt="" loading="lazy"></div></div>
 <div class="passo3 rev"><h3>Suas clientes provam. Você acompanha.</h3><p>Cada prova, cada WhatsApp e cada venda que passou pelo provador aparecem no painel. Você sabe o que funcionou, sem adivinhar.</p><div class="mini"><video src="v/t18.mp4" muted loop playsinline autoplay preload="metadata"></video></div></div>
 </div>
-<p class="centro lead mt" style="margin-inline:auto">Não precisa de designer, de programador nem de foto nova. As fotos que você já tem servem.</p>
-<p class="centro" style="margin-top:1.2em"><a class="btn dark" href="#planos">Quero o provador na minha loja <svg><use href="#arrow"/></svg></a></p>
+<p class="lead mt" style="margin-inline:0">Não precisa de designer, de programador nem de foto nova. As fotos que você já tem servem.</p>
+<p class="centro" style="margin-top:1.2em"><a class="btn dark" data-app href="https://bemtevi.vertraweb.app/criar-conta">Testar numa peça minha, grátis <svg><use href="#arrow"/></svg></a></p>
 </div>
 </section>
 
@@ -488,7 +497,7 @@ h2+.lead,h2+.p{margin-top:24px}
 <section id="ganhos" class="sec vinho">
 <div class="wrap">
 <div class="rev">
-<div class="olho">o que você vai ganhar <span class="nota"><button type="button" aria-label="Nota de copy">?</button><span class="balao" role="tooltip"><b>Joanna Wiebe · Hormozi</b>Cada recurso vira benefício e resultado, nas palavras da lojista (Copyhackers, a referência de copy pra software). O "resultado dos sonhos" é mais venda com menos troca. O WhatsApp é pilar (decisão do Thallis).</span></span></div>
+<div class="olho">o que você vai ganhar</div>
 <h2>Não é um botão bonito. É dinheiro que <em>hoje escapa.<svg><use href="#under"/></svg></em></h2>
 </div>
 <div class="ganhos6 mt">
@@ -516,7 +525,7 @@ h2+.lead,h2+.p{margin-top:24px}
 <!-- ============ TRÊS VITRINES (base da landing atual) ============ -->
 <section id="vitrines" class="product wrap">
 <div class="intro">
-<div class="olho">não é só no site <span class="nota"><button type="button" aria-label="Nota de copy">?</button><span class="balao" role="tooltip"><b>Brunson · Dunford</b>Pedido do sócio: link na bio e totem com destaque. "Funciona fora do site" é atributo único que nenhum concorrente lido destaca. Brunson: expandir o veículo aumenta o valor sem aumentar o preço.</span></span></div>
+<div class="olho">não é só no site</div>
 <h2>Um provador.<br>Três <em>vitrines.<svg><use href="#under"/></svg></em></h2>
 <p>A maioria das lojas de moda não vende só pelo site. O BemTeVi vai junto pra todos os lugares onde você vende, com as mesmas peças e o mesmo painel.</p>
 <div class="channels">
@@ -544,11 +553,11 @@ h2+.lead,h2+.p{margin-top:24px}
 <div class="wrap duas-col">
 <div class="rev">
 <span class="selo-breve">EM BREVE</span>
-<div class="olho">o catálogo que ninguém apaga sem abrir <span class="nota"><button type="button" aria-label="Nota de copy">?</button><span class="balao" role="tooltip"><b>Brunson · Hormozi</b>Sugestão do sócio. Entra como "em breve", fora da pilha e dos planos: vender recurso que não existe vira reembolso. Future pacing do Brunson. Quando lançar, vira o melhor bônus ou o diferencial do Pro. Nenhum concorrente tem.</span></span></div>
+<div class="olho">o catálogo que ninguém apaga sem abrir</div>
 <h2>Um catálogo pra cada cliente, com ela <em>vestindo as peças<svg><use href="#under"/></svg></em></h2>
 <p class="p">Sabe aquele catálogo em PDF que você manda no WhatsApp, igual pra todo mundo? Você sobe o que já tem, ou monta um do zero, e o BemTeVi gera <b>um catálogo diferente pra cada cliente</b>, com ela vestindo cada look. A Ana recebe o catálogo da Ana. A Juliana recebe o da Juliana.</p>
 <p class="p">Na lista de transmissão, em vez de "chegou coleção nova", ela abre o PDF e vê ela mesma com as peças.</p>
-<p class="fonte">Recurso em desenvolvimento. Quem assina agora recebe quando lançar. <span class="falta">confirmar prazo</span></p>
+<p class="fonte">Recurso em desenvolvimento, ainda sem data.</p>
 </div>
 <div class="paginas rev" aria-label="Exemplo de catálogo personalizado"><div class="pag capa"><span>VERÃO 26</span><b>Ana, separamos estes looks pra você</b><small>Ateliê da Carla</small></div><div class="pag"><img src="img/ana-resultado.jpg" alt="A cliente vestindo a blusa magenta"><small>Blusa Linho Magenta · R$ 129,90</small></div><div class="pag"><img src="img/ana-blazer.jpg" alt="A cliente vestindo o conjunto de alfaiataria"><small>Conjunto Alfaiataria · R$ 289,90</small></div></div>
 </div>
@@ -558,7 +567,7 @@ h2+.lead,h2+.p{margin-top:24px}
 <section id="dentro" class="sec">
 <div class="wrap">
 <div class="rev">
-<div class="olho">por dentro do BemTeVi <span class="nota"><button type="button" aria-label="Nota de copy">?</button><span class="balao" role="tooltip"><b>Harry Dry</b>Dá pra visualizar? Dá pra provar falso? Só a gente pode dizer? Tela mostrada vence adjetivo. Números do painel marcados como exemplo. Trocar por prints reais do app.</span></span></div>
+<div class="olho">por dentro do BemTeVi</div>
 <h2>Tudo o que você vê <em>depois de instalar<svg><use href="#under"/></svg></em></h2>
 </div>
 <div class="carrossel mt" tabindex="0" aria-label="Telas do painel">
@@ -575,12 +584,12 @@ h2+.lead,h2+.p{margin-top:24px}
 <section id="crencas" class="sec vinho">
 <div class="wrap">
 <div class="centro rev">
-<div class="olho">antes de você decidir <span class="nota"><button type="button" aria-label="Nota de copy">?</button><span class="balao" role="tooltip"><b>Brunson · Perfect Webinar</b>Toda compra trava em três crenças: no veículo ("funciona?"), interna ("eu consigo?") e externa ("as clientes vão usar?"). Admitir o limite do tamanho aumenta a confiança no resto (Cialdini).</span></span></div>
+<div class="olho">antes de você decidir</div>
 <h2>As três coisas que toda lojista pensa <em>(e a verdade)<svg><use href="#under"/></svg></em></h2>
 </div>
 <div class="crencas3 mt">
 <div class="crenca3 rev"><div class="diz">"Provador virtual deixa a cliente esquisita."</div><div class="vira">a verdade ↓</div><div class="verdade">Mantém o corpo, o rosto, o tom de pele e a pose dela.</div><p>Mais de 50 modelos de IA testados pra chegar nesse resultado. E vamos ser honestos: é uma prévia visual, não uma fita métrica. Pra tamanho, vale a sua tabela de medidas.</p></div>
-<div class="crenca3 rev"><div class="diz">"Eu não sei mexer com essas coisas."</div><div class="vira">a verdade ↓</div><div class="verdade">Se você instala um app na Nuvemshop, instala o BemTeVi.</div><p>Sem código, sem tema pra editar, sem foto nova. O painel te guia da sincronização até a primeira prova. Tema muito personalizado? A gente ajuda a encaixar o botão. <span class="falta">confirmar</span></p></div>
+<div class="crenca3 rev"><div class="diz">"Eu não sei mexer com essas coisas."</div><div class="vira">a verdade ↓</div><div class="verdade">Se você instala um app na Nuvemshop, instala o BemTeVi.</div><p>Sem código, sem tema pra editar, sem foto nova. O painel te guia da sincronização até a primeira prova. Travou em alguma etapa? É só chamar o suporte.</p></div>
 <div class="crenca3 rev"><div class="diz">"Minha cliente não vai mandar foto."</div><div class="vira">a verdade ↓</div><div class="verdade">Ela já manda selfie do provador pra amiga. Aqui, a foto fica protegida.</div><p>Prova só com idade confirmada e consentimento. Você escolhe o prazo da foto, de logo após a prova até 90 dias. <b>Nunca</b> treina IA, fica em armazenamento privado com links que expiram em minutos. LGPD.</p></div>
 </div>
 </div>
@@ -590,7 +599,7 @@ h2+.lead,h2+.p{margin-top:24px}
 <section id="conta" class="sec rosa tracejada">
 <div class="wrap duas-col">
 <div class="rev">
-<div class="olho">faz a conta comigo <span class="nota"><button type="button" aria-label="Nota de copy">?</button><span class="balao" role="tooltip"><b>Hormozi · FESTA2CONTA</b>Ancorar o preço no custo do problema, e não no concorrente. Interativa de propósito: a lojista põe o número dela, então a conclusão é dela. A ressalva "não é promessa" protege contra reclamação.</span></span></div>
+<div class="olho">faz a conta comigo</div>
 <h2>Quanto da sua loja <em>volta todo mês?<svg><use href="#under"/></svg></em></h2>
 <p class="p">Mexa no faturamento da sua loja. A conta usa a taxa de troca da moda online, de 11%.</p>
 </div>
@@ -599,7 +608,9 @@ h2+.lead,h2+.p{margin-top:24px}
 <label for="fat">Sua loja fatura por mês</label><span class="val" id="fatv">R$ 30.000</span>
 <input type="range" id="fat" min="5000" max="200000" step="5000" value="30000">
 <div class="res"><div><b id="volta">R$ 3.300</b><span>em peça voltando, todo mês</span></div><div><b id="dia">R$ 110</b><span>por dia, em média</span></div><div><b>R$ 3,30</b><span>por dia custa o BemTeVi (Essencial)</span></div></div>
-<p class="fonte" style="color:#f3d7dc;opacity:1;margin-top:16px">A troca na moda online chega a 11% dos pedidos (Confi.NeoTrust e Aftersale, via Nuvemshop). É o tamanho do problema, não uma promessa: nenhum provador zera a troca. Se ele evitar uma pequena parte disso, já se paga.</p>
+<p class="indica" aria-live="polite">Plano indicado: <b id="plano">Pro</b>, cerca de <span id="provas">500</span> provas por mês</p>
+<p class="fonte" style="color:#f3d7dc;opacity:1">Estimativa nossa: compra média de R$ 150, 1 venda a cada 100 visitas e 1 prova a cada 40.</p>
+<p class="fonte" style="color:#f3d7dc;opacity:1;margin-top:16px">Taxa de troca e devolução da moda online: 11% (Confi.NeoTrust e Aftersale, 2024). É o tamanho do problema, não uma promessa: parte das trocas é por tamanho, e isso o provador não mede.</p>
 </div>
 </div>
 </div>
@@ -609,7 +620,7 @@ h2+.lead,h2+.p{margin-top:24px}
 <section id="comparar" class="sec">
 <div class="wrap">
 <div class="centro rev">
-<div class="olho">compare antes de escolher <span class="nota"><button type="button" aria-label="Nota de copy">?</button><span class="balao" role="tooltip"><b>April Dunford · Conar</b>Atributos únicos contra alternativas. Sem nome de concorrente: comparação objetiva, em faixas, com fonte e data. Preços públicos de 21/12/2026: rever antes de publicar. O custo por prova é a maior arma.</span></span></div>
+<div class="olho">compare antes de escolher</div>
 <h2>BemTeVi × o que você faz hoje × <em>outros provadores<svg><use href="#under"/></svg></em></h2>
 </div>
 <div class="tabela mt rev">
@@ -620,7 +631,6 @@ h2+.lead,h2+.p{margin-top:24px}
 <tr><td>Custo por prova</td><td class="nos"><b>R$ 0,20 a R$ 0,40</b></td><td><span class="meio">sessão de fotos</span></td><td>R$ 0,60 a R$ 0,97<small>entre os que publicam preço</small></td></tr>
 <tr><td>Você instala sozinha, no ar no mesmo dia</td><td class="nos"><span class="ok">✓</span></td><td>—</td><td><span class="no">✕</span><small>demonstração, equipe ou até 30 dias</small></td></tr>
 <tr><td>Preço de todos os planos na página</td><td class="nos"><span class="ok">✓</span></td><td>—</td><td><span class="no">✕</span><small>a maioria não mostra</small></td></tr>
-<tr><td>Garantia de dinheiro de volta</td><td class="nos"><span class="ok">✓</span><small>7 dias</small></td><td>—</td><td><span class="no">✕</span><small>não informada</small></td></tr>
 <tr><td>Link no Instagram, QR na vitrine, totem</td><td class="nos"><span class="ok">✓</span></td><td><span class="no">✕</span></td><td><span class="meio">raro</span></td></tr>
 <tr><td>WhatsApp de quem provou</td><td class="nos"><span class="ok">✓</span></td><td><span class="no">✕</span></td><td><span class="meio">alguns</span></td></tr>
 </tbody>
@@ -630,101 +640,72 @@ h2+.lead,h2+.p{margin-top:24px}
 </div>
 </section>
 
-<!-- ============ TUDO O QUE VOCÊ RECEBE + BÔNUS ============ -->
-<section id="recebe" class="sec creme2">
-<div class="wrap">
-<div class="rev">
-<div class="olho">tudo o que você recebe <span class="nota"><button type="button" aria-label="Nota de copy">?</button><span class="balao" role="tooltip"><b>Brunson · stack</b>Tudo junto antes do preço, pra ele cair em cima de uma pilha grande. Sem "valor de R$ 1.997" inventado. Conferir com o sócio se todos os itens existem no app hoje.</span></span></div>
-<h2>Quando você assina, <em>sua loja ganha:<svg><use href="#under"/></svg></em></h2>
-</div>
-<div class="pilha mt">
-<div class="rev"><p><b>O provador "Provar em mim"</b> em todas as peças, com resultado em segundos e "Adicionar à sacola" do lado.</p></div>
-<div class="rev"><p><b>Sincronização automática com a Nuvemshop:</b> produtos, fotos, cores e preços, e as peças novas também.</p></div>
-<div class="rev"><p><b>O WhatsApp de quem provou</b>, com consentimento, pra você chamar quem não comprou.</p></div>
-<div class="rev"><p><b>Painel de resultados:</b> provas, peças mais provadas, conversão e vendas pelo provador.</p></div>
-<div class="rev"><p><b>Links de coleção</b> pra bio, stories e WhatsApp: várias peças com a mesma foto.</p></div>
-<div class="rev"><p><b>Modo loja física:</b> QR Code na vitrine, tablet ou totem, looks salvos no WhatsApp.</p></div>
-<div class="rev"><p><b>Privacidade de verdade:</b> consentimento, prazo de exclusão escolhido por você, nada de treinar IA.</p></div>
-<div class="rev"><p><b>Equipe com acesso por marca</b>, pra quem tem mais de uma marca (Pro e Escala).</p></div>
-</div>
-<div class="centro mt rev">
-<div class="olho">e não para por aí <span class="nota"><button type="button" aria-label="Nota de copy">?</button><span class="balao" role="tooltip"><b>Hormozi · molde do Robô</b>Os bônus resolvem o próximo problema depois da compra: instalar e fazer as clientes usarem. Custam quase nada. Só publicar se o sócio topar entregar.</span></span></div>
-<h2 style="font-size:clamp(34px,3.6vw,58px)">Assinando agora, você <em>também leva:</em></h2>
-</div>
-<div class="cupons mt" style="padding-inline:10px">
-<div class="cupom rev"><div class="n">bônus 01</div><h3>Instalação junto com você</h3><p>15 minutos de chamada: a gente instala, liga o botão e faz a primeira prova com uma peça sua. Você sai com o provador no ar. <span class="falta">confirmar</span></p></div>
-<div class="cupom rev"><div class="n">bônus 02</div><h3>Kit "Agora você pode provar antes de comprar"</h3><p>Posts, stories e mensagem pronta de WhatsApp pra avisar suas clientes. Quanto mais elas usam, mais você vende. <span class="falta">confirmar</span></p></div>
-<div class="cupom rev"><div class="n">bônus 03</div><h3>Placa de vitrine "Prove sem trocar de roupa"</h3><p>Arquivo pronto pra imprimir, com o QR Code da sua coleção, pra loja ou pra mandar no pedido. <span class="falta">confirmar</span></p></div>
-</div>
-</div>
-</section>
-
 <!-- ============ PLANOS (base da landing atual) ============ -->
 <section id="planos" class="plans wrap">
 <h2>Qual plano veste<br class="small"> sua <em>loja?<svg><use href="#under"/></svg></em></h2>
-<p class="lead" style="margin:1em auto 0">Todos os planos têm todos os recursos. O que muda é quantas provas por mês. <span class="nota"><button type="button" aria-label="Nota de copy">?</button><span class="balao" role="tooltip"><b>Patrick Campbell · Hormozi</b>A métrica de valor é a prova: mostrar o custo por prova faz comparar com o resultado. Anual aberto porque, no Ship or Die, o anual pago à vista entra inteiro como lucro. "Recomendado" no lugar de "mais escolhido" (sem dado ainda). Sem teste grátis (decisão de 20/12).</span></span></p>
+<p class="lead" style="margin:1em auto 0">A primeira prova é grátis em qualquer um. Depois, escolha pela quantidade de provas por mês.</p>
 <div class="billing" role="group" aria-label="Frequência de pagamento"><button aria-pressed="false">Mensal</button><button aria-pressed="true">Anual</button><span>2 meses grátis</span></div>
 <div class="tiers">
-<article><h3>Essencial</h3><p class="price"><span>R$ 82,50</span> /mês</p><div class="total">R$ 990 por ano</div><span class="porprova">R$ 0,40 por prova</span>
-<ul><li>250 provas por mês</li><li>1 marca</li><li>Todos os recursos</li></ul>
-<a class="btn dark" href="#">Começar no Essencial</a></article>
-<article class="featured"><svg class="stamp" aria-hidden="true"><use href="#heart"/></svg><h3>Pro</h3><p style="font-family:Caveat,cursive;font-size:24px;color:var(--pink);margin-top:4px">recomendado</p><p class="price" style="margin-top:.6em"><span>R$ 207,50</span> /mês</p><div class="total">R$ 2.490 por ano</div><span class="porprova">R$ 0,25 por prova</span>
-<ul><li>1.000 provas por mês</li><li>Até 2 marcas</li><li>Todos os recursos</li></ul>
-<a class="btn" href="#">Começar no Pro</a></article>
-<article><h3>Escala</h3><p class="price"><span>R$ 415,83</span> /mês</p><div class="total">R$ 4.990 por ano</div><span class="porprova">R$ 0,20 por prova</span>
-<ul><li>2.500 provas por mês</li><li>Até 5 marcas, com acesso por marca</li><li>Todos os recursos</li></ul>
-<a class="btn dark" href="#">Começar no Escala</a></article>
+<article><h3>Essencial</h3><p class="price"><span>R$ 82,50</span> /mês</p><div class="total">R$ 990 por ano, à vista</div><span class="porprova">R$ 0,40 por prova</span>
+<ul><li>250 provas por mês</li><li>1 marca</li><li>Botão, WhatsApp e painel de vendas</li></ul>
+<a class="btn dark" data-app data-plano="essencial" href="https://bemtevi.vertraweb.app/criar-conta">Começar no Essencial</a></article>
+<article class="featured"><svg class="stamp" aria-hidden="true"><use href="#heart"/></svg><h3>Pro</h3><p style="font-family:Caveat,cursive;font-size:24px;color:var(--pink);margin-top:4px">recomendado</p><p class="price" style="margin-top:.6em"><span>R$ 207,50</span> /mês</p><div class="total">R$ 2.490 por ano, à vista</div><span class="porprova">R$ 0,25 por prova</span>
+<ul><li>1.000 provas por mês</li><li>Até 2 marcas</li><li>Tudo do Essencial, mais catálogos e Monte seu look</li></ul>
+<a class="btn" data-app data-plano="pro" href="https://bemtevi.vertraweb.app/criar-conta">Começar no Pro</a></article>
+<article><h3>Escala</h3><p class="price"><span>R$ 415,83</span> /mês</p><div class="total">R$ 4.990 por ano, à vista</div><span class="porprova">R$ 0,20 por prova</span>
+<ul><li>2.500 provas por mês</li><li>Até 5 marcas</li><li>Tudo do Pro, mais equipe com acesso por marca</li></ul>
+<a class="btn dark" data-app data-plano="escala" href="https://bemtevi.vertraweb.app/criar-conta">Começar no Escala</a></article>
 </div>
-<p class="terms">Precisa de mais provas no meio do mês? 150 provas extras por R$ 69, que não expiram. <b>Sem fidelidade</b>: cancele no painel, em poucos cliques. <b>7 dias de garantia.</b></p>
+<p class="terms">Precisa de mais provas no meio do mês? 150 provas extras por R$ 69, que não expiram. <b>Sem fidelidade</b>: cancele no painel, em poucos cliques e sem multa.</p>
 </section>
 
-<!-- ============ GARANTIA ============ -->
+<!-- ============ VEJA ANTES DE PAGAR ============ -->
 <section id="garantia" class="sec vinho">
 <div class="wrap garantia2">
-<div class="carimbo rev"><b>7</b><span>DIAS DE<br>GARANTIA</span></div>
+<div class="carimbo rev"><b>R$ 0</b><span>NA PRIMEIRA<br>PROVA</span></div>
 <div class="rev">
-<div class="olho">mas se você não gostar... <span class="nota"><button type="button" aria-label="Nota de copy">?</button><span class="balao" role="tooltip"><b>Dan Kennedy · Hormozi</b>Reversão de risco: "quem arrisca somos nós". Os 7 dias já são obrigação legal na venda online (CDC, art. 49). Nenhum concorrente oferece garantia. A extra de 30 dias é condicional (Hormozi) e fica pra decisão, porque no desafio reembolso sai do lucro.</span></span></div>
-<h2>Ou funciona na sua loja, ou <em>o dinheiro volta.<svg><use href="#under"/></svg></em></h2>
-<p class="p">Instale, ligue o botão e veja suas clientes provando. Se em até 7 dias você achar que não é pra sua loja, por qualquer motivo, devolvemos 100% do que você pagou. Sem pergunta, sem letra miúda.</p>
-<p class="grande" style="margin-top:.8em;font-size:clamp(24px,2.4vw,38px)">Você não arrisca nada. <em>Quem arrisca somos nós.</em></p>
-<p class="p" style="opacity:.85"><b>Garantia extra, se o time topar:</b> se nos primeiros 30 dias nenhuma cliente fizer uma prova na sua loja, a gente devolve o mês. <span class="falta">decidir</span></p>
+<div class="olho">não acredite em mim</div>
+<h2>Veja numa peça sua <em>antes de pagar.<svg><use href="#under"/></svg></em></h2>
+<p class="p">Crie a conta, conecte a sua Nuvemshop e mande uma foto sua. Em segundos você se vê com uma peça da sua loja: é exatamente o que a sua cliente vai ver.</p>
+<p class="grande" style="margin-top:.8em;font-size:clamp(24px,2.4vw,38px)">Gostou, escolhe o plano. <em>Não gostou, não pagou nada.</em></p>
+<p style="margin-top:1.4em"><a class="btn" data-app href="https://bemtevi.vertraweb.app/criar-conta">Fazer minha primeira prova <svg><use href="#arrow"/></svg></a></p>
 </div>
 </div>
 </section>
 
 <!-- ============ FAQ (base da landing atual) ============ -->
 <section id="duvidas" class="faq wrap">
-<h2>Ficou com <br>alguma <br><em>dúvida?</em> <span class="nota" style="vertical-align:top"><button type="button" aria-label="Nota de copy">?</button><span class="balao" role="tooltip"><b>Joanna Wiebe</b>Na página longa, a FAQ guarda as objeções que não couberam no texto. Perguntas tiradas da auditoria da landing atual e das FAQs dos 5 concorrentes. Corrige a contradição "dá pra usar sem loja".</span></span></h2>
+<h2>Ficou com <br>alguma <br><em>dúvida?</em></h2>
 <div>
-<details><summary>Preciso de programador ou mexer no tema da loja?</summary><p>Não. Você instala pela loja de aplicativos da Nuvemshop e o botão entra sozinho na página do produto. Se o seu tema for muito personalizado e o botão não encaixar, a gente ajuda.</p></details>
+<details><summary>Preciso de programador ou mexer no tema da loja?</summary><p>Não. Você instala pela loja de aplicativos da Nuvemshop e o botão entra sozinho na página do produto. Se o seu tema for muito personalizado e o botão não encaixar, fale com o suporte.</p></details>
 <details><summary>Quanto tempo leva pra ficar pronto?</summary><p>No mesmo dia. Os produtos sincronizam sozinhos e o painel te guia até a primeira prova e a ida ao ar.</p></details>
 <details><summary>A IA deforma o corpo da cliente?</summary><p>Não. O BemTeVi mantém o corpo, o rosto, o tom de pele e a pose da foto que ela mandou. Só a roupa muda.</p></details>
 <details><summary>O provador indica o tamanho?</summary><p>Não. É uma prévia visual de como a peça fica nela. Pra escolher o tamanho, a referência continua sendo a tabela de medidas da sua marca.</p></details>
-<details><summary>Que tipo de peça funciona?</summary><p>Roupas em geral: blusas, vestidos, calças, saias, conjuntos, moda fitness. <span class="falta">confirmar moda praia, lingerie, calçados e acessórios</span></p></details>
-<details><summary>Funciona pra plus size?</summary><p>Sim: a prova usa o corpo da própria cliente, seja ele qual for. <span class="falta">confirmar com testes</span></p></details>
+<details><summary>Que tipo de peça funciona?</summary><p>Roupas em geral: blusas, vestidos, calças, saias, conjuntos e moda fitness. Na dúvida, use a primeira prova grátis na peça mais difícil da sua loja.</p></details>
+<details><summary>Funciona pra plus size?</summary><p>A prova é feita em cima da foto da própria cliente, então a peça aparece no corpo dela, e não no de uma modelo. Faça a primeira prova com uma foto plus size e veja antes de assinar.</p></details>
 <details><summary>E a foto da minha cliente? É seguro?</summary><p>Nenhuma prova é gerada sem a confirmação de idade e o consentimento dela. Você escolhe por quanto tempo a foto fica guardada, de logo depois da prova até 90 dias. As fotos nunca são usadas pra treinar IA e ficam em armazenamento privado, de acordo com a LGPD. O provador é só para maiores de 18 anos.</p></details>
 <details><summary>Como funcionam as provas do plano?</summary><p>Cada plano traz um número de provas por mês, que valem até a renovação. Se precisar de mais, você compra provas extras, que não expiram.</p></details>
-<details><summary>O que acontece se as provas acabarem?</summary><p>O painel avisa antes de acabar, e você pode comprar provas extras na hora. <span class="falta">confirmar: hoje o botão sai da loja quando acaba</span></p></details>
+<details><summary>O que acontece se as provas acabarem?</summary><p>O botão sai da loja até o plano renovar ou você comprar provas extras: são 150 por R$ 69, e elas não expiram.</p></details>
 <details><summary>Como funciona o provador na loja física?</summary><p>Você abre o provador num tablet ou numa TV e liga ao seu painel com um código de 6 dígitos. A cliente escolhe até 3 peças, tira a foto ali mesmo e recebe as provas no WhatsApp. Também dá pra colar um QR Code na vitrine.</p></details>
 <details><summary>Posso usar sem site, só no Instagram?</summary><p>O BemTeVi funciona com uma loja Nuvemshop ativa. Com ela, você também usa o link da coleção no Instagram e no WhatsApp, e o QR Code na loja física.</p></details>
-<details><summary>O que é o catálogo personalizado?</summary><p>Um recurso que está chegando: você sobe o catálogo em PDF que já tem (ou monta um do zero) e o BemTeVi gera um catálogo diferente pra cada cliente, com ela vestindo os looks. Quem assina agora recebe quando lançar. <span class="falta">confirmar prazo</span></p></details>
+<details><summary>O que é o catálogo personalizado?</summary><p>Um recurso que está chegando: você sobe o catálogo em PDF que já tem (ou monta um do zero) e o BemTeVi gera um catálogo diferente pra cada cliente, com ela vestindo os looks. Ainda não tem data.</p></details>
 <details><summary>Funciona na Shopify, Tray ou VTEX?</summary><p>Por enquanto, só na Nuvemshop. Shopify, Tray, Loja Integrada e VTEX estão a caminho.</p></details>
 <details><summary>Tem fidelidade? Como cancelo?</summary><p>Não tem fidelidade. Você cancela no painel em poucos cliques, e a assinatura segue ativa até o fim do período pago.</p></details>
-<details><summary>Tem teste grátis?</summary><p>Em vez de teste, você tem a garantia de 7 dias com dinheiro de volta e pode fazer uma prova com a sua própria foto aqui na página antes de assinar.</p></details>
-<details><summary>Quem está por trás do BemTeVi?</summary><p>Nook Studio LTDA, CNPJ 61.772.423/0001-14. Fale com a gente pelo WhatsApp: <span class="falta">número de atendimento</span></p></details>
+<details><summary>Dá pra ver funcionando antes de pagar?</summary><p>Dá. Depois de criar a conta, você faz uma prova numa peça da sua loja, sem pagar nada. Pra colocar o provador no ar, você escolhe um plano.</p></details>
+<details><summary>Quem está por trás do BemTeVi?</summary><p>Nook Studio LTDA, CNPJ 61.772.423/0001-14. Fale com a gente pela <a href="https://bemtevi.vertraweb.app/suporte" style="text-decoration:underline">página de suporte</a>.</p></details>
 </div>
 </section>
 
 <!-- ============ DOIS CAMINHOS + P.S. ============ -->
 <section id="fim" class="sec creme2">
 <div class="wrap">
-<div class="centro rev"><div class="olho">a decisão é sua <span class="nota"><button type="button" aria-label="Nota de copy">?</button><span class="balao" role="tooltip"><b>Brunson · Halbert · Kennedy</b>"Dois caminhos": o custo de não fazer nada, sem escassez falsa. O P.S. é o segundo texto mais lido de uma carta: resume a oferta inteira pra quem rolou direto pro fim.</span></span></div><h2>Daqui você pode ir por <em>dois caminhos<svg><use href="#under"/></svg></em></h2></div>
+<div class="centro rev"><div class="olho">a decisão é sua</div><h2>Daqui você pode ir por <em>dois caminhos<svg><use href="#under"/></svg></em></h2></div>
 <div class="caminhos2 mt">
 <div class="c1 rev"><h3>Continuar como está</h3><p>Mais foto, mais vídeo, mais resposta no WhatsApp. A cliente continua olhando a peça na modelo, imaginando como ficaria nela, e a caixa de troca continua chegando.</p><div class="fone pq" style="margin-top:22px"><video src="v/d05.mp4" muted loop playsinline autoplay preload="metadata"></video></div></div>
-<div class="c2 rev"><h3>Deixar ela se ver</h3><p>Hoje mesmo, o "Provar em mim" entra em todas as peças da sua loja. A cliente se vê, decide e compra. Você vê no painel quanto isso vendeu, com 7 dias pra desistir se não gostar.</p><div class="fone pq" style="margin-top:22px"><video src="v/t21.mp4" muted loop playsinline autoplay preload="metadata"></video></div></div>
+<div class="c2 rev"><h3>Deixar ela se ver</h3><p>Hoje mesmo, o "Provar em mim" entra em todas as peças da sua loja. A cliente se vê, decide e compra. Você vê no painel quanto isso vendeu.</p><div class="fone pq" style="margin-top:22px"><video src="v/t21.mp4" muted loop playsinline autoplay preload="metadata"></video></div></div>
 </div>
 <div class="ps2 rev">
-<p><b>P.S.</b> Se você pulou direto pro fim: o BemTeVi coloca um botão "Provar em mim" em todas as peças da sua Nuvemshop. A cliente manda uma selfie, se vê com a roupa em segundos e compra sem dúvida. Quem não compra deixa o WhatsApp. Instala sozinha, no ar no mesmo dia, a partir de R$ 3,30 por dia, com 7 dias de garantia.</p>
+<p><b>P.S.</b> Se você pulou direto pro fim: o BemTeVi coloca um botão "Provar em mim" em todas as peças da sua Nuvemshop. A cliente manda uma selfie, se vê com a roupa em segundos e compra sem dúvida. Quem provou deixa o WhatsApp. Você instala sozinha, no mesmo dia, a partir de R$ 3,30 por dia, e a primeira prova é grátis.</p>
 <p style="margin-top:.8em"><b>P.P.S.</b> A Zara colocou isso no aplicativo dela. A sua loja pode ter hoje, sem time de tecnologia e sem o orçamento da Zara.</p>
 </div>
 </div>
@@ -732,13 +713,13 @@ h2+.lead,h2+.p{margin-top:24px}
 
 <section class="closing">
 <img loading="lazy" src="assets/top0.webp" alt=""><img loading="lazy" src="assets/top2.webp" alt="">
-<h2>Bora provar?</h2><a class="btn dark" href="#planos">Quero o provador na minha loja <svg><use href="#arrow"/></svg></a>
+<h2>Bora provar?</h2><a class="btn dark" data-app href="https://bemtevi.vertraweb.app/criar-conta">Testar numa peça minha, grátis <svg><use href="#arrow"/></svg></a>
 </section>
 </main>
 <footer><div class="wrap"><a class="logo" href="#inicio"><img src="assets/arredondada-horizontal-bicolor.svg" alt="BemTeVi, voltar ao início"></a>
-<div><span>Nook Studio LTDA · CNPJ 61.772.423/0001-14</span><a href="https://bemtevi.vertraweb.app/termos">Termos</a><a href="https://bemtevi.vertraweb.app/privacidade">Privacidade</a></div></div>
-<p class="wrap" style="font-weight:400;font-size:13px;opacity:.75;margin-top:16px">As provas são simulações geradas por IA e podem diferir do caimento, da cor ou do tamanho reais da peça. Imagens desta página: ilustrações feitas com IA.</p></footer>
-<div class="barra-fixa"><span>A partir de R$ 3,30 por dia · 7 dias de garantia</span><a class="btn" href="#planos">Quero o provador</a></div>
+<div><span>Nook Studio LTDA · CNPJ 61.772.423/0001-14</span><a href="https://bemtevi.vertraweb.app/termos">Termos</a><a href="https://bemtevi.vertraweb.app/privacidade">Privacidade</a><a href="https://bemtevi.vertraweb.app/suporte">Suporte</a></div></div>
+<p class="wrap" style="font-weight:400;font-size:13px;opacity:.75;margin-top:16px">As provas são simulações geradas por IA e podem diferir do caimento, da cor ou do tamanho reais da peça. As demais imagens desta página são ilustrações feitas com IA.</p></footer>
+<div class="barra-fixa"><span><b>Primeira prova grátis</b><i> · depois, a partir de R$ 3,30 por dia</i></span><a class="btn" data-app href="https://bemtevi.vertraweb.app/criar-conta">Testar grátis</a></div>
 
 <script>
 // ===== Base da landing atual (menu, provador do topo, canais, planos) =====
@@ -765,15 +746,15 @@ function ciclo(i){cycles.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));al
 cycles.forEach((button,i)=>button.onclick=()=>ciclo(i));ciclo(1);
 
 // ===== Camada da TSL =====
+// links do cadastro: levam o plano, o ciclo e a origem do anúncio (utm, fbclid)
+all('[data-app]').forEach(a=>a.addEventListener('click',()=>{const u=new URL(a.href);new URLSearchParams(location.search).forEach((v,k)=>u.searchParams.set(k,v));
+  if(a.dataset.plano){u.searchParams.set('plano',a.dataset.plano);u.searchParams.set('ciclo',cycles[1].getAttribute('aria-pressed')==='true'?'anual':'mensal');}a.href=u;}));
 // carrosséis: setas no computador, dedo no celular
 all('.carrossel').forEach(c=>{const ar=c.nextElementSibling,[ant,prox]=ar.querySelectorAll('.seta');
   const vai=d=>c.scrollBy({left:d*(c.firstElementChild.offsetWidth+18),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
   ant.onclick=()=>vai(-1);prox.onclick=()=>vai(1);
   const marca=()=>{ant.disabled=c.scrollLeft<10;prox.disabled=c.scrollLeft+c.clientWidth>=c.scrollWidth-10;ar.classList.toggle('sem',c.scrollWidth<=c.clientWidth+4);};
   c.addEventListener('scroll',marca,{passive:true});addEventListener('resize',marca);marca();});
-// balões das notas: hover/foco no computador, toque no celular
-all('.nota>button').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();const n=b.parentElement;const ab=!n.classList.contains('aberta');all('.nota.aberta').forEach(x=>x.classList.remove('aberta'));n.classList.toggle('aberta',ab);}));
-document.addEventListener('click',()=>all('.nota.aberta').forEach(x=>x.classList.remove('aberta')));
 // antes e depois
 all('[data-ad]').forEach(box=>{const sobre=box.querySelector('.sobre'),barra=box.querySelector('.barra');let at=50,ativo=false;
   const pos=p=>{at=Math.max(0,Math.min(100,p));sobre.style.clipPath=`inset(0 ${100-at}% 0 0)`;barra.style.left=at+'%';};
@@ -783,7 +764,9 @@ all('[data-ad]').forEach(box=>{const sobre=box.querySelector('.sobre'),barra=box
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches){let t=0,vis=false;new IntersectionObserver(es=>{if(es[0].isIntersecting&&!vis){vis=true;const anima=()=>{t++;pos(50+Math.sin(t/16)*22);if(t<120&&!ativo)requestAnimationFrame(anima);else if(!ativo)pos(50)};requestAnimationFrame(anima);}},{threshold:.5}).observe(box);}
 });
 // calculadora
-(()=>{const r=el('#fat'),fv=el('#fatv'),vo=el('#volta'),di=el('#dia');const brl=n=>'R$ '+Math.round(n).toLocaleString('pt-BR');const upd=()=>{const f=+r.value;fv.textContent=brl(f);vo.textContent=brl(f*.11);di.textContent=brl(f*.11/30);};r.addEventListener('input',upd);upd();})();
+(()=>{const r=el('#fat'),fv=el('#fatv'),vo=el('#volta'),di=el('#dia');const brl=n=>'R$ '+Math.round(n).toLocaleString('pt-BR');const upd=()=>{const f=+r.value;fv.textContent=brl(f);vo.textContent=brl(f*.11);di.textContent=brl(f*.11/30);
+  // provas por mês = visitas (faturamento / R$ 150 / 1%) / 40
+  const p=f/150/.01/40;el('#provas').textContent=(Math.round(p/10)*10).toLocaleString('pt-BR');el('#plano').textContent=p<=250?'Essencial':p<=1000?'Pro':p<=2500?'Escala':'Escala, com provas extras';};r.addEventListener('input',upd);upd();})();
 // vídeos: só tocam quando estão na tela
 const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.play().catch(()=>{})}else v.pause();}),{threshold:.15});
 all('video').forEach(v=>{v.removeAttribute('autoplay');io.observe(v)});
