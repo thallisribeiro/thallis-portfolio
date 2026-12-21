@@ -18,11 +18,15 @@
 /* ===== Camada da TSL por cima da base da landing (mesmas cores: vinho, rosa, creme, framboesa) ===== */
 :root{--creme2:#f9e7cc;--linha:#600a2033;--verde:#1f7a4d}
 body{padding-bottom:76px}
-.hero h1.texto{display:block;font-family:Montserrat,'DM Sans',Arial,sans-serif;font-weight:800;letter-spacing:-.055em;line-height:.95;font-size:clamp(40px,6.4vw,104px);max-width:13em;margin:2.2vw auto 0;padding:0 4vw;color:var(--paper);text-wrap:balance}
+.hero h1.texto{display:block;font-family:Montserrat,'DM Sans',Arial,sans-serif;font-weight:700;letter-spacing:-.035em;line-height:1.06;font-size:clamp(38px,5.2vw,78px);max-width:12em;margin:clamp(36px,4.5vw,72px) auto 0;padding:0 5vw;color:var(--paper);text-wrap:balance}
 .hero h1.texto em{font-style:normal;color:var(--pink);position:relative;white-space:nowrap}
-.hero h1.texto em svg{position:absolute;left:0;bottom:-.2em;width:100%;height:.3em;color:var(--pink)}
-.hero .subtitle.longo{max-width:34em;margin:1.4vw auto 0;padding:0 5vw;font-size:clamp(17px,1.45vw,24px);opacity:.95}
-.hero .acoes-hero{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:1.6vw}
+.hero h1.texto em svg{position:absolute;left:0;bottom:-.14em;width:100%;height:.24em;color:var(--pink)}
+.hero .subtitle.longo{max-width:30em;margin:clamp(22px,2vw,32px) auto 0;padding:0 5vw;font-size:clamp(18px,1.4vw,23px);line-height:1.5;letter-spacing:-.005em;opacity:.92}
+.hero-bens{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 14px;margin:clamp(22px,2vw,30px) auto 0;padding:0 5vw;border:0;font-size:max(15px,.78em);max-width:62em}
+.hero-bens li{padding:9px 16px 9px 38px;border:1.5px solid #ff8bc066;border-radius:99px;background:#ffffff0d}
+.hero-bens li:before{border:0;transform:none;content:"✓";top:50%;left:14px;width:auto;height:auto;margin-top:-.62em;color:var(--pink);font-weight:700}
+.hero .nota.canto{position:absolute;right:4vw;top:clamp(80px,7vw,120px)}
+.hero .acoes-hero{display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:clamp(26px,2.4vw,38px)}
 .hero .acoes-hero .btn{font-size:clamp(17px,1.3vw,24px);padding:.75em 1.5em}
 .selos{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;font-size:max(14px,.75em);opacity:.9}
 .selos span:before{content:"✓ ";color:var(--pink);font-weight:700}
@@ -270,6 +274,31 @@ body{padding-bottom:76px}
   .rabisco{display:none}
 }
 @media(prefers-reduced-motion:reduce){.faixa div{animation:none}.rev.fora{transform:none}}
+/* ===== Ritmo tipográfico (21/12): títulos mais leves, alinhados à esquerda e com respiro ===== */
+h2{font-size:clamp(32px,4.3vw,62px);font-weight:700;letter-spacing:-.035em;line-height:1.08;-webkit-text-stroke:0;max-width:17em}
+h2 em svg{height:.24em;bottom:-.16em}
+.olho{margin-bottom:16px}
+h2+.lead,h2+.p{margin-top:24px}
+.lead{line-height:1.55}
+.p{line-height:1.6}
+.grande{font-weight:700;letter-spacing:-.03em;line-height:1.12;max-width:20em}
+.centro{text-align:left}
+.centro .olho{justify-content:flex-start}
+.centro .lead,.centro .grande{margin-inline:0}
+.sec .mt{margin-top:clamp(40px,4.4vw,72px)}
+.card h3,.x-card h3,.passo3 h3,.ganho6 h3,.crenca3 .verdade,.cupom h3,.vitr-card h3,.semcom h3,.caminhos2 h3{letter-spacing:-.025em;line-height:1.15;font-weight:700}
+.crenca3 .diz{letter-spacing:-.02em;line-height:1.2;font-weight:700}
+.ic svg,.x-card .ic svg{width:26px;height:26px;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.x-card .ic{width:52px;height:52px;border-radius:16px;background:var(--pink);color:var(--wine);display:flex;align-items:center;justify-content:center}
+.faq h2{max-width:none}
+.plans h2{max-width:none}
+@media(max-width:760px){
+  .hero h1.texto{font-size:clamp(34px,9.4vw,50px);margin-top:28px}
+  .hero .nota.canto{display:none}
+  .hero-bens{flex-direction:column;align-items:center}
+  .duas-col .fone{margin-bottom:28px}
+  h2{font-size:clamp(30px,8.4vw,42px)}
+}
 </style>
 </head>
 <body>
@@ -277,6 +306,15 @@ body{padding-bottom:76px}
 <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></symbol>
 <symbol id="rays" viewBox="0 0 72 78"><path d="M7 40 25 7M28 51 59 31M43 68 66 70" stroke-width="7" stroke-linecap="round"/></symbol>
 <symbol id="heart" viewBox="0 0 74 85"><path d="M34 76C16 58-4 18 13 10 26 4 34 31 36 33 39 17 58-3 65 10 73 24 42 60 28 80" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5Z"/><path d="M8 10h8M8 13h5"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24"><path d="M3 8l9-5 9 5v8l-9 5-9-5V8Z"/><path d="M3 8l9 5 9-5M12 13v8"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-7"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 17h2"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14A8 8 0 1 1 10 4a6 6 0 0 0 10 10Z"/></symbol>
+<symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h4l2-3h4l2 3h4v11H4V8Z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+<symbol id="i-ruler" viewBox="0 0 24 24"><path d="M3 16 16 3l5 5L8 21l-5-5Z"/><path d="M7 12l2 2M10 9l2 2M13 6l2 2"/></symbol>
+<symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></symbol>
 <symbol id="under" viewBox="0 0 175 21"><path d="M4 16Q68 -3 171 10" stroke-width="6" stroke-linecap="round"/></symbol>
 </svg>
 <main>
@@ -289,9 +327,10 @@ body{padding-bottom:76px}
 <div class="actions"><a class="btn" href="#planos">Quero o provador <svg><use href="#arrow"/></svg></a><button class="hamb" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><span></span><span></span></button></div>
 </header>
 <h1 class="texto">Sua cliente se vê com a sua roupa <em>antes de comprar.<svg><use href="#under"/></svg></em></h1>
-<p class="subtitle longo">Um botão <b>"Provar em mim"</b> entra sozinho em todas as peças da sua Nuvemshop. Ela manda uma selfie, se vê vestida em segundos e compra sem aquela dúvida de "será que fica bom em mim?". E quem provou e não comprou deixa o WhatsApp com você. Sem programador e sem mexer no tema da loja.
- <span class="nota"><button type="button" aria-label="Nota de copy">?</button><span class="balao" role="tooltip"><b>Brunson · Ogilvy · Hopkins</b>Manchete no molde resultado + objeção removida. Ogilvy: a manchete faz 80% do trabalho. Hopkins: a amostra vende mais que o argumento, por isso o provador interativo fica no primeiro quadro. Tirei "Provou. Curtiu. Levou." porque é quase o nome do concorrente "Provou Levou".</span></span></p>
+<p class="subtitle longo">Um botão <b>"Provar em mim"</b> entra sozinho em todas as peças da sua Nuvemshop. Ela manda uma selfie e se vê vestida em segundos.</p>
+<span class="nota canto"><button type="button" aria-label="Nota de copy">?</button><span class="balao" role="tooltip"><b>Brunson · Ogilvy · Hopkins</b>Manchete no molde resultado + objeção removida. Ogilvy: a manchete faz 80% do trabalho. Hopkins: a amostra vende mais que o argumento, por isso o provador interativo fica no primeiro quadro. Tirei "Provou. Curtiu. Levou." porque é quase o nome do concorrente "Provou Levou".</span></span>
 <div class="acoes-hero"><a class="btn" href="#planos">Quero o provador na minha loja <svg><use href="#arrow"/></svg></a><div class="selos"><span>No ar no mesmo dia</span><span>Sem fidelidade</span><span>7 dias de garantia</span></div></div>
+<ul class="hero-bens"><li>Ela compra sem aquela dúvida de "será que fica bom em mim?"</li><li>Quem provou e não comprou deixa o WhatsApp com você</li><li>Sem programador e sem mexer no tema da loja</li></ul>
 <div class="stage" aria-label="Demonstração do provador com três looks" role="group">
 <div class="models" aria-hidden="true">
 <img class="model red left" src="assets/look0.webp" draggable="false" alt="">
@@ -361,11 +400,11 @@ body{padding-bottom:76px}
 <h2>E provavelmente foi por <em>um destes caminhos<svg><use href="#under"/></svg></em></h2>
 </div>
 <div class="carrossel mt" tabindex="0" aria-label="Caminhos que não resolvem">
-<div class="x-card"><div class="ic">📸</div><h3>Mais foto de modelo</h3><p>Mostra a roupa no corpo da modelo. A cliente continua sem ver no corpo dela.</p></div>
-<div class="x-card"><div class="ic">📏</div><h3>Tabela de medidas mais detalhada</h3><p>Ajuda no tamanho, mas não responde "fica bonito em mim?". São perguntas diferentes.</p></div>
-<div class="x-card"><div class="ic">🎥</div><h3>Vídeo provando a peça</h3><p>Fica lindo no seu corpo, ou no da vendedora. A dúvida dela continua igual.</p></div>
-<div class="x-card"><div class="ic">📦</div><h3>Troca grátis</h3><p>Tira o medo da cliente e passa o custo pra você.</p></div>
-<div class="x-card"><div class="ic">💬</div><h3>Responder uma por uma no WhatsApp</h3><p>Não escala, e às dez da noite você precisa dormir.</p></div>
+<div class="x-card"><div class="ic"><svg aria-hidden="true"><use href="#i-camera"/></svg></div><h3>Mais foto de modelo</h3><p>Mostra a roupa no corpo da modelo. A cliente continua sem ver no corpo dela.</p></div>
+<div class="x-card"><div class="ic"><svg aria-hidden="true"><use href="#i-ruler"/></svg></div><h3>Tabela de medidas mais detalhada</h3><p>Ajuda no tamanho, mas não responde "fica bonito em mim?". São perguntas diferentes.</p></div>
+<div class="x-card"><div class="ic"><svg aria-hidden="true"><use href="#i-video"/></svg></div><h3>Vídeo provando a peça</h3><p>Fica lindo no seu corpo, ou no da vendedora. A dúvida dela continua igual.</p></div>
+<div class="x-card"><div class="ic"><svg aria-hidden="true"><use href="#i-box"/></svg></div><h3>Troca grátis</h3><p>Tira o medo da cliente e passa o custo pra você.</p></div>
+<div class="x-card"><div class="ic"><svg aria-hidden="true"><use href="#i-chat"/></svg></div><h3>Responder uma por uma no WhatsApp</h3><p>Não escala, e às dez da noite você precisa dormir.</p></div>
 </div>
 <div class="arraste">arraste pro lado →</div>
 <div class="centro mt rev">
@@ -432,12 +471,12 @@ body{padding-bottom:76px}
 <h2>Não é um botão bonito. É dinheiro que <em>hoje escapa.<svg><use href="#under"/></svg></em></h2>
 </div>
 <div class="ganhos6 mt">
-<div class="ganho6 rev"><div class="ic">🛍️</div><h3>Mais vendas das visitas que você já paga</h3><p>Você não precisa de mais gente na loja. Precisa que quem já entrou pare de sair com dúvida. Quem se vê na peça não fica imaginando: decide.</p></div>
-<div class="ganho6 destaque rev"><div class="ic">💬</div><h3>Quem prova e não compra vira contato seu</h3><p>Pra receber o resultado, a cliente deixa o WhatsApp, com permissão. Quem provou e não comprou hoje, você chama amanhã, e ela ainda lembra de como a peça ficou nela. É uma lista de clientes que já disseram "eu quero essa peça".</p></div>
-<div class="ganho6 rev"><div class="ic">📦</div><h3>Menos peça voltando</h3><p>Ela compra o que já viu nela. A peça chega do jeito que ela esperava, e não do jeito que a modelo vestia.</p></div>
-<div class="ganho6 rev"><div class="ic">📊</div><h3>Você sabe quanto o provador vendeu</h3><p>Provas, peças mais provadas e vendas que passaram pelo provador. Se ele não vender, você vê. Se vender, você também vê.</p></div>
-<div class="ganho6 rev"><div class="ic">📱</div><h3>No Instagram, no WhatsApp e na loja física</h3><p>Link da coleção na bio e na conversa, QR Code na vitrine, tablet no balcão. A cliente salva os looks no WhatsApp.</p></div>
-<div class="ganho6 rev"><div class="ic">🌙</div><h3>Menos "fica bom em mim?" no seu WhatsApp</h3><p>Ela mesma responde a pergunta, às dez da noite, sem você precisar estar acordada.</p></div>
+<div class="ganho6 rev"><div class="ic"><svg aria-hidden="true"><use href="#i-bag"/></svg></div><h3>Mais vendas das visitas que você já paga</h3><p>Você não precisa de mais gente na loja. Precisa que quem já entrou pare de sair com dúvida. Quem se vê na peça não fica imaginando: decide.</p></div>
+<div class="ganho6 destaque rev"><div class="ic"><svg aria-hidden="true"><use href="#i-chat"/></svg></div><h3>Quem prova e não compra vira contato seu</h3><p>Pra receber o resultado, a cliente deixa o WhatsApp, com permissão. Quem provou e não comprou hoje, você chama amanhã, e ela ainda lembra de como a peça ficou nela. É uma lista de clientes que já disseram "eu quero essa peça".</p></div>
+<div class="ganho6 rev"><div class="ic"><svg aria-hidden="true"><use href="#i-box"/></svg></div><h3>Menos peça voltando</h3><p>Ela compra o que já viu nela. A peça chega do jeito que ela esperava, e não do jeito que a modelo vestia.</p></div>
+<div class="ganho6 rev"><div class="ic"><svg aria-hidden="true"><use href="#i-chart"/></svg></div><h3>Você sabe quanto o provador vendeu</h3><p>Provas, peças mais provadas e vendas que passaram pelo provador. Se ele não vender, você vê. Se vender, você também vê.</p></div>
+<div class="ganho6 rev"><div class="ic"><svg aria-hidden="true"><use href="#i-phone"/></svg></div><h3>No Instagram, no WhatsApp e na loja física</h3><p>Link da coleção na bio e na conversa, QR Code na vitrine, tablet no balcão. A cliente salva os looks no WhatsApp.</p></div>
+<div class="ganho6 rev"><div class="ic"><svg aria-hidden="true"><use href="#i-moon"/></svg></div><h3>Menos "fica bom em mim?" no seu WhatsApp</h3><p>Ela mesma responde a pergunta, às dez da noite, sem você precisar estar acordada.</p></div>
 </div>
 </div>
 </section>
@@ -533,7 +572,6 @@ body{padding-bottom:76px}
 <div class="olho">faz a conta comigo <span class="nota"><button type="button" aria-label="Nota de copy">?</button><span class="balao" role="tooltip"><b>Hormozi · FESTA2CONTA</b>Ancorar o preço no custo do problema, e não no concorrente. Interativa de propósito: a lojista põe o número dela, então a conclusão é dela. A ressalva "não é promessa" protege contra reclamação.</span></span></div>
 <h2>Quanto da sua loja <em>volta todo mês?<svg><use href="#under"/></svg></em></h2>
 <p class="p">Mexa no faturamento da sua loja. A conta usa a taxa de troca da moda online, de 11%.</p>
-<div class="fone pq" style="margin:28px 0 0"><video src="v/m06.mp4" muted loop playsinline autoplay preload="metadata"></video></div>
 </div>
 <div class="rev">
 <div class="calc">
