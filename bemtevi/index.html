@@ -95,6 +95,15 @@ body{padding-bottom:76px}
 .carrossel>*{scroll-snap-align:start}
 .arraste{font-family:Caveat,cursive;font-weight:700;font-size:24px;color:var(--berry);margin-top:6px}
 .vinho .arraste{color:var(--pink)}
+.arraste{display:flex;align-items:center;gap:10px}
+.arraste.sem{display:none}
+.arraste .seta{display:none;width:52px;height:52px;border-radius:50%;border:0;background:var(--wine);color:var(--pink);cursor:pointer;align-items:center;justify-content:center;transition:transform .15s,opacity .15s}
+.arraste .seta svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.7;stroke-linecap:round;stroke-linejoin:round;rotate:45deg}
+.arraste .seta:first-of-type svg{rotate:-135deg}
+.arraste .seta:disabled{opacity:.3;cursor:default}
+.arraste .seta:not(:disabled):hover{transform:translateY(-2px)}
+/* computador: setas; celular: arrasta com o dedo */
+@media(hover:hover) and (pointer:fine){.arraste{justify-content:flex-end}.arraste span{display:none}.arraste .seta{display:inline-flex}}
 .x-card{background:#fff;border-radius:24px;padding:24px;box-shadow:0 10px 26px #600a201f;position:relative;min-height:220px}
 .x-card:before{content:"✕";position:absolute;right:18px;top:14px;width:40px;height:40px;border-radius:50%;background:var(--wine);color:var(--pink);font:800 20px/40px 'DM Sans',sans-serif;text-align:center}
 .x-card h3{font-size:24px;letter-spacing:-.045em;margin:0 50px 10px 0;line-height:1.05}
@@ -418,7 +427,7 @@ h2+.lead,h2+.p{margin-top:24px}
 <div class="x-card"><div class="ic"><svg aria-hidden="true"><use href="#i-box"/></svg></div><h3>Troca grátis</h3><p>Tira o medo da cliente e passa o custo pra você.</p></div>
 <div class="x-card"><div class="ic"><svg aria-hidden="true"><use href="#i-chat"/></svg></div><h3>Responder uma por uma no WhatsApp</h3><p>Não escala, e às dez da noite você precisa dormir.</p></div>
 </div>
-<div class="arraste">arraste pro lado →</div>
+<div class="arraste"><span>arraste pro lado →</span><button type="button" class="seta" aria-label="Voltar"><svg aria-hidden="true"><use href="#arrow"/></svg></button><button type="button" class="seta" aria-label="Avançar"><svg aria-hidden="true"><use href="#arrow"/></svg></button></div>
 <div class="centro mt rev">
 <p class="grande">O problema nunca foi a foto. É que ela <em>nunca viu a peça nela.</em></p>
 <p class="lead">Então a pergunta certa não é "como convencer a cliente?". É outra:</p>
@@ -558,7 +567,7 @@ h2+.lead,h2+.p{margin-top:24px}
 <div><div class="tela-app"><div class="st"><span>9:41</span><span>●●●</span></div><div class="tt">Quem provou</div><div class="ln"><span><span class="z">✆</span>Ana · Blusa Magenta</span><b style="color:var(--berry)">comprou</b></div><div class="ln"><span><span class="z">✆</span>Juliana · Vestido Coral</span></div><div class="ln"><span><span class="z">✆</span>Patrícia · Tricô</span></div><div class="ln"><span><span class="z">✆</span>Renata · Blusa Magenta</span><b style="color:var(--berry)">comprou</b></div><div class="ln"><span><span class="z">✆</span>Bruna · Saia Midi</span></div></div><div class="tela-cap"><b>WhatsApp de quem provou</b>Só com a permissão dela</div></div>
 <div><div class="fone pq" style="width:100%;max-width:none;aspect-ratio:9/17"><video src="v/notificacao.mp4" muted loop playsinline autoplay preload="metadata"></video></div><div class="tela-cap"><b>A prova chega no WhatsApp dela</b>E ela volta pra comprar</div></div>
 </div>
-<div class="arraste">arraste pro lado →</div>
+<div class="arraste"><span>arraste pro lado →</span><button type="button" class="seta" aria-label="Voltar"><svg aria-hidden="true"><use href="#arrow"/></svg></button><button type="button" class="seta" aria-label="Avançar"><svg aria-hidden="true"><use href="#arrow"/></svg></button></div>
 </div>
 </section>
 
@@ -756,6 +765,12 @@ function ciclo(i){cycles.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));al
 cycles.forEach((button,i)=>button.onclick=()=>ciclo(i));ciclo(1);
 
 // ===== Camada da TSL =====
+// carrosséis: setas no computador, dedo no celular
+all('.carrossel').forEach(c=>{const ar=c.nextElementSibling,[ant,prox]=ar.querySelectorAll('.seta');
+  const vai=d=>c.scrollBy({left:d*(c.firstElementChild.offsetWidth+18),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+  ant.onclick=()=>vai(-1);prox.onclick=()=>vai(1);
+  const marca=()=>{ant.disabled=c.scrollLeft<10;prox.disabled=c.scrollLeft+c.clientWidth>=c.scrollWidth-10;ar.classList.toggle('sem',c.scrollWidth<=c.clientWidth+4);};
+  c.addEventListener('scroll',marca,{passive:true});addEventListener('resize',marca);marca();});
 // balões das notas: hover/foco no computador, toque no celular
 all('.nota>button').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();const n=b.parentElement;const ab=!n.classList.contains('aberta');all('.nota.aberta').forEach(x=>x.classList.remove('aberta'));n.classList.toggle('aberta',ab);}));
 document.addEventListener('click',()=>all('.nota.aberta').forEach(x=>x.classList.remove('aberta')));
