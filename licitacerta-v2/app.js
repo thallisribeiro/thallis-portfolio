@@ -28,8 +28,11 @@ const PLANOS = {
   essencial: { nome: 'Essencial', pra: 'O radar. Pra ficar sabendo do que abriu.', mes: 49, ano: 397 },
   pro: { nome: 'Pro', pra: 'O radar e tudo pra disputar: do edital à proposta pronta.', mes: 97, ano: 797 },
 };
-const RADAR = ['Licitações do que você vende <b>no WhatsApp, todo dia útil</b>', 'Valor, prazo e quem pode entrar em cada uma', 'Lembrete na véspera do prazo', 'Você ajusta estado, valor e o que quer receber', '<b>1 proposta pronta</b> pra experimentar'];
-const EXTRAS_PRO = [
+// A mesma lista nos dois planos: [nome, explicação, vem no Essencial?, novo?]. O que não vem aparece riscado, com um x.
+const ITENS = [
+  ['Licitações no seu WhatsApp todo dia útil', 'só do que a sua empresa vende', 1],
+  ['Valor, prazo e quem pode entrar', 'em cada licitação que chega', 1],
+  ['Lembrete na véspera do prazo', 'pra não perder a hora de mandar', 1],
   ['Assistente virtual de licitação', 'lê o edital com você e responde na hora o que você perguntar'],
   ['15 propostas prontas por mês', 'com os itens, os preços e as declarações, no nome da sua empresa'],
   ['Resumo do edital', 'o que pedem e quais documentos mandar, sem ler tudo'],
@@ -37,11 +40,10 @@ const EXTRAS_PRO = [
   ['Contas da prefeitura', 'veja se ela tem dinheiro em caixa antes de entrar'],
   ['Quem ganhou e por quanto', 'nas licitações que você recebeu'],
   ['Certidões em dia', 'aviso antes de cada uma vencer'],
-  ['Guia da primeira proposta', 'uma tela por vez até enviar', 1],
-  ['Próximas compras', 'quem costuma comprar o que você vende, e em que mês', 1],
-  ['Cobrança de pagamento', 'conta os dias da nota e escreve o pedido pra prefeitura', 1],
+  ['Guia da primeira proposta', 'uma tela por vez até enviar', 0, 1],
+  ['Próximas compras', 'quem costuma comprar o que você vende, e em que mês', 0, 1],
+  ['Cobrança de pagamento', 'conta os dias da nota e escreve o pedido pra prefeitura', 0, 1],
 ];
-const COMPARA = [['Licitações no WhatsApp todo dia útil', 1, 1], ['Lembrete na véspera do prazo', 1, 1], ['Propostas prontas', '1 pra experimentar', '15 por mês'], ['Assistente virtual que responde sobre o edital', 0, 1], ['Resumo do edital e documentos', 0, 1], ['Preço de referência', 0, 1], ['Contas da prefeitura', 0, 1], ['Quem ganhou e por quanto', 0, 1], ['Aviso de certidão vencendo', 0, 1], ['Guia da primeira proposta', 'na proposta de teste', 1], ['Próximas compras', 0, 1], ['Cobrança de pagamento', 0, 1]];
 
 const $ = (s, r = document) => r.querySelector(s);
 const reais = (v, c = v % 1 ? 2 : 0) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: c, maximumFractionDigits: 2 });
@@ -57,27 +59,19 @@ const ficha = (k, bate) => { const r = RAMOS[k]; return `<article class="ficha">
 const ramos = () => Object.entries(RAMOS).map(([k, r]) => `<button type="button" aria-pressed="${k === st.ramo}" data-ramo="${k}">${r.nome}</button>`).join('');
 
 // ---------------- a oferta: chave ano/mês e os dois planos
-const vezes = () => (st.periodo === 'ano' ? 12 : 1);
 const quando = () => (st.periodo === 'ano' ? 'por ano' : 'por mês');
 // 12x com o mesmo juro do anual de hoje: R$ 397 viram 12 x R$ 36,60
 const em12 = (v) => reais(v * (439.17 / 397) / 12, 2);
 const precoDe = (id) => { const p = PLANOS[id], ano = st.periodo === 'ano'; return `<p class="preco-plano"><b>${reais(ano ? p.ano : p.mes)}</b> ${quando()}</p><p class="leve pequeno">${ano ? `ou 12x de ${em12(p.ano)} no cartão. À vista, economiza ${reais(p.mes * 12 - p.ano)} no ano.` : 'Cancela quando quiser, por mensagem.'}</p>`; };
 // `curta`: a página inicial mostra só o nome de cada coisa; a explicação fica no relatório, onde a pessoa escolhe
-const oferta = (curta) => { return `<div class="abas" role="group" aria-label="Forma de pagar"><button type="button" aria-pressed="${st.periodo === 'ano'}" data-periodo="ano">Ano inteiro</button><button type="button" aria-pressed="${st.periodo === 'mes'}" data-periodo="mes">Mês a mês</button></div>
+const lista = (id, curta) => `<ul class="lista">${ITENS.map(([a, b, ess, novo]) => (id === 'pro' || ess ? `<li><b>${a}</b>${novo ? ' <span class="novo">novo</span>' : ''}${curta ? '' : `<br>${b}`}</li>` : `<li class="fora"><span class="so-leitor">Não vem: </span><s>${a}</s></li>`)).join('')}</ul>`;
+const plano = (id, curta) => `<div class="plano ${id}" data-plano="${id}"><h3>${PLANOS[id].nome}</h3><p class="leve">${PLANOS[id].pra}</p>${precoDe(id)}
+    <button type="button" class="btn${id === 'pro' ? '' : ' contorno'}" data-compra="${id}">Quero o ${PLANOS[id].nome}</button>${lista(id, curta)}</div>`;
+const oferta = (curta) => `<div class="abas" role="group" aria-label="Forma de pagar"><button type="button" aria-pressed="${st.periodo === 'ano'}" data-periodo="ano">Ano inteiro</button><button type="button" aria-pressed="${st.periodo === 'mes'}" data-periodo="mes">Mês a mês</button></div>
   <div class="lado">${[['essencial', 'Te avisa'], ['pro', 'Avisa e faz a proposta']].map(([id, faz]) => `<button type="button" aria-pressed="${st.ver === id}" data-ver="${id}"><b>${PLANOS[id].nome}</b><span>${reais(PLANOS[id][st.periodo])}</span><small>${faz}</small></button>`).join('')}</div>
-  <div class="par" data-aberto="${st.ver}">
-  <div class="plano" data-plano="essencial"><h3>${PLANOS.essencial.nome}</h3><p class="leve">${PLANOS.essencial.pra}</p>${precoDe('essencial')}
-    <ul class="lista">${(curta ? RADAR.slice(0, 3) : RADAR).map((i) => `<li>${i}</li>`).join('')}</ul>
-    <button type="button" class="btn contorno" data-compra="essencial">Quero o Essencial</button></div>
-  <div class="plano pro" data-plano="pro"><h3>${PLANOS.pro.nome}</h3><p class="leve">${PLANOS.pro.pra}</p>
-    ${precoDe('pro')}
-    <button type="button" class="btn" data-compra="pro">Quero o Pro</button>
-    <p class="junto">Tudo do Essencial, e mais:</p>
-    <ul class="lista">${EXTRAS_PRO.map(([a, b, n]) => `<li><b>${a}</b>${n ? ' <span class="novo">novo</span>' : ''}${curta ? '' : `<br>${b}`}</li>`).join('')}</ul></div>
-  </div>
-  ${curta ? '' : `<details class="compara"><summary>Comparar os dois, linha por linha</summary><table><thead><tr><th scope="col">O que vem</th><th scope="col">Essencial</th><th scope="col">Pro</th></tr></thead><tbody>${COMPARA.map(([t, a, b]) => `<tr><th scope="row">${t}</th>${[a, b].map((x) => `<td>${x === 1 ? '<span class="sim">Sim</span>' : x === 0 ? '<span class="nao">Não</span>' : x}</td>`).join('')}</tr>`).join('')}</tbody></table></details>
-  <p class="nota">Os dois planos têm 7 dias de garantia e nenhum tem fidelidade.</p>`}`; };
-function pintaOferta() { for (const el of document.querySelectorAll('[data-oferta]')) { const aberto = $('.compara', el)?.open; el.innerHTML = oferta(el.dataset.oferta === 'curta'); const c = $('.compara', el); if (c) c.open = !!aberto; } }
+  <div class="par" data-aberto="${st.ver}">${plano('essencial', curta)}${plano('pro', curta)}</div>
+  ${curta ? '' : '<p class="nota">Os dois planos têm 7 dias de garantia e nenhum tem fidelidade.</p>'}`;
+function pintaOferta() { for (const el of document.querySelectorAll('[data-oferta]')) el.innerHTML = oferta(el.dataset.oferta === 'curta'); }
 
 // ---------------- a folha: contato primeiro, pagamento depois
 const valor = () => PLANOS[st.plano][st.periodo];

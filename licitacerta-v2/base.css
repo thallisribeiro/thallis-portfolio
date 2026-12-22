@@ -136,7 +136,7 @@ footer{padding:var(--e4) 0 64px;color:var(--grafite);font-size:.9375rem}
 /* a oferta */
 .planos .abas,.oferta .abas{max-width:420px;margin:var(--e3) 0}
 .abas button[aria-pressed=true]{background:#fff;color:var(--tinta);box-shadow:0 1px 3px rgba(14,27,46,.2)}
-.par{display:grid;gap:var(--e3);align-items:start}
+.par{display:grid;gap:var(--e3);align-items:stretch}
 /* no celular os dois preços ficam lado a lado e o toque troca o plano aberto; no computador os dois aparecem inteiros */
 .lado{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 12px}
 .lado button{border:2px solid var(--linha);border-radius:14px;background:#fff;padding:13px 14px;text-align:left;display:flex;flex-direction:column}
@@ -151,17 +151,14 @@ footer{padding:var(--e4) 0 64px;color:var(--grafite);font-size:.9375rem}
 .preco-plano b{font:760 2.5rem/1 var(--display);font-stretch:88%;font-variant-numeric:tabular-nums}
 .plano.pro{background:var(--tinta);color:#fff}
 .plano.pro .leve{color:var(--nevoa-escura)}
-.junto{margin-top:var(--e3);font-weight:700}
-.plano.pro .lista{margin-top:4px}
+.plano .lista{margin-top:20px}
+.lista .fora{color:#5D6B82}.lista .fora s{text-decoration-thickness:1.5px}
+.lista li.fora::before{left:3px;top:15px;width:13px;height:13px;border:0;transform:none;background:linear-gradient(45deg,#0000 43%,#8A97AC 43% 57%,#0000 57%),linear-gradient(-45deg,#0000 43%,#8A97AC 43% 57%,#0000 57%)}
+.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .plano.pro .lista li{color:var(--nevoa-escura)}
 .plano.pro .lista b{color:#fff}
 .plano.pro .lista li::before{border-color:#6FD3A3}
-.compara{margin-top:var(--e3)}
-.compara table{width:100%;border-collapse:collapse;font-size:.9375rem;margin-bottom:var(--e2)}
-.compara th,.compara td{padding:11px 6px;border-bottom:1px solid var(--linha);text-align:left;font-weight:400;vertical-align:top}
-.compara thead th{font-weight:700}
-.compara .sim{color:var(--verde);font-weight:700}.compara .nao{color:var(--grafite)}
-@media(min-width:860px){.par{grid-template-columns:.85fr 1.15fr}.plano{padding:32px}}
+@media(min-width:860px){.par{grid-template-columns:1fr 1fr}.plano{padding:32px}}
 
 /* a folha de venda */
 #folha{width:min(480px,100%);max-width:none;max-height:92dvh;margin:auto;padding:0;border:0;border-radius:18px;background:var(--neblina);color:var(--tinta);overflow:auto}
