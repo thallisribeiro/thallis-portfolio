@@ -106,7 +106,7 @@ html{scroll-padding-top:84px}
 .troca>div:last-child{padding:32px 24px}
 .troca ul{display:grid;gap:24px;margin-top:32px}
 .troca s{display:inline;color:#5D6B82;font-size:1.125rem;text-decoration:none;background:linear-gradient(var(--laranja),var(--laranja)) 0 58%/0 2px no-repeat;transition:background-size .5s calc(var(--i)*.35s + .2s) var(--sai)}
-.troca b{display:block;margin-top:4px;font:700 clamp(1.375rem,1.2rem + .8vw,1.75rem)/1.15 var(--display);letter-spacing:-.02em;opacity:0;transform:translateY(8px);transition:opacity .4s calc(var(--i)*.35s + .5s),transform .5s calc(var(--i)*.35s + .5s) var(--sai)}
+.troca b{display:block;text-wrap:balance;margin-top:4px;font:700 clamp(1.375rem,1.2rem + .8vw,1.75rem)/1.15 var(--display);letter-spacing:-.02em;opacity:0;transform:translateY(8px);transition:opacity .4s calc(var(--i)*.35s + .5s),transform .5s calc(var(--i)*.35s + .5s) var(--sai)}
 .viu s{background-size:100% 2px}.viu b{opacity:1;transform:none}
 
 /* três telas do produto */
@@ -273,7 +273,7 @@ footer{background:var(--tinta);color:#B7C5DB;border-top:1px solid #24427099;padd
   <div><h2>Daqui pra frente é assim</h2>
   <ul data-olha>
     <li style="--i:0"><s>Abrir site por site</s><b>As suas chegam no WhatsApp</b></li>
-    <li style="--i:1"><s>Ler 60 páginas de edital</s><b>O assistente virtual lê e resume</b></li>
+    <li style="--i:1"><s>Ler 60 páginas de edital</s><b>O assistente lê e tira suas dúvidas</b></li>
     <li style="--i:2"><s>Descobrir depois do prazo</s><b>Aviso um dia antes de fechar</b></li>
     <li style="--i:3"><s>Travar nos documentos</s><b>A lista do que mandar, pronta</b></li>
   </ul></div>
@@ -283,7 +283,7 @@ footer{background:var(--tinta);color:#B7C5DB;border-top:1px solid #24427099;padd
   <h2>Você vende. O resto a gente adianta.</h2>
   <div class="telas">
     <div class="tela filtro" id="filtro"><h3>De todas as abertas, chegam só as suas</h3><div class="funil"><b>33.297</b><span>abertas no Brasil</span><div class="papeis" aria-hidden="true"></div></div></div>
-    <div class="tela edital" data-olha><video data-v="edy-edital"></video><h3>O assistente virtual lê o edital por você</h3><p class="fala eu">O que eles pedem?</p><p class="fala ele">Papel toalha, sabão em pó e rodo. Dá pra mandar proposta até 6 de janeiro.</p></div>
+    <div class="tela edital" data-olha><video data-v="edy-edital"></video><h3>O assistente lê o edital por você e tira suas dúvidas</h3><p class="fala eu">O que eles pedem?</p><p class="fala ele">Papel toalha, sabão em pó e rodo. Dá pra mandar proposta até 6 de janeiro.</p></div>
     <div class="tela pronta" data-olha><h3>A proposta sai pronta no seu nome</h3><p>E 8 declarações já preenchidas.</p>
       <div class="folhas"><img src="v/folha-1.webp" width="500" height="698" loading="lazy" alt=""><img src="v/folha-2.webp" width="500" height="698" loading="lazy" alt=""><img src="v/folha-0.webp" width="900" height="1412" loading="lazy" alt="Proposta de preços do Sacolão da Jô pro DNIT de Porto Velho: 1.500 lanches a R$ 34,00, total de R$ 51.000,00"></div></div>
   </div>

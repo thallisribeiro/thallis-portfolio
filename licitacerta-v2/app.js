@@ -33,7 +33,7 @@ const ITENS = [
   ['Licitações no seu WhatsApp todo dia útil', 'só do que a sua empresa vende', 1],
   ['Valor, prazo e quem pode entrar', 'em cada licitação que chega', 1],
   ['Lembrete na véspera do prazo', 'pra não perder a hora de mandar', 1],
-  ['Assistente virtual de licitação', 'lê o edital com você e responde na hora o que você perguntar'],
+  ['Assistente virtual de licitação', 'lê o edital por você e tira suas dúvidas'],
   ['15 propostas prontas por mês', 'com os itens, os preços e as declarações, no nome da sua empresa'],
   ['Resumo do edital', 'o que pedem e quais documentos mandar, sem ler tudo'],
   ['Preço de referência', 'quanto o governo já pagou em item parecido'],
