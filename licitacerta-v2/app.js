@@ -58,7 +58,9 @@ const ramos = () => Object.entries(RAMOS).map(([k, r]) => `<button type="button"
 // ---------------- a oferta: chave ano/mês e os dois planos
 const vezes = () => (st.periodo === 'ano' ? 12 : 1);
 const quando = () => (st.periodo === 'ano' ? 'por ano' : 'por mês');
-const precoDe = (id) => { const p = PLANOS[id], ano = st.periodo === 'ano'; return `<p class="preco-plano"><b>${reais(ano ? p.ano : p.mes)}</b> ${quando()}</p><p class="leve pequeno">${ano ? `Sai a ${reais(p.ano / 12, 2)} por mês. Economiza ${reais(p.mes * 12 - p.ano)} no ano.` : 'Cancela quando quiser, por mensagem.'}</p>`; };
+// 12x com o mesmo juro do anual de hoje: R$ 397 viram 12 x R$ 36,60
+const em12 = (v) => reais(v * (439.17 / 397) / 12, 2);
+const precoDe = (id) => { const p = PLANOS[id], ano = st.periodo === 'ano'; return `<p class="preco-plano"><b>${reais(ano ? p.ano : p.mes)}</b> ${quando()}</p><p class="leve pequeno">${ano ? `ou 12x de ${em12(p.ano)} no cartão. À vista, economiza ${reais(p.mes * 12 - p.ano)} no ano.` : 'Cancela quando quiser, por mensagem.'}</p>`; };
 const oferta = () => { const sep = SEPARADO * vezes(), pro = PLANOS.pro[st.periodo]; return `<div class="abas" role="group" aria-label="Forma de pagar"><button type="button" aria-pressed="${st.periodo === 'ano'}" data-periodo="ano">Ano inteiro</button><button type="button" aria-pressed="${st.periodo === 'mes'}" data-periodo="mes">Mês a mês</button></div>
   <div class="par">
   <div class="plano"><h3>${PLANOS.essencial.nome}</h3><p class="leve">${PLANOS.essencial.pra}</p>${precoDe('essencial')}
@@ -88,7 +90,7 @@ const FOLHA = {
   pagar: () => { const p = 1.1062 * valor(); return `<h2 tabindex="-1">Como você quer pagar?</h2>${resumo()}
     <div class="abas" role="group" aria-label="Meio de pagamento"><button type="button" aria-pressed="${st.meio === 'pix'}" data-meio="pix">Pix</button><button type="button" aria-pressed="${st.meio === 'cartao'}" data-meio="cartao">Cartão</button></div>
     ${st.meio === 'pix' ? `<div class="pix">${qr()}<p class="total">${reais(valor())}</p><button type="button" class="btn" data-copia>Copiar o código Pix</button><p class="pequeno leve">Assim que cair, o seu acesso abre nesta tela.</p></div>`
-    : `<div class="pix cartao"><p class="total">${st.periodo === 'ano' ? `12x de ${reais(Math.round(p / 12 * 100) / 100, 2)}` : reais(valor())}</p><p class="pequeno leve">${st.periodo === 'ano' ? `ou ${reais(valor())} à vista` : 'Renova sozinho todo mês até você cancelar.'}</p>
+    : `<div class="pix cartao"><p class="total">${st.periodo === 'ano' ? `12x de ${em12(valor())}` : reais(valor())}</p><p class="pequeno leve">${st.periodo === 'ano' ? `ou ${reais(valor())} à vista` : 'Renova sozinho todo mês até você cancelar.'}</p>
       <div class="falso">Número do cartão</div><div class="falso">Nome no cartão</div><div class="dois"><div class="falso">Validade</div><div class="falso">CVV</div></div><p class="pequeno leve">Campos desenhados: no rascunho não dá pra digitar cartão.</p></div>`}
     <a class="btn contorno espaco" data-comecar href="#">Simular pagamento feito</a><p class="nota">7 dias de garantia. Não serviu, manda mensagem e o dinheiro volta.</p>`; },
 };
