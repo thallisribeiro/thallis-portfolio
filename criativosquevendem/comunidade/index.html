@@ -39,13 +39,17 @@ p b{color:var(--tinta)}
 .btn{display:block;text-align:center;background:var(--legenda);color:var(--tinta);font:700 1.08rem var(--corpo);text-decoration:none;padding:18px 24px;border-radius:12px;margin-top:18px;transition:transform .15s}
 .btn:hover{transform:translateY(-1px)}
 .nao{display:block;text-align:center;margin-top:16px;color:#B9BEC8;font-size:.95rem}
+cakto-upsell-buttons{display:block;margin-top:18px}
+cakto-upsell-accept,cakto-upsell-reject{display:block}
+cakto-upsell-accept::part(button){width:100%;min-height:60px;font:700 1.08rem var(--corpo);border-radius:12px;padding:18px 24px;border:0}
+cakto-upsell-reject::part(button){width:100%;min-height:48px;margin-top:8px;font:400 .95rem var(--corpo);color:#B9BEC8;background:none}
 </style>
 </head>
 <body>
 <main class="wrap">
-  <p class="ok" role="status">Seu pedido foi confirmado. O acesso à skill chega no seu e-mail.</p>
+  <p class="ok" role="status">Seu pedido foi confirmado. O acesso às skills chega no seu e-mail.</p>
   <h1>Agora, quer fazer isso <mark>junto com quem anuncia todo dia</mark>?</h1>
-  <p>A skill te dá o método. O que trava a maioria depois é o resto: qual número olhar, quando pausar, o que mudar no criativo que não vendeu. Sozinho, cada dúvida dessas custa uma semana de verba.</p>
+  <p>As skills te dão o método. O que trava a maioria depois é o resto: qual número olhar, quando pausar, o que mudar no criativo que não vendeu. Sozinho, cada dúvida dessas custa uma semana de verba.</p>
   <p>Na comunidade FounderADS você tira essas dúvidas com quem está fazendo o mesmo: fundadores que vendem o próprio produto pelo anúncio, e eu, que faço isso com o meu dinheiro todo dia.</p>
 
   <h2>O que entra, por 6 meses</h2>
@@ -53,15 +57,26 @@ p b{color:var(--tinta)}
     <li><b>Encontro semanal ao vivo</b><span>A conta de anúncio de um membro aberta na tela, lida junto: o que está vendendo, o que pausa, o que muda no próximo lote.</span></li>
     <li><b>Grupo no WhatsApp</b><span>Pra mandar o criativo, o print do gerenciador ou a dúvida no dia, sem esperar o encontro.</span></li>
     <li><b>O app Marketeiro com as aulas do FounderADS</b><span>A plataforma com as aulas de anúncio pra quem vende app e produto digital.</span></li>
-    <li><b>Todas as skills, as de hoje e as que saírem</b><span>Criativos que Vendem, Página que Converte, Carrossel em Massa, Oferta Irresistível e as próximas, sem pagar de novo.</span></li>
+    <li><b>Todas as skills, as de hoje e as que saírem</b><span>Além das 18 que já vêm com o Criativos que Vendem, entram as 3 vendidas à parte (Página que Converte, Carrossel em Massa e Oferta Irresistível) e as próximas, sem pagar de novo.</span></li>
   </ul>
 
   <div class="caixa">
     <p style="margin:0">6 meses de comunidade por</p>
     <div class="preco"><small>R$</small>397</div>
-    <p>Pagamento único, sem renovação automática. Pix ou cartão em até 12 vezes.</p>
-    <a class="btn" href="https://pay.cakto.com.br/p7ne6ux">Quero entrar na comunidade</a>
-    <a class="nao" href="https://thallisribeiro.com.br/criativosquevendem/acesso-e720c57a769b71fc3562d353/">Não, obrigado. Quero só a skill.</a>
+    <p>Pagamento único, sem renovação automática. No Pix, R$ 397. No cartão, em 12 vezes com os juros do parcelamento.</p>
+    <!-- Botões da compra em 1 clique (22/12/2026). O código vem da Cakto (oferta p7ne6ux). Só cobra em 1 clique quem chega
+         logo depois da compra; aberto por fora, o botão leva pro checkout comum. -->
+    <cakto-upsell-buttons>
+      <cakto-upsell-accept bg-color="#FFD400" text-color="#121418" offer-id="p7ne6ux" offer-type="upsell"
+        upsell-accept-url="https://thallisribeiro.com.br/criativosquevendem/comunidade-acesso-5f2c81d94be7a630/"
+        upsell-reject-url="https://thallisribeiro.com.br/criativosquevendem/acesso-e720c57a769b71fc3562d353/">Quero entrar na comunidade</cakto-upsell-accept>
+      <cakto-upsell-reject upsell-reject-url="https://thallisribeiro.com.br/criativosquevendem/acesso-e720c57a769b71fc3562d353/">Não, obrigado. Quero só o que já comprei.</cakto-upsell-reject>
+    </cakto-upsell-buttons>
+    <div id="reserva" hidden>
+      <a class="btn" href="https://pay.cakto.com.br/p7ne6ux">Quero entrar na comunidade</a>
+      <a class="nao" href="https://thallisribeiro.com.br/criativosquevendem/acesso-e720c57a769b71fc3562d353/">Não, obrigado. Quero só o que já comprei.</a>
+    </div>
+    <script src="https://caktoscripts.nyc3.cdn.digitaloceanspaces.com/upsell.js" onerror="document.querySelector('cakto-upsell-buttons').remove();document.getElementById('reserva').hidden=false"></script>
   </div>
 </main>
 </body>
