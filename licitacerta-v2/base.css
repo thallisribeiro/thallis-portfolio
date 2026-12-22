@@ -1,7 +1,7 @@
 /* LicitaCerta v2 (rascunho de 21/12/2026). Um arquivo só: a página e o guia de marca leem os mesmos valores. */
 :root{
-  --tinta:#0E1B2E; --neblina:#F1F3F6; --papel:#FFFFFF; --linha:#D9DEE5; --grafite:#4A5565;
-  --cta:#C2410C; --cta-hover:#9A330A; --verde:#0B6B45; --verde-claro:#E3F2EA; --carimbo:#B42318; --nevoa-escura:#B9C4D3;
+  --tinta:#0C264E; --neblina:#F3F5F9; --papel:#FFFFFF; --linha:#D7DEE8; --grafite:#47566E;
+  --laranja:#F56012; --cta:#BF4107; --cta-hover:#DB4F08; --verde:#0B6B45; --verde-claro:#E3F2EA; --carimbo:#B42318; --nevoa-escura:#B7C5DB;
   --display:Archivo,"Arial Narrow",Arial,sans-serif; --corpo:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --t1:clamp(2.15rem,1.55rem + 2.7vw,3.5rem); --t2:clamp(1.7rem,1.35rem + 1.5vw,2.5rem); --t3:1.25rem;
   --e1:8px; --e2:16px; --e3:24px; --e4:40px; --e5:72px;
@@ -16,8 +16,11 @@ h2{font-size:var(--t2);line-height:1.1}
 h3{font-size:var(--t3);line-height:1.25;font-stretch:94%}
 p{text-wrap:pretty}
 a{color:var(--cta)}
+::selection{background:var(--laranja);color:#fff}
+input{caret-color:var(--laranja)}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer}
+button,a,summary,input{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
 :focus-visible{outline:3px solid #2563EB;outline-offset:3px;border-radius:4px}
 ul{list-style:none;padding:0}
@@ -27,7 +30,7 @@ ul{list-style:none;padding:0}
 .estreita{width:min(660px,100% - 40px);margin-inline:auto}
 
 /* botão: laranja só no que se toca */
-.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;padding:12px 20px;border:0;border-radius:var(--r-toque);background:var(--cta);color:#fff;font-weight:700;font-size:1.0625rem;text-decoration:none;text-align:center;transition:background .15s,transform .1s}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;padding:12px 20px;border:0;border-radius:var(--r-toque);background:var(--laranja);color:#fff;font-weight:700;font-size:1.1875rem;text-decoration:none;text-align:center;transition:background .15s,transform .1s}
 .btn:active{transform:scale(.985)}
 .btn.contorno{background:transparent;color:var(--tinta);box-shadow:inset 0 0 0 2px var(--tinta)}
 @media(hover:hover){.btn:hover{background:var(--cta-hover)}.btn.contorno:hover{background:#E1E7EE;color:var(--tinta)}}
@@ -134,12 +137,13 @@ footer{padding:var(--e4) 0 64px;color:var(--grafite);font-size:.9375rem}
 .planos .abas,.oferta .abas{max-width:420px;margin:var(--e3) 0}
 .abas button[aria-pressed=true]{background:#fff;color:var(--tinta);box-shadow:0 1px 3px rgba(14,27,46,.2)}
 .par{display:grid;gap:var(--e3);align-items:start}
-/* no celular os dois planos aparecem juntos na primeira tela; o toque leva pro detalhe */
-.lado{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 var(--e3)}
-.lado button{border:2px solid var(--tinta);border-radius:var(--r-toque);background:#fff;padding:14px;text-align:left;display:flex;flex-direction:column}
-.lado .pro{background:var(--tinta);color:#fff}
+/* no celular os dois preços ficam lado a lado e o toque troca o plano aberto; no computador os dois aparecem inteiros */
+.lado{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 12px}
+.lado button{border:2px solid var(--linha);border-radius:14px;background:#fff;padding:13px 14px;text-align:left;display:flex;flex-direction:column}
+.lado [aria-pressed=true]{border-color:var(--laranja)}
 .lado span{font:760 1.75rem/1.15 var(--display);font-stretch:88%;font-variant-numeric:tabular-nums}
-.lado small{font-size:.875rem;line-height:1.35}
+.lado small{font-size:.875rem;line-height:1.35;color:var(--grafite)}
+@media(max-width:859px){.par[data-aberto=pro] [data-plano=essencial],.par[data-aberto=essencial] [data-plano=pro]{display:none}}
 @media(min-width:860px){.lado{display:none}}
 .plano h3{font-size:1.625rem}
 .plano .btn{margin-top:var(--e3)}
@@ -147,12 +151,6 @@ footer{padding:var(--e4) 0 64px;color:var(--grafite);font-size:.9375rem}
 .preco-plano b{font:760 2.5rem/1 var(--display);font-stretch:88%;font-variant-numeric:tabular-nums}
 .plano.pro{background:var(--tinta);color:#fff}
 .plano.pro .leve{color:var(--nevoa-escura)}
-.pilha{margin-top:var(--e3);border-top:1px solid #33435A}
-.pilha div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid #33435A}
-.pilha dd{margin:0;white-space:nowrap;font-variant-numeric:tabular-nums}
-.pilha .soma{border:0;color:var(--nevoa-escura)}
-.pilha s{font-weight:700;font-size:1.25rem;color:#fff;text-decoration-color:#FF8A5C;text-decoration-thickness:2px}
-.menos{display:inline-block;align-self:flex-start;margin-top:12px;padding:4px 12px 5px;border-radius:5px;background:#CBEEDC;color:#07452D;font-weight:700}
 .junto{margin-top:var(--e3);font-weight:700}
 .plano.pro .lista{margin-top:4px}
 .plano.pro .lista li{color:var(--nevoa-escura)}

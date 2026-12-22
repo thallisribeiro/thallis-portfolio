@@ -22,16 +22,16 @@ const RAMOS = {
     outras: [['Equipamentos de informática', 'Câmara Municipal de Perdões/MG', 7509.5, '5 de janeiro']] },
 };
 
-// Pro = tudo o que o app faz hoje, empilhado. Os valores avulsos são os que já cobramos hoje: radar 49, Dr. Edy sem limite com 15
-// propostas 37, 2º CNPJ 27. O que nunca teve preço entra sem número: valor inventado não vai pra página.
+// Pro = tudo o que o app faz hoje, menos o 2º CNPJ, que segue vendido à parte dentro do app (Thallis, 21/12: quem só tem uma empresa
+// ia achar que estava pagando à toa). Sem ele a soma avulsa dá R$ 86, menos que os R$ 97 do Pro: por isso não há mais conta riscada.
 const PLANOS = {
   essencial: { nome: 'Essencial', pra: 'O radar. Pra ficar sabendo do que abriu.', mes: 49, ano: 397 },
   pro: { nome: 'Pro', pra: 'O radar e tudo pra disputar: do edital à proposta pronta.', mes: 97, ano: 797 },
 };
-const AVULSO = [['Radar do que você vende, todo dia útil', 49], ['Dr. Edy e 15 propostas prontas por mês', 37], ['Segunda empresa (CNPJ) na mesma conta', 27]];
-const SEPARADO = AVULSO.reduce((s, x) => s + x[1], 0);
 const RADAR = ['Licitações do que você vende <b>no WhatsApp, todo dia útil</b>', 'Valor, prazo e quem pode entrar em cada uma', 'Lembrete na véspera do prazo', 'Você ajusta estado, valor e o que quer receber', '<b>1 proposta pronta</b> pra experimentar'];
 const EXTRAS_PRO = [
+  ['Assistente virtual de licitação', 'lê o edital com você e responde na hora o que você perguntar'],
+  ['15 propostas prontas por mês', 'com os itens, os preços e as declarações, no nome da sua empresa'],
   ['Resumo do edital', 'o que pedem e quais documentos mandar, sem ler tudo'],
   ['Preço de referência', 'quanto o governo já pagou em item parecido'],
   ['Contas da prefeitura', 'veja se ela tem dinheiro em caixa antes de entrar'],
@@ -41,14 +41,14 @@ const EXTRAS_PRO = [
   ['Próximas compras', 'quem costuma comprar o que você vende, e em que mês', 1],
   ['Cobrança de pagamento', 'conta os dias da nota e escreve o pedido pra prefeitura', 1],
 ];
-const COMPARA = [['Licitações no WhatsApp todo dia útil', 1, 1], ['Lembrete na véspera do prazo', 1, 1], ['Propostas prontas', '1 pra experimentar', '15 por mês'], ['Empresas (CNPJ)', '1', '2'], ['Dr. Edy responde sobre o edital', 0, 1], ['Resumo do edital e documentos', 0, 1], ['Preço de referência', 0, 1], ['Contas da prefeitura', 0, 1], ['Quem ganhou e por quanto', 0, 1], ['Aviso de certidão vencendo', 0, 1], ['Guia da primeira proposta', 'na proposta de teste', 1], ['Próximas compras', 0, 1], ['Cobrança de pagamento', 0, 1]];
+const COMPARA = [['Licitações no WhatsApp todo dia útil', 1, 1], ['Lembrete na véspera do prazo', 1, 1], ['Propostas prontas', '1 pra experimentar', '15 por mês'], ['Assistente virtual que responde sobre o edital', 0, 1], ['Resumo do edital e documentos', 0, 1], ['Preço de referência', 0, 1], ['Contas da prefeitura', 0, 1], ['Quem ganhou e por quanto', 0, 1], ['Aviso de certidão vencendo', 0, 1], ['Guia da primeira proposta', 'na proposta de teste', 1], ['Próximas compras', 0, 1], ['Cobrança de pagamento', 0, 1]];
 
 const $ = (s, r = document) => r.querySelector(s);
 const reais = (v, c = v % 1 ? 2 : 0) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: c, maximumFractionDigits: 2 });
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const num = (s) => Number(String(s).replace(/\./g, '').replace(',', '.')) || 0;
 const pede = new URLSearchParams(location.search).get('r');
-const st = { ramo: RAMOS[pede] ? pede : 'lanches', plano: 'pro', periodo: 'ano', wa: '', email: '', meio: 'pix', custo: 0, preco: 0 };
+const st = { ramo: RAMOS[pede] ? pede : 'lanches', plano: 'pro', ver: 'pro', periodo: 'ano', wa: '', email: '', meio: 'pix', custo: 0, preco: 0 };
 
 const ficha = (k, bate) => { const r = RAMOS[k]; return `<article class="ficha"><span class="carimbo${bate ? ' bate' : ''}">Aberta até ${r.ate}</span>
   <p class="orgao">${r.orgao}</p><h3>${r.titulo}</h3>
@@ -63,27 +63,26 @@ const quando = () => (st.periodo === 'ano' ? 'por ano' : 'por mês');
 const em12 = (v) => reais(v * (439.17 / 397) / 12, 2);
 const precoDe = (id) => { const p = PLANOS[id], ano = st.periodo === 'ano'; return `<p class="preco-plano"><b>${reais(ano ? p.ano : p.mes)}</b> ${quando()}</p><p class="leve pequeno">${ano ? `ou 12x de ${em12(p.ano)} no cartão. À vista, economiza ${reais(p.mes * 12 - p.ano)} no ano.` : 'Cancela quando quiser, por mensagem.'}</p>`; };
 // `curta`: a página inicial mostra só o nome de cada coisa; a explicação fica no relatório, onde a pessoa escolhe
-const oferta = (curta) => { const sep = SEPARADO * vezes(), pro = PLANOS.pro[st.periodo]; return `<div class="abas" role="group" aria-label="Forma de pagar"><button type="button" aria-pressed="${st.periodo === 'ano'}" data-periodo="ano">Ano inteiro</button><button type="button" aria-pressed="${st.periodo === 'mes'}" data-periodo="mes">Mês a mês</button></div>
-  <div class="lado">${[['essencial', 'Te avisa'], ['pro', 'Avisa e faz a proposta']].map(([id, faz]) => `<button type="button" class="${id}" data-ver="${id}"><b>${PLANOS[id].nome}</b><span>${reais(PLANOS[id][st.periodo])}</span><small>${faz}</small></button>`).join('')}</div>
-  <div class="par">
+const oferta = (curta) => { return `<div class="abas" role="group" aria-label="Forma de pagar"><button type="button" aria-pressed="${st.periodo === 'ano'}" data-periodo="ano">Ano inteiro</button><button type="button" aria-pressed="${st.periodo === 'mes'}" data-periodo="mes">Mês a mês</button></div>
+  <div class="lado">${[['essencial', 'Te avisa'], ['pro', 'Avisa e faz a proposta']].map(([id, faz]) => `<button type="button" aria-pressed="${st.ver === id}" data-ver="${id}"><b>${PLANOS[id].nome}</b><span>${reais(PLANOS[id][st.periodo])}</span><small>${faz}</small></button>`).join('')}</div>
+  <div class="par" data-aberto="${st.ver}">
   <div class="plano" data-plano="essencial"><h3>${PLANOS.essencial.nome}</h3><p class="leve">${PLANOS.essencial.pra}</p>${precoDe('essencial')}
     <ul class="lista">${(curta ? RADAR.slice(0, 3) : RADAR).map((i) => `<li>${i}</li>`).join('')}</ul>
     <button type="button" class="btn contorno" data-compra="essencial">Quero o Essencial</button></div>
   <div class="plano pro" data-plano="pro"><h3>${PLANOS.pro.nome}</h3><p class="leve">${PLANOS.pro.pra}</p>
-    <dl class="pilha">${AVULSO.map(([t, v]) => `<div><dt>${t}</dt><dd>${reais(v * vezes())}</dd></div>`).join('')}<div class="soma"><dt>Comprando separado</dt><dd><s>${reais(sep)}</s></dd></div></dl>
-    ${precoDe('pro')}<p class="menos">${reais(sep - pro)} a menos ${quando()}</p>
+    ${precoDe('pro')}
     <button type="button" class="btn" data-compra="pro">Quero o Pro</button>
-    <p class="junto">E vem junto, sem pagar mais:</p>
+    <p class="junto">Tudo do Essencial, e mais:</p>
     <ul class="lista">${EXTRAS_PRO.map(([a, b, n]) => `<li><b>${a}</b>${n ? ' <span class="novo">novo</span>' : ''}${curta ? '' : `<br>${b}`}</li>`).join('')}</ul></div>
   </div>
   ${curta ? '' : `<details class="compara"><summary>Comparar os dois, linha por linha</summary><table><thead><tr><th scope="col">O que vem</th><th scope="col">Essencial</th><th scope="col">Pro</th></tr></thead><tbody>${COMPARA.map(([t, a, b]) => `<tr><th scope="row">${t}</th>${[a, b].map((x) => `<td>${x === 1 ? '<span class="sim">Sim</span>' : x === 0 ? '<span class="nao">Não</span>' : x}</td>`).join('')}</tr>`).join('')}</tbody></table></details>
-  <p class="nota">Preços avulsos são os que cobramos hoje dentro do app. Os dois planos têm 7 dias de garantia e nenhum tem fidelidade.</p>`}`; };
+  <p class="nota">Os dois planos têm 7 dias de garantia e nenhum tem fidelidade.</p>`}`; };
 function pintaOferta() { for (const el of document.querySelectorAll('[data-oferta]')) { const aberto = $('.compara', el)?.open; el.innerHTML = oferta(el.dataset.oferta === 'curta'); const c = $('.compara', el); if (c) c.open = !!aberto; } }
 
 // ---------------- a folha: contato primeiro, pagamento depois
 const valor = () => PLANOS[st.plano][st.periodo];
 // QR de mentira: desenho fixo, não é código de pagamento.
-const qr = () => { let q = ''; for (let y = 0; y < 21; y++) for (let x = 0; x < 21; x++) { const c = (a, b) => x >= a && x < a + 7 && y >= b && y < b + 7; const m = (a, b) => Math.max(Math.abs(x - a - 3), Math.abs(y - b - 3)) !== 2; const on = c(0, 0) ? m(0, 0) : c(14, 0) ? m(14, 0) : c(0, 14) ? m(0, 14) : (x * 7 + y * 13 + x * y) % 5 < 2; if (on) q += `<rect x="${x}" y="${y}" width="1.02" height="1.02"/>`; } return `<svg viewBox="0 0 21 21" fill="#0E1B2E" role="img" aria-label="Ilustração de um QR code">${q}</svg>`; };
+const qr = () => { let q = ''; for (let y = 0; y < 21; y++) for (let x = 0; x < 21; x++) { const c = (a, b) => x >= a && x < a + 7 && y >= b && y < b + 7; const m = (a, b) => Math.max(Math.abs(x - a - 3), Math.abs(y - b - 3)) !== 2; const on = c(0, 0) ? m(0, 0) : c(14, 0) ? m(14, 0) : c(0, 14) ? m(0, 14) : (x * 7 + y * 13 + x * y) % 5 < 2; if (on) q += `<rect x="${x}" y="${y}" width="1.02" height="1.02"/>`; } return `<svg viewBox="0 0 21 21" fill="#0C264E" role="img" aria-label="Ilustração de um QR code">${q}</svg>`; };
 const resumo = () => `<div class="resumo"><span><b>${PLANOS[st.plano].nome}</b><br>${reais(valor())} ${quando()}</span><button type="button" class="link" data-fecha>Trocar</button></div>`;
 const FOLHA = {
   contato: () => `<h2 tabindex="-1">Onde você quer receber?</h2>${resumo()}<form id="f-contato" novalidate>
@@ -109,7 +108,7 @@ function folha(passo = passoFolha) {
 addEventListener('click', (e) => {
   const b = e.target.closest('button,a'); if (!b) return; const d = b.dataset;
   if (d.periodo) { st.periodo = d.periodo; const dono = b.closest('[data-oferta]'); pintaOferta(); $(`[data-periodo=${d.periodo}]`, dono)?.focus(); }
-  if (d.ver) $(`[data-plano=${d.ver}]`, b.closest('[data-oferta]')).scrollIntoView();
+  if (d.ver) { st.ver = d.ver; const dono = b.closest('[data-oferta]'); $('.par', dono).dataset.aberto = d.ver; for (const x of dono.querySelectorAll('[data-ver]')) x.setAttribute('aria-pressed', x === b); }
   if (d.compra) { st.plano = d.compra; folha('contato'); }
   if (d.meio) { st.meio = d.meio; folha('pagar'); $(`#folha [data-meio=${d.meio}]`).focus(); }
   if ('fecha' in d) $('#folha').close();
