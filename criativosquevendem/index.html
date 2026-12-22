@@ -432,6 +432,15 @@ p,dd,li,summary{text-wrap:pretty}
 .anatomia .tela{grid-row:1/span 2}.anatomia .dica{align-self:end;margin:0}
 @media (max-width:389px){.marca{font-size:.92rem;gap:6px}.topo a.ver{padding:0 8px;font-size:.88rem;white-space:nowrap}.topo .wrap{padding-inline:12px;gap:4px}}
 @media (max-width:339px){.marca svg{width:22px;height:22px}.marca,.topo a.ver{font-size:.8rem}}
+
+/* o desenho em 3D (22/12) */
+.desenho{display:grid;gap:32px}
+.desenho .tela{max-width:320px;width:100%;justify-self:center}
+.desenho .etapas{grid-template-columns:1fr;gap:0;margin:24px 0 0}
+.desenho .etapas li{grid-template-columns:36px 1fr;gap:8px;padding:14px 0;border-top:1px solid var(--fio);line-height:1.4}
+.desenho .etapas li::before{font-size:1.4rem}
+.desenho .nota{margin:16px 0 0}
+@media (min-width:900px){.desenho{grid-template-columns:360px 1fr;gap:72px;align-items:center}.desenho .tela{max-width:360px}}
 </style>
 </head>
 <body>
@@ -597,6 +606,24 @@ p,dd,li,summary{text-wrap:pretty}
   </div>
 </section>
 
+<section id="desenho3d">
+  <div class="wrap desenho">
+    <div class="tela"><video src="exemplos/palito-3d.mp4" poster="capas/palito-3d.jpg" controls playsinline preload="none" aria-label="Anúncio em desenho: o gaúcho e a gráfica"></video></div>
+    <div>
+      <h2>O formato mais novo: <mark>desenho em cenário 3D</mark></h2>
+      <p>Este anúncio é meu. Dois bonecos, uma rua e uma conversa. Nenhum gerador de vídeo: quem desenha é o Blender, um programa gratuito, no seu computador. A skill traz os bonecos, os cenários e o passo a passo.</p>
+      <ol class="etapas">
+        <li><div><b>Perguntas</b><span>O que você vende, quem compra e o que a pessoa diz quando não compra.</span></div></li>
+        <li><div><b>Roteiro</b><span>De 10 a 15 falas curtas, com uma cena exagerada logo no começo.</span></div></li>
+        <li><div><b>Personagens</b><span>Você escolhe roupa, cabelo, chapéu, lugar e voz.</span></div></li>
+        <li><div><b>Prévia</b><span>O vídeo inteiro em rascunho. Você muda o que quiser antes do final.</span></div></li>
+        <li><div><b>Vídeo pronto</b><span>Boca que acompanha a voz, legenda, som e a tela do seu produto.</span></div></li>
+      </ol>
+      <p class="nota">Só a voz é paga: uns US$ 0,02 por fala. O computador faz o resto, e uma placa de vídeo ajuda bastante no tempo.</p>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap">
     <div class="autor">
@@ -616,14 +643,14 @@ p,dd,li,summary{text-wrap:pretty}
     <div class="oferta">
       <ul class="recebe">
         <li><div><b>A skill Criativos que Vendem</b><span>As 9 etapas, do link do produto ao vídeo pronto. Windows, Mac ou Linux.</span></div></li>
+        <li><div><b>O passo a passo do desenho em 3D</b><span>Bonecos, cenários e um exemplo pronto pra trocar as falas e fazer o seu.</span></div></li>
         <li><div><b>O banco de ganchos e formatos</b><span>201 ganchos, 78 ângulos, 50 formatos e 80 manchetes, mais objeções, provas e trilhas.</span></div></li>
         <li><div><b>Os scripts de produção</b><span>Transcrevem, dão nota, calculam o custo, geram e montam o vídeo com legenda.</span></div></li>
         <li><div><b>O plano de Meta Ads por preço do produto</b><span>Estrutura, verba, leitura e o checklist do que a Meta reprova.</span></div></li>
         <li><div><b>O plano orgânico de 30 dias</b><span>3 vídeos por dia, por dor, formato e gancho.</span></div></li>
         <li><div><b>O estilo da sua marca</b><span>Voz, legenda, cor e trilha escolhidas uma vez, usadas em todo vídeo.</span></div></li>
         <li><div><b>A área de membros</b><span>A biblioteca inteira pra pesquisar e copiar, 12 prompts prontos e 40 ofertas garimpadas.</span></div></li>
-        <li><div><b>Brinde: Melhorar Página</b><span>Outra skill. Dá nota pro seu site e melhora sem mexer no que vende.</span></div></li>
-        <li><div><b>Brinde: Garimpador de Ofertas</b><span>Outra skill. Acha no seu nicho quem anuncia há mais de 30 dias.</span></div></li>
+        <li><div><b>Mais 17 skills, da ideia à venda</b><span>Achar o que já vende, validar a ideia, pesquisar o público, fazer o app, cobrar, colocar no ar, melhorar a página, cuidar do anúncio, achar onde a venda se perde e recuperar quem quase comprou. A primeira diz em que etapa você está.</span></div></li>
       </ul>
       <div class="caixa">
         <p class="suave" style="margin:0">Tudo isso por</p>
@@ -656,8 +683,8 @@ p,dd,li,summary{text-wrap:pretty}
   <div class="wrap perguntas">
     <h2>Perguntas frequentes</h2>
     <div class="faq">
-      <details><summary>O que eu preciso ter?</summary><p>O Claude Code (o Claude no terminal ou no VS Code), que vem nos planos pagos do Claude, a partir do Pro, de US$ 20 por mês. E uma chave da API do Google, que você cria de graça no AI Studio e paga só o que gerar. O resto (ffmpeg, yt-dlp, transcrição local) a checagem da skill instala com você.</p></details>
-      <details><summary>Quanto custa produzir um vídeo?</summary><p>Pela API do Google, um vídeo de 30 s sai por US$ 4 a 5, uns R$ 25 (imagem ≈ US$ 0,04, take ≈ US$ 0,07 por segundo, fala ≈ US$ 0,02). A skill mostra o custo antes de gerar, sempre. Quem já tem Higgsfield, Freepik ou o Flow do Google usa os mesmos prompts lá.</p></details>
+      <details><summary>O que eu preciso ter?</summary><p>O Claude Code (o Claude no terminal ou no VS Code), que vem nos planos pagos do Claude, a partir do Pro, de US$ 20 por mês. E uma chave da API do Google, que você cria de graça no AI Studio e paga só o que gerar. O resto (ffmpeg, yt-dlp, transcrição local) a checagem da skill instala com você. Pro desenho em 3D, some o Blender, que é gratuito.</p></details>
+      <details><summary>Quanto custa produzir um vídeo?</summary><p>Pela API do Google, um vídeo de 30 s sai por US$ 4 a 5, uns R$ 25 (imagem ≈ US$ 0,04, take ≈ US$ 0,07 por segundo, fala ≈ US$ 0,02). A skill mostra o custo antes de gerar, sempre. Quem já tem Higgsfield, Freepik ou o Flow do Google usa os mesmos prompts lá. O desenho em 3D sai do seu computador e só paga a voz.</p></details>
       <details><summary>Serve pra qualquer produto?</summary><p>Serve pra produto que se vende pela internet com anúncio: app, SaaS, infoproduto, serviço, loja. A pesquisa e a espionagem são do seu nicho; os formatos e ganchos valem pra todos.</p></details>
       <details><summary>Eu preciso saber de tráfego?</summary><p>Não. A skill explica por que faz cada coisa, pede o seu ok em cada etapa, e entrega o plano com estrutura, verba e régua de leitura. Subir no gerenciador é você, com o checklist na mão.</p></details>
       <details><summary>Preciso aparecer ou gravar?</summary><p>Não. Os anúncios desta página saíram por IA com personagem fixo. Se você quiser gravar, a skill entrega o roteiro solto e a lista de planos pra celular.</p></details>
