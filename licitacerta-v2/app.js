@@ -50,7 +50,7 @@ const reais = (v, c = v % 1 ? 2 : 0) => v.toLocaleString('pt-BR', { style: 'curr
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const num = (s) => Number(String(s).replace(/\./g, '').replace(',', '.')) || 0;
 const pede = new URLSearchParams(location.search).get('r');
-const st = { ramo: RAMOS[pede] ? pede : 'lanches', plano: 'pro', ver: 'pro', periodo: 'ano', wa: '', email: '', meio: 'pix', custo: 0, preco: 0 };
+const st = { ramo: RAMOS[pede] ? pede : 'lanches', plano: 'pro', periodo: 'ano', wa: '', email: '', meio: 'pix', custo: 0, preco: 0 };
 
 const ficha = (k, bate) => { const r = RAMOS[k]; return `<article class="ficha"><span class="carimbo${bate ? ' bate' : ''}">Aberta até ${r.ate}</span>
   <p class="orgao">${r.orgao}</p><h3>${r.titulo}</h3>
@@ -62,14 +62,16 @@ const ramos = () => Object.entries(RAMOS).map(([k, r]) => `<button type="button"
 const quando = () => (st.periodo === 'ano' ? 'por ano' : 'por mês');
 // 12x com o mesmo juro do anual de hoje: R$ 397 viram 12 x R$ 36,60
 const em12 = (v) => reais(v * (439.17 / 397) / 12, 2);
-const precoDe = (id) => { const p = PLANOS[id], ano = st.periodo === 'ano'; return `<p class="preco-plano"><b>${reais(ano ? p.ano : p.mes)}</b> ${quando()}</p><p class="leve pequeno">${ano ? `ou 12x de ${em12(p.ano)} no cartão. À vista, economiza ${reais(p.mes * 12 - p.ano)} no ano.` : 'Cancela quando quiser, por mensagem.'}</p>`; };
+const precoDe = (id) => { const p = PLANOS[id], ano = st.periodo === 'ano', cheio = p.mes * 12; return `<p class="preco-plano">${ano ? `<span class="so-leitor">De </span><s>${reais(cheio)}</s><span class="so-leitor"> por </span>` : ''}<b>${reais(ano ? p.ano : p.mes)}</b> ${quando()}</p>
+    <p class="economia">${ano ? `Você economiza ${reais(cheio - p.ano)}` : `No ano inteiro, economiza ${reais(cheio - p.ano)}`}</p><p class="leve">${ano ? `ou 12x de ${em12(p.ano)} no cartão` : 'Cancela quando quiser, por mensagem.'}</p>`; };
+// o desconto que vale pros dois planos: 397 contra 12 x 49 dá 32%, 797 contra 12 x 97 dá 31%. Mostra o menor.
+const DESCONTO = Math.min(...Object.values(PLANOS).map((p) => Math.floor(100 - p.ano / (p.mes * 12) * 100)));
 // `curta`: a página inicial mostra só o nome de cada coisa; a explicação fica no relatório, onde a pessoa escolhe
 const lista = (id, curta) => `<ul class="lista">${ITENS.map(([a, b, ess, novo]) => (id === 'pro' || ess ? `<li><b>${a}</b>${novo ? ' <span class="novo">novo</span>' : ''}${curta ? '' : `<br>${b}`}</li>` : `<li class="fora"><span class="so-leitor">Não vem: </span><s>${a}</s></li>`)).join('')}</ul>`;
 const plano = (id, curta) => `<div class="plano ${id}" data-plano="${id}"><h3>${PLANOS[id].nome}</h3><p class="leve">${PLANOS[id].pra}</p>${precoDe(id)}
     <button type="button" class="btn${id === 'pro' ? '' : ' contorno'}" data-compra="${id}">Quero o ${PLANOS[id].nome}</button>${lista(id, curta)}</div>`;
-const oferta = (curta) => `<div class="abas" role="group" aria-label="Forma de pagar"><button type="button" aria-pressed="${st.periodo === 'ano'}" data-periodo="ano">Ano inteiro</button><button type="button" aria-pressed="${st.periodo === 'mes'}" data-periodo="mes">Mês a mês</button></div>
-  <div class="lado">${[['essencial', 'Te avisa'], ['pro', 'Avisa e faz a proposta']].map(([id, faz]) => `<button type="button" aria-pressed="${st.ver === id}" data-ver="${id}"><b>${PLANOS[id].nome}</b><span>${reais(PLANOS[id][st.periodo])}</span><small>${faz}</small></button>`).join('')}</div>
-  <div class="par" data-aberto="${st.ver}">${plano('essencial', curta)}${plano('pro', curta)}</div>
+const oferta = (curta) => `<div class="abas" role="group" aria-label="Forma de pagar"><button type="button" aria-pressed="${st.periodo === 'ano'}" data-periodo="ano">Ano inteiro <span class="menos">${DESCONTO}% a menos</span></button><button type="button" aria-pressed="${st.periodo === 'mes'}" data-periodo="mes">Mês a mês</button></div>
+  <div class="par">${plano('essencial', curta)}${plano('pro', curta)}</div>
   ${curta ? '' : '<p class="nota">Os dois planos têm 7 dias de garantia e nenhum tem fidelidade.</p>'}`;
 function pintaOferta() { for (const el of document.querySelectorAll('[data-oferta]')) el.innerHTML = oferta(el.dataset.oferta === 'curta'); }
 
@@ -102,7 +104,6 @@ function folha(passo = passoFolha) {
 addEventListener('click', (e) => {
   const b = e.target.closest('button,a'); if (!b) return; const d = b.dataset;
   if (d.periodo) { st.periodo = d.periodo; const dono = b.closest('[data-oferta]'); pintaOferta(); $(`[data-periodo=${d.periodo}]`, dono)?.focus(); }
-  if (d.ver) { st.ver = d.ver; const dono = b.closest('[data-oferta]'); $('.par', dono).dataset.aberto = d.ver; for (const x of dono.querySelectorAll('[data-ver]')) x.setAttribute('aria-pressed', x === b); }
   if (d.compra) { st.plano = d.compra; folha('contato'); }
   if (d.meio) { st.meio = d.meio; folha('pagar'); $(`#folha [data-meio=${d.meio}]`).focus(); }
   if ('fecha' in d) $('#folha').close();
