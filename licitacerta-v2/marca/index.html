@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="pt-BR" data-base="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Guia de marca, rascunho LicitaCerta v2</title>
+<link rel="icon" href="../icone-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,600..800&family=Public+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../base.css">
+<style>
+main section{padding:var(--e4) 0;border-bottom:1px solid var(--linha)}
+main section>p{max-width:62ch;margin-top:12px}
+.cores{display:grid;gap:12px;margin-top:var(--e3)}
+.cor{display:grid;grid-template-columns:72px 1fr;gap:16px;align-items:center}
+.cor i{height:72px;border-radius:var(--r-toque);box-shadow:inset 0 0 0 1px rgba(14,27,46,.15)}
+.cor small{display:block;color:var(--grafite);font-size:.9375rem}
+.tipos{display:grid;gap:var(--e3);margin-top:var(--e3)}
+.tipos small{display:block;color:var(--grafite);font-size:.9375rem;margin-top:4px}
+.mostra{display:grid;gap:var(--e3);margin-top:var(--e3);align-items:start}
+.escreve{width:100%;border-collapse:collapse;margin-top:var(--e3)}
+.escreve th,.escreve td{text-align:left;vertical-align:top;padding:12px 16px 12px 0;border-bottom:1px solid var(--linha)}
+.escreve td:last-child{color:var(--grafite)}
+@media(min-width:760px){.cores{grid-template-columns:1fr 1fr;gap:20px 32px}.mostra{grid-template-columns:1fr 1fr;gap:40px}}
+</style>
+</head>
+<body>
+<div class="rascunho"><div class="caixa"><span>Rascunho de 21/12. Ainda não vale pro site atual.</span><a href="../">Voltar pra página</a></div></div>
+<main class="caixa">
+  <section>
+    <img src="../logo-header.png" alt="LicitaCerta" style="height:32px;width:auto;display:block;margin-bottom:var(--e3)">
+    <h1>Papel, carimbo e prazo</h1>
+    <p>A licitação é um papel oficial com data pra acabar. A marca mostra isso: a ficha da licitação, o carimbo do prazo e um botão laranja que diz o próximo passo.</p>
+  </section>
+
+  <section>
+    <h2>Cores</h2>
+    <p>Cada cor tem um trabalho só. O contraste abaixo é medido na hora, com os valores que a página usa.</p>
+    <div class="cores" id="cores"></div>
+  </section>
+
+  <section>
+    <h2>Letras</h2>
+    <p>Archivo estreita nos títulos e nos valores, porque edital tem nome comprido. Public Sans no texto, em tamanho de leitura.</p>
+    <div class="tipos">
+      <div><p style="font:760 var(--t1)/1.04 var(--display);font-stretch:88%">Venda pro governo</p><small>Título da página: Archivo 760, de 34 a 56 pontos</small></div>
+      <div><p style="font:760 var(--t2)/1.1 var(--display);font-stretch:88%">Quanto pode sobrar pra você</p><small>Título de parte: Archivo 760, de 27 a 40 pontos</small></div>
+      <div><p style="font:760 2.5rem/1 var(--display);font-stretch:88%">R$ 57.000,00</p><small>Valor: Archivo, algarismos da mesma largura</small></div>
+      <div><p>Digite o CNPJ e veja o que está aberto pro que você vende.</p><small>Texto: Public Sans 400, 17 pontos, no máximo 62 letras por linha</small></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Espaço e cantos</h2>
+    <p>Espaços de 8, 16, 24, 40 e 72. Papel tem canto quase reto (4). O que se toca tem canto de 10. Nada tocável tem menos de 44 de altura.</p>
+  </section>
+
+  <section>
+    <h2>Peças</h2>
+    <div class="mostra">
+      <div><div id="peca-ficha"></div><p class="nota">A ficha é a cara da marca. Só entra com licitação de verdade e link pro portal do governo.</p></div>
+      <div style="display:grid;gap:14px">
+        <button class="btn" type="button">Ver o que está aberto pra mim</button>
+        <button class="btn contorno" type="button">Quero o Essencial</button>
+        <p class="nota" style="margin:0">Laranja: o próximo passo, um por tela. Contorno: a outra escolha.</p>
+        <div><label class="campo" for="ex">CNPJ da sua empresa</label><input class="entrada" id="ex" inputmode="numeric" placeholder="00.000.000/0000-00"><p class="erro">Faltam 11 números no CNPJ.</p></div>
+        <p><span class="carimbo">Aberta até 5 de janeiro, 8h</span> <span class="carimbo vermelho" style="margin-left:12px">Fecha hoje</span></p>
+        <p class="nota" style="margin:0">Carimbo: só pra prazo e situação. Vermelho quando falta menos de um dia.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Jeito de escrever</h2>
+    <p>Fala com quem nunca viu um edital. Primeiro o que a pessoa ganha, depois como funciona.</p>
+    <table class="escreve"><thead><tr><th>Assim</th><th>Assim não</th></tr></thead><tbody>
+      <tr><td>Ver o que está aberto pra mim</td><td>Saiba mais</td></tr>
+      <tr><td>Só micro e pequena empresa</td><td>Participação exclusiva ME/EPP</td></tr>
+      <tr><td>Faltam 11 números no CNPJ</td><td>CNPJ inválido</td></tr>
+      <tr><td>1.500 lanches, R$ 38,00 cada, fecha 5 de janeiro</td><td>Milhares de oportunidades</td></tr>
+      <tr><td>Resultado público, de quem não é cliente nosso</td><td>Depoimento ou ganho sem prova</td></tr>
+    </tbody></table>
+  </section>
+</main>
+<footer><div class="caixa">O LicitaCerta não é um site do governo e não usa brasão nem as cores oficiais.</div></footer>
+<script src="../app.js"></script>
+<script>
+const CORES = [['tinta', 'papel', 'Tinta', 'Texto, topo do relatório e plano Pro'], ['neblina', 'tinta', 'Neblina', 'Fundo da página'], ['papel', 'tinta', 'Papel', 'Ficha e campos'], ['cta', 'papel', 'Laranja', 'Só o que se toca'], ['verde', 'papel', 'Verde carimbo', 'Aberta, confirmado, o que sobra'], ['carimbo', 'papel', 'Vermelho carimbo', 'Prazo no fim e erro'], ['grafite', 'papel', 'Grafite', 'Texto de apoio'], ['verde-claro', 'verde', 'Verde claro', 'Fundo do resultado da conta']];
+const css = getComputedStyle(document.documentElement), lerCor = (n) => css.getPropertyValue(`--${n}`).trim();
+const luz = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((c) => c <= .03928 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4).reduce((s, c, i) => s + c * [.2126, .7152, .0722][i], 0);
+const contraste = (a, b) => { const [x, y] = [luz(a), luz(b)].sort((m, n) => n - m); return (x + .05) / (y + .05); };
+$('#cores').innerHTML = CORES.map(([a, b, nome, uso]) => { const c = contraste(lerCor(a), lerCor(b)); return `<div class="cor" data-contraste="${c.toFixed(2)}"><i style="background:${lerCor(a)}"></i><div><b>${nome}</b> ${lerCor(a)}<small>${uso}. Contraste ${c.toFixed(1).replace('.', ',')} com ${b === 'papel' ? 'branco' : b}.</small></div></div>`; }).join('');
+$('#peca-ficha').innerHTML = ficha('lanches');
+</script>
+</body>
+</html>

@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>LicitaCerta v2, rascunho</title>
+<link rel="icon" href="icone-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,600..800&family=Public+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="base.css">
+<style>
+.heroi{display:grid;gap:var(--e4);padding:var(--e2) 0 var(--e5)}
+.heroi .sub{font-size:1.1875rem;margin:var(--e2) 0 var(--e3);color:var(--grafite)}
+.heroi .btn{margin-top:10px}
+.prova-ramo>p{font-weight:650;margin-bottom:12px}
+.prova-ramo .ficha{margin-top:20px}
+.numeros{background:#fff;border-block:1px solid var(--linha)}
+.numeros ul{display:grid;gap:14px;padding:26px 0}
+.numeros b{font:760 1.625rem/1.1 var(--display);font-stretch:88%;font-variant-numeric:tabular-nums;display:block}
+.caso{display:grid;gap:var(--e3)}
+.caso h2{max-width:none!important}
+.caso p+p{margin-top:14px}
+.chega li{padding:16px 0;border-bottom:1px solid var(--linha);font-size:1.1875rem}
+.chega li b{color:var(--carimbo)}
+.passos{counter-reset:p;display:grid;gap:var(--e4);margin-top:var(--e4)}
+.passos li{counter-increment:p;display:grid;gap:14px;align-content:start}
+.passos h3::before{content:counter(p) ". "}
+.amostra{border-radius:12px;background:#fff;padding:16px;font-size:.9375rem}
+.zap{background:#E7DFD6}
+.zap div{background:#fff;border-radius:3px 12px 12px;padding:12px 14px}
+.zap span{display:block;margin-top:10px;padding-top:10px;border-top:1px solid var(--linha);color:var(--verde);font-weight:700;text-align:center}
+.conta div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--linha);font-variant-numeric:tabular-nums}
+.conta div:last-child{border:0;font-weight:700;color:var(--verde)}
+.verdades{display:grid;gap:var(--e4);margin-top:var(--e4)}
+.verdades h3{font-size:1.375rem;margin-bottom:8px}
+.chegou{display:grid;gap:0;margin-top:var(--e3)}
+.chegou li{padding:16px 0;border-bottom:1px solid var(--linha)}
+.garantia{display:grid;gap:var(--e2)}
+.caminhos{display:grid;gap:var(--e3);margin:var(--e3) 0 var(--e4)}
+@media(min-width:760px){
+  .numeros ul{grid-template-columns:repeat(3,1fr)}
+  .passos{grid-template-columns:1fr 1fr}
+  .caminhos{grid-template-columns:1fr 1fr}
+  .verdades{grid-template-columns:repeat(3,1fr)}
+  .garantia{grid-template-columns:1fr 1.4fr;align-items:start;gap:var(--e4)}
+}
+@media(min-width:920px){
+  .heroi{grid-template-columns:1.05fr .95fr;gap:64px;padding-top:var(--e4)}
+  .caso{grid-template-columns:1.25fr 1fr;gap:64px;align-items:end}
+}</style>
+</head>
+<body>
+<div class="rascunho"><div class="caixa"><span>Rascunho de 21/12. Não cobra, não cadastra e não muda o site atual.</span><a href="marca/">Guia de marca</a></div></div>
+<div class="caixa topo"><a href="#inicio" aria-label="LicitaCerta, início"><img src="logo-header.png" width="383" height="56" alt="LicitaCerta"></a><a href="https://licitacerta.com.br/entrar">Entrar</a></div>
+
+<main id="lp">
+<div class="caixa heroi" id="inicio">
+  <div>
+    <h1>Venda pro governo, mesmo que você nunca tenha participado de uma licitação</h1>
+    <p class="sub">Digite o CNPJ, veja o que está aberto pro que você vende e siga um passo por vez até a proposta sair no nome da sua empresa.</p>
+    <form data-cnpj novalidate>
+      <label class="campo" for="cnpj">CNPJ da sua empresa</label>
+      <input class="entrada" id="cnpj" inputmode="numeric" autocomplete="off" placeholder="00.000.000/0000-00" aria-describedby="cnpj-erro">
+      <p class="erro" id="cnpj-erro" role="alert" hidden></p>
+      <button class="btn">Ver o que está aberto pra mim</button>
+    </form>
+    <p class="nota">Grátis e sem cadastro. O resultado sai na hora.</p>
+  </div>
+  <div class="prova-ramo">
+    <p id="rot-ramo">O que a sua empresa vende?</p>
+    <div class="ramos" id="ramos" role="group" aria-labelledby="rot-ramo"></div>
+    <div id="ficha-topo" aria-live="polite"></div>
+  </div>
+</div>
+
+<div class="numeros"><div class="caixa"><ul>
+  <li><b>33.297</b> licitações abertas agora no Brasil</li>
+  <li><b>47.162</b> empresas já consultaram o CNPJ aqui</li>
+  <li><b>Mais de 70</b> sites de compra do governo lidos todo dia útil</li>
+</ul></div></div>
+
+<section class="bloco escuro"><div class="caixa caso">
+  <h2>4.000 lâmpadas pra Educação de São Paulo. Quem levou foi uma loja de ferragens com 6 meses de CNPJ.</h2>
+  <div>
+    <p>A disputa foi pela internet e só empresa pequena podia entrar. A loja, de Guararema, no interior de São Paulo, ainda era MEI. Fechou em R$ 21.160.</p>
+    <p class="leve">Não é cliente nosso. É um resultado público, de julho de 2026, que <a href="https://pncp.gov.br/app/editais/46392114000125/2026/580" rel="noopener" target="_blank">você pode conferir no portal do governo</a>. A pergunta é quantas dessas, do que você vende, já fecharam sem você saber.</p>
+  </div>
+</div></section>
+
+<section class="bloco"><div class="estreita">
+  <h2>Você não perde pro concorrente. Perde por não ficar sabendo.</h2>
+  <ul class="chega" style="margin-top:24px">
+    <li><b>Chega de</b> descobrir a licitação quando o prazo já fechou.</li>
+    <li><b>Chega de</b> abrir site por site do governo, um por um.</li>
+    <li><b>Chega de</b> ler 60 páginas de edital pra achar o que interessa.</li>
+    <li><b>Chega de</b> desistir porque não sabe qual documento mandar.</li>
+  </ul>
+</div></section>
+
+<section class="bloco" style="background:#E6EBF1"><div class="caixa">
+  <h2>Da licitação aberta à proposta pronta, um passo por vez</h2>
+  <ol class="passos" style="list-style:none;padding:0">
+    <li><h3>A licitação chega no seu WhatsApp</h3><p class="leve">Só do que a sua empresa vende, todo dia útil. Você abre e vê.</p>
+      <div class="amostra zap"><div>Olá, a sua entrega de hoje está pronta: 6 licitações dentro do perfil que você cadastrou.<span>Abrir minha entrega</span></div></div></li>
+    <li><h3>Você vê se vale a pena</h3><p class="leve">Item, quantidade, valor e prazo numa tela. E como estão as contas da prefeitura.</p>
+      <div class="amostra conta"><div><span>1.500 lanches</span><span>R$ 38,00 cada</span></div><div><span>Prazo</span><span>5 de janeiro, 8h</span></div><div><span>Quem pode entrar</span><span>Só empresa pequena</span></div></div></li>
+    <li><h3>Você põe o seu preço</h3><p class="leve">Diz quanto custa pra você e vê quanto sobra antes de mandar.</p>
+      <div class="amostra conta"><div><span>Seu custo por lanche</span><span>R$ 24,00</span></div><div><span>Seu preço</span><span>R$ 34,00</span></div><div><span>Sobra nos 1.500</span><span>R$ 15.000</span></div></div></li>
+    <li><h3>A proposta sai pronta</h3><p class="leve">Carta com os itens, os preços e as declarações, no nome da sua empresa. Você confere, assina e envia.</p>
+      <div class="amostra"><b>Proposta comercial</b><br><span class="leve">Fornecimento de 1.500 lanches, valor unitário de R$ 34,00, total de R$ 51.000,00. Validade de 60 dias.</span></div></li>
+  </ol>
+  <p class="nota">Exemplo de conta sobre uma licitação real aberta em 21/12. O custo e o preço são ilustrativos.</p>
+</div></section>
+
+<section class="bloco"><div class="caixa">
+  <h2>As três coisas que todo mundo pensa, e o que a lei diz</h2>
+  <div class="verdades">
+    <div><h3>"É tudo marmelada"</h3><p class="leve">A maior parte das compras pequenas é disputada pela internet, e o governo é obrigado a publicar quem ganhou e por quanto. No LicitaCerta você vê esse resultado das licitações que recebeu.</p></div>
+    <div><h3>"Prefeitura não paga"</h3><p class="leve">Tem que pagar por ordem de chegada. Se atrasar mais de 2 meses da nota, você pode pedir o fim do contrato. E antes de entrar dá pra ver se a prefeitura tem dinheiro em caixa. <span class="pequeno">(Lei 14.133, arts. 137 e 141)</span></p></div>
+    <div><h3>"É só pra empresa grande"</h3><p class="leve">Item de até R$ 80 mil é, por regra, reservado pra micro e pequena empresa, com poucas exceções. MEI entra. Você disputa com gente do seu tamanho. <span class="pequeno">(Lei Complementar 123, arts. 48 e 49)</span></p></div>
+  </div>
+</div></section>
+
+<section class="bloco" style="background:#fff"><div class="estreita">
+  <h2>O que chegou pra quem já usa</h2>
+  <ul class="chegou">
+    <li><b>Estruturas temporárias para eventos</b>, Prefeitura de Divinópolis/MG<br><span class="leve">Chegou pra uma empresa de locação para eventos de MG, que marcou como útil.</span></li>
+    <li><b>Materiais de copa</b>, Prefeitura de Ceres/GO<br><span class="leve">Chegou pra uma empresa do DF, que marcou como útil.</span></li>
+    <li><b>Credenciamento de empresas</b>, Prefeitura de Varre-Sai/RJ<br><span class="leve">Chegou pra uma produtora do ES, que marcou como útil.</span></li>
+  </ul>
+</div></section>
+
+<section class="bloco planos" id="precos"><div class="caixa">
+  <h2>Dois planos. Um pra ficar sabendo, outro pra disputar.</h2>
+    <div data-oferta></div>
+</div></section>
+
+<section class="bloco" style="background:#fff"><div class="caixa garantia">
+  <h2>Não serviu em 7 dias? O dinheiro volta.</h2>
+  <div><p>Manda uma mensagem no WhatsApp e pronto. Cancelar também é uma mensagem, sem multa.</p>
+  <p style="margin-top:14px">Eu sou o Thallis, fundador do LicitaCerta. O dado do governo é público; o que falta pra quem tem empresa pequena é tempo pra ler e alguém que mostre o próximo passo. Foi pra isso que fiz. Quando é caso de gente, quem responde no WhatsApp sou eu.</p></div>
+</div></section>
+
+<section class="bloco"><div class="estreita">
+  <h2>Ficou com alguma dúvida?</h2>
+  <div style="margin-top:20px">
+    <details><summary>Nunca participei. Consigo mandar uma proposta?</summary><p>Sim. No Pro, o guia abre uma tela por vez: se vale a pena, quais documentos faltam, quanto cobrar, a proposta pronta e onde enviar. Quem confere e envia é você.</p></details>
+    <details><summary>Sou MEI. Posso vender pro governo?</summary><p>Pode. MEI tem o mesmo tratamento de micro e pequena empresa nas compras públicas.</p></details>
+    <details><summary>O portal do governo é grátis. Por que pagar?</summary><p>Porque lá você procura, e aqui a gente lê. São dezenas de milhares de licitações abertas; você recebe só as do que vende, já com itens, valor e prazo.</p></details>
+    <details><summary>Qual plano eu escolho?</summary><p>O Essencial, se você só quer ficar sabendo do que abriu. O Pro, se você quer disputar: ele resume o edital, ajuda no preço e monta a proposta. Dá pra passar pro Pro depois.</p></details>
+    <details><summary>Vocês participam da licitação por mim?</summary><p>Não. O LicitaCerta acha, resume e monta a proposta. O preço, a assinatura e o envio são seus.</p></details>
+    <details><summary>Vocês garantem que eu vou ganhar?</summary><p>Não, e desconfie de quem garante. A gente garante que você fica sabendo e chega na disputa com a proposta pronta.</p></details>
+  </div>
+</div></section>
+
+<section class="bloco escuro"><div class="caixa">
+  <h2>Daqui você pode ir por dois caminhos</h2>
+  <div class="caminhos">
+    <div><h3>Continuar como está</h3><p class="leve" style="margin-top:6px">As compras continuam abrindo e fechando toda semana. Você fica sabendo de uma ou outra, quando alguém comenta.</p></div>
+    <div><h3>Ver o que está aberto agora</h3><p class="leve" style="margin-top:6px">Leva menos de um minuto, é grátis, e você decide depois de ver as licitações do seu ramo.</p></div>
+  </div>
+  <a class="btn" href="#inicio" data-foco style="max-width:420px">Ver o que está aberto pra mim</a>
+</div></section>
+<footer><div class="caixa">Dados públicos do PNCP e do compras.gov.br. O LicitaCerta não é um site do governo. Números lidos em 21/12/2026.</div></footer>
+</main>
+
+
+<script src="app.js"></script>
+<script>
+function pinta(bate) { $('#ramos').innerHTML = ramos(); $('#ficha-topo').innerHTML = ficha(st.ramo, bate); }
+addEventListener('click', (e) => { const d = e.target.closest('button,a')?.dataset ?? {}; if (d.ramo) { st.ramo = d.ramo; pinta(true); } if ('foco' in d) setTimeout(() => $('#cnpj').focus(), 400); });
+addEventListener('input', (e) => { if (e.target.id !== 'cnpj') return; const n = e.target.value.replace(/\D/g, '').slice(0, 14);
+  e.target.value = [n.slice(0, 2), n.slice(2, 5) && '.' + n.slice(2, 5), n.slice(5, 8) && '.' + n.slice(5, 8), n.slice(8, 12) && '/' + n.slice(8, 12), n.slice(12) && '-' + n.slice(12)].join(''); });
+$('[data-cnpj]').addEventListener('submit', (e) => { e.preventDefault(); const n = $('#cnpj').value.replace(/\D/g, ''), er = $('#cnpj-erro'); er.hidden = !n || n.length === 14;
+  if (!er.hidden) return void (er.textContent = `Faltam ${14 - n.length} números no CNPJ.`); location.href = `relatorio/?r=${st.ramo}`; });
+pinta(); pintaOferta();
+</script>
+</body>
+</html>

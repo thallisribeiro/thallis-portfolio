@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR" data-base="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Primeira proposta, rascunho LicitaCerta v2</title>
+<link rel="icon" href="../icone-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,600..800&family=Public+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../base.css">
+</head>
+<body>
+<div class="rascunho"><div class="caixa"><span>Rascunho de 21/12. É o que a pessoa vê depois de pagar.</span><a href="../">Voltar pra página</a></div></div>
+<div class="estreita" style="padding-top:16px;padding-bottom:64px;min-height:80vh">
+  <div class="andar" id="andar"><button type="button" id="voltar" aria-label="Voltar"></button><div class="trilho"><i id="barra"></i></div><span id="conta"></span></div>
+  <main id="tela"></main>
+</div>
+<script src="../app.js"></script>
+<script>
+const DOCS = [['cnpj', 'Cartão do CNPJ', 'O LicitaCerta já pegou pra você'], ['federal', 'Certidão da Receita Federal', 'Grátis, no site da Receita'], ['fgts', 'Certidão do FGTS', 'Grátis, no site da Caixa'], ['trab', 'Certidão trabalhista', 'Grátis, no site da Justiça do Trabalho']];
+let tenho = ['cnpj'];
+const TELAS = {
+  '': { h: () => `<h1 tabindex="-1">Pronto, você já está recebendo</h1><p class="leve">As licitações do seu ramo vão chegar no seu WhatsApp. Enquanto isso, já dá pra começar por esta:</p>${ficha(st.ramo)}<a class="btn" href="#1">Fazer a minha primeira proposta</a><p class="nota">São 5 telas curtas. Você pode parar e continuar depois.</p>` },
+  1: { h: () => { const r = RAMOS[st.ramo]; return `<h1 tabindex="-1">Vale a pena pra você?</h1><p class="leve">${r.orgao}</p>
+    <div class="ficha"><span class="carimbo">Aberta até ${r.ate}</span><h3>${r.titulo}</h3><dl><div><dt>Item principal</dt><dd>${r.item}</dd></div><div><dt>Quantidade</dt><dd>${r.qtd.toLocaleString('pt-BR')}</dd></div><div><dt>O governo calculou</dt><dd>${reais(r.unit, 2)} cada</dd></div></dl></div>
+    <p>Você vende isso e consegue entregar nessa cidade?</p><a class="btn espaco" href="#2">Consigo, continuar</a><a class="btn contorno" style="margin-top:10px" href="../relatorio/?r=${st.ramo}">Não é pra mim, ver outra</a>`; } },
+  2: { h: () => `<h1 tabindex="-1">Junte 4 documentos</h1><p class="leve">Marque o que você já tem. Os que faltam são grátis.</p>
+    <div class="marcar">${DOCS.map(([k, t, d]) => `<label><input type="checkbox" data-doc="${k}"${tenho.includes(k) ? ' checked' : ''}><span><b>${t}</b><small>${d}</small></span></label>`).join('')}</div><a class="btn espaco" href="#3" id="b-docs"></a>` },
+  3: { h: () => { const r = RAMOS[st.ramo]; return `<h1 tabindex="-1">Quanto você cobra?</h1><p class="leve">${r.item}. O governo calculou ${reais(r.unit, 2)} cada.</p>${simulador()}<a class="btn" href="#4">Montar a proposta com esse preço</a><p class="nota">Lembre do frete e do imposto no seu custo.</p>`; } },
+  4: { h: () => { const r = RAMOS[st.ramo], p = st.preco || r.unit; return `<h1 tabindex="-1">Confira a sua proposta</h1><p class="leve">Já está no nome da sua empresa.</p>
+    <div class="carta"><h3>Proposta comercial</h3><p style="margin-top:12px">Para: ${r.orgao}</p><p>${r.item}. Quantidade: ${r.qtd.toLocaleString('pt-BR')}. Valor unitário: ${reais(p, 2)}.</p><p><b>Total: ${reais(p * r.qtd, 2)}</b></p><p class="leve pequeno">Validade de 60 dias. As declarações exigidas vêm nas próximas páginas.</p></div>
+    <a class="btn" href="#5">Está certa, baixar</a><a class="btn contorno" style="margin-top:10px" href="#3">Mudar o preço</a>`; } },
+  5: { h: () => `<h1 tabindex="-1">Agora é só enviar</h1><p class="leve">O envio é feito por você, no site onde a compra acontece.</p>
+    <ol style="padding-left:22px;display:grid;gap:12px;margin-bottom:24px"><li>Entre no site da compra com o seu cadastro.</li><li>Anexe a proposta e os documentos.</li><li>Digite o mesmo preço da proposta e confirme.</li></ol>
+    <div class="confirma"><b>Prazo: ${RAMOS[st.ramo].ate}</b><p class="leve pequeno">A gente te lembra na véspera.</p></div><button class="btn" type="button" data-fim>Já enviei</button><p class="nota" id="fim" role="status"></p>` },
+};
+const contaDocs = () => { const b = $('#b-docs'); if (b) { const f = DOCS.length - tenho.length; b.textContent = f ? `Continuar, ${f === 1 ? 'falta 1' : `faltam ${f}`}` : 'Tenho todos, continuar'; } };
+function rota() { const k = location.hash.slice(1), t = TELAS[k] ? k : ''; const guarda = st.preco; $('#tela').innerHTML = TELAS[t].h(); if (t === '3' && guarda) { st.preco = guarda; $('#preco').value = comVirgula(guarda); }
+  $('#andar').hidden = !t; $('#barra').style.width = `${t * 20}%`; $('#conta').textContent = `${t} de 5`; contaSobra(); contaDocs(); scrollTo(0, 0); $('#tela h1').focus({ preventScroll: true }); }
+addEventListener('hashchange', rota);
+addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'voltar') history.back(); if ('fim' in b.dataset) $('#fim').textContent = 'Boa! Quando sair o resultado, a gente te avisa quem ganhou e por quanto.'; });
+addEventListener('change', (e) => { const k = e.target.dataset.doc; if (k) { tenho = e.target.checked ? [...tenho, k] : tenho.filter((x) => x !== k); contaDocs(); } });
+rota();
+</script>
+</body>
+</html>
