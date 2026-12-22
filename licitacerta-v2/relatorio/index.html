@@ -17,18 +17,33 @@
 .analisa li.foi{color:var(--tinta);font-weight:600}
 .analisa li.foi::before{border:0;background:var(--verde) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22' fill='none' stroke='white' stroke-width='3'%3E%3Cpath d='m6 11 4 4 7-8'/%3E%3C/svg%3E")}
 @keyframes gira{to{transform:rotate(1turn)}}
-.abre{background:var(--tinta);color:#fff;padding:var(--e4) 0 var(--e5)}
-.abre h1{max-width:17ch;outline:0}
-.abre .sub{color:var(--nevoa-escura);font-size:1.1875rem;margin-top:var(--e2);max-width:46ch}
-.quem{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:center;color:var(--nevoa-escura);margin-bottom:var(--e3)}
-.quem .link{color:#fff;padding:0}
-#ajuste{margin:0 0 var(--e3)}
-#ajuste .ramos button{color:#fff}
-#ajuste .ramos button[aria-pressed=true]{background:#fff;color:var(--tinta)}
-.numeros-rel{display:grid;gap:1px;background:var(--linha);border-radius:14px;overflow:hidden;margin-top:-40px;box-shadow:0 18px 40px -24px rgba(14,27,46,.45)}
-.numeros-rel div{background:#fff;padding:22px 24px}
-.numeros-rel b{display:block;font:760 2rem/1.1 var(--display);font-stretch:88%;font-variant-numeric:tabular-nums}
-.numeros-rel strong{display:block;margin:4px 0 2px}
+.papel{background:#fff;border-radius:var(--r-papel);padding:22px 22px 28px;margin:var(--e3) auto 0;position:relative;box-shadow:0 18px 40px -24px rgba(14,27,46,.45)}
+.papel::before{content:"";position:absolute;inset:0 0 auto;height:6px;background:var(--tinta);border-radius:var(--r-papel) var(--r-papel) 0 0}
+.papel h1{font-size:clamp(1.9rem,1.35rem + 2.5vw,2.9rem);max-width:19ch;outline:0}
+.dados{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 24px;color:var(--grafite);font-size:.9375rem;padding-top:4px}
+.papel .carimbo{margin-top:14px}
+.quem{margin-top:14px;color:var(--grafite)}
+#ajuste{margin:4px 0 12px}
+.perdeu{margin:18px 0 0}
+.perdeu b{display:block;font:760 2.125rem/1.1 var(--display);font-stretch:88%;color:var(--carimbo);font-variant-numeric:tabular-nums}
+.agora{background:var(--verde-claro);color:#07452D;border-radius:var(--r-toque);padding:16px 18px;margin-top:20px}
+.uma{border:2px solid var(--verde);border-radius:var(--r-toque);padding:18px;margin-top:14px}
+.uma .cab{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;color:var(--verde);font-weight:700}
+.prazo{background:var(--tinta);color:#fff;border-radius:5px;padding:4px 11px;font-size:.9375rem;font-weight:700}
+.prazo.corre{background:var(--carimbo)}
+.uma h2{font-size:1.4375rem;margin-top:12px}
+.uma .val{font:760 1.625rem/1.1 var(--display);font-stretch:88%;margin-top:12px}
+.trancadas{background:var(--neblina);border-radius:var(--r-toque);padding:18px;margin-top:14px}
+.trancadas i{display:block;height:12px;border-radius:3px;background:#C9D1DC;margin-bottom:12px}
+.trancadas i+i{width:64%}
+.trancadas p{display:flex;gap:10px}
+.trancadas svg{flex:none;width:20px;height:20px;margin-top:3px}
+.passos{display:flex;flex-wrap:wrap;gap:4px 6px;padding:0;margin:20px 0 14px;list-style:none;color:var(--grafite);font-size:.875rem}
+.passos li:not(:last-child)::after{content:"";display:inline-block;width:6px;height:6px;border:solid #8A95A5;border-width:2px 2px 0 0;transform:rotate(45deg);margin:0 1px 2px 6px}
+.passos .foi{color:var(--verde)}.passos [aria-current]{color:var(--tinta);font-weight:700}
+.volta{display:inline-flex;align-items:center;min-height:44px;margin-top:12px}
+#vista-planos h1{font-size:var(--t2);max-width:24ch;outline:0}
+#vista-planos .leve{max-width:62ch}
 .explica{display:grid;margin-top:var(--e3);background:#fff;border-radius:var(--r-papel);padding:0 var(--e3);box-shadow:0 18px 40px -24px rgba(14,27,46,.45);position:relative}
 .explica::before{content:"";position:absolute;inset:0 0 auto;height:6px;background:var(--tinta);border-radius:var(--r-papel) var(--r-papel) 0 0}
 .explica>div{padding:20px 0;border-bottom:1px solid var(--linha);display:grid;gap:4px 32px}
@@ -38,9 +53,6 @@
 .explica .oque{color:var(--grafite)}
 .itens li{display:flex;justify-content:space-between;gap:16px;padding:6px 0;font-weight:500;font-size:1rem}
 .itens span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
-.outras{margin-top:var(--e3)}
-.outras li{display:grid;gap:2px 24px;padding:16px 0;border-bottom:1px solid var(--linha)}
-.outras .v{font-weight:700;font-variant-numeric:tabular-nums}
 .docs{margin-top:var(--e2)}
 .docs li{padding:14px 0 14px 34px;border-bottom:1px solid var(--linha)}
 .docs li::before{top:22px}
@@ -51,11 +63,9 @@ section.bloco>div>.leve{margin-top:12px;max-width:62ch}
 .barra{position:fixed;inset:auto 0 0;padding:10px 20px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);border-top:1px solid var(--linha);z-index:5;transition:transform .2s}
 .barra.some{transform:translateY(110%)}
 @media(min-width:760px){
-  .numeros-rel{grid-template-columns:repeat(3,1fr)}
+  .papel{padding:28px 40px 40px}
   .explica{padding:8px 36px 0}
   .explica>div{grid-template-columns:150px 1fr 1fr;align-items:start}
-  .outras li{grid-template-columns:1fr auto;align-items:center}
-  .outras .v{grid-row:1/3;grid-column:2;text-align:right}
 }
 @media(min-width:920px){.conta-rel{grid-template-columns:1fr 1fr;gap:64px;align-items:start}.barra{display:none}}
 </style>
@@ -69,27 +79,36 @@ section.bloco>div>.leve{margin-top:12px;max-width:62ch}
 </main>
 
 <main id="rel" hidden></main>
-<div class="barra some" id="barra-planos" hidden><a class="btn" href="#planos">Quero receber essas todo dia</a></div>
+<main id="vista-planos" class="bloco oferta" hidden></main>
+<div class="barra some" id="barra-planos" hidden><a class="btn" href="#planos">Ativar o alerta</a></div>
 
 <script src="../app.js"></script>
 <script>
 const DOCS = [['Cartão do CNPJ', 'Mostra que a empresa existe e está ativa. Já achamos o seu.', 1], ['Certidão da Receita Federal', 'Prova que não há imposto federal em aberto. É grátis e sai na hora.', 0], ['Certidão do FGTS', 'Prova que o fundo dos funcionários está em dia. Grátis, no site da Caixa.', 0], ['Certidão trabalhista', 'Prova que não há dívida na Justiça do Trabalho. Grátis, no site dela.', 0]];
+const PASSOS = ['Consulta', 'Plano', 'WhatsApp', 'Pagamento'];
+const trilha = (n) => `<ol class="passos" aria-label="Etapas">${PASSOS.map((p, i) => `<li${i < n ? ' class="foi"' : i === n ? ' aria-current="step"' : ''}>${p}</li>`).join('')}</ol>`;
+const falta = (fim) => { const h = Math.floor((Date.parse(fim) - Date.now()) / 36e5), d = Math.floor(h / 24), dias = d === 1 ? '1 dia' : `${d} dias`; return h < 0 ? 'Prazo encerrado' : h < 1 ? 'Fecha em menos de 1 hora' : d < 1 ? `Fecha em ${h} h` : d < 3 && h % 24 ? `Fecha em ${dias} e ${h % 24} h` : `Fecha em ${dias}`; };
 function relatorio() {
-  const r = RAMOS[st.ramo], todas = [[r.titulo, r.orgao, r.total, r.ate], ...r.outras], n = todas.length, soma = todas.reduce((s, x) => s + x[2], 0);
-  return `<div class="abre"><div class="caixa">
-    <div class="quem"><span>Empresa de exemplo, CNPJ de demonstração</span><span>Ramo: ${r.nome.toLowerCase()} <button type="button" class="link" data-ajustar aria-expanded="false" aria-controls="ajuste">Não é isso? Ajustar</button></span></div>
+  const r = RAMOS[st.ramo], [n, v] = r.passou, [bn, bv] = r.brasil, corre = Date.parse(r.fim) - Date.now() < 3 * 864e5;
+  return `<div class="estreita" style="width:min(760px,100% - 24px)"><article class="papel">
+    <div class="dados"><span>Relatório dos últimos 3 meses</span><span>CNPJ de demonstração</span></div>
+    <span class="carimbo vermelho bate">Fecharam sem você</span>
+    <h1 tabindex="-1">${r.onde}, ${n.toLocaleString('pt-BR')} licitações eram pra sua empresa, e nenhuma ficou com o seu CNPJ</h1>
+    <p class="quem">Ramo: ${r.nome.toLowerCase()}. <button type="button" class="link" data-ajustar aria-expanded="false" aria-controls="ajuste">Não é isso? Ajustar</button></p>
     <div id="ajuste" hidden><p style="margin-bottom:10px">O que a sua empresa vende?</p><div class="ramos">${ramos()}</div></div>
-    <h1 tabindex="-1">Tem ${n} licitações abertas agora ${r.frase}</h1>
-    <p class="sub">Licitação é uma compra do governo aberta pra qualquer empresa que cumpra as regras. Abaixo, o que cada uma pede e o que você precisa pra entrar.</p>
-  </div></div>
-  <div class="caixa"><div class="numeros-rel">
-    <div><b>${n}</b><strong>abertas neste momento</strong><span class="leve">Em todas ainda dá tempo de mandar proposta.</span></div>
-    <div><b>${reais(Math.round(soma), 0)}</b><strong>é quanto elas somam</strong><span class="leve">O valor que o governo calculou gastar. Você disputa só as que quiser.</span></div>
-    <div><b>${r.ate.split(',')[0]}</b><strong>fecha a que separamos pra você</strong><span class="leve">Depois do prazo, o site não aceita mais proposta.</span></div>
-  </div></div>
+    <p class="perdeu">Juntas, o governo calculou gastar<b>${reais(v, 0)}</b></p>
+    <p class="agora"><b>No Brasil, ${bn} licitações do seu ramo estão abertas agora</b>, somando ${reais(bv, 0)}. O alerta avisa as novas no seu WhatsApp todo dia útil.</p>
+    <div class="uma"><p class="cab"><span>Aberta agora no seu ramo</span><span class="prazo${corre ? ' corre' : ''}">${falta(r.fim)}</span></p>
+      <h2>${r.titulo}</h2><p class="leve">${r.orgao}</p><p class="val">${reais(r.total, 2)}</p>
+      <a class="volta" href="#entenda">Entender esta licitação</a></div>
+    <div class="trancadas"><i></i><i></i><p><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="9" width="12" height="8" rx="1.5"/><path d="M7 9V6a3 3 0 0 1 6 0v3"/></svg><span><b>Mais ${bn - 1} abertas agora do seu ramo.</b> Ative o alerta e receba no seu WhatsApp.</span></p></div>
+    ${trilha(1)}
+    <a class="btn" href="#planos" data-ativar>Ativar o alerta</a>
+    <p class="nota">A partir de R$ 49 por mês. 7 dias de garantia.</p>
+  </article></div>
 
-  <section class="bloco"><div class="caixa">
-    <h2>Comece por esta</h2><p class="leve">Lida linha por linha, com o que cada coisa quer dizer.</p>
+  <section class="bloco" id="entenda"><div class="caixa">
+    <h2>Entenda a licitação aberta</h2><p class="leve">Licitação é uma compra do governo aberta pra qualquer empresa que cumpra as regras. Esta, linha por linha:</p>
     <div class="explica">
       <div><p class="rot">Quem compra</p><p class="val">${r.orgao}</p><p class="oque">É quem recebe o produto ou serviço e paga a nota.</p></div>
       <div><p class="rot">O que querem</p><ul class="itens">${r.itens.map(([t, q, u]) => `<li><span>${q.toLocaleString('pt-BR')} × ${t}</span><span>${reais(u, 2)}</span></li>`).join('')}</ul><p class="oque">Os itens, a quantidade e quanto calcularam por unidade.</p></div>
@@ -108,44 +127,40 @@ function relatorio() {
 
   <section class="bloco"><div class="caixa conta-rel">
     <div><h2>O que você precisa pra entrar</h2><p class="leve" style="margin-top:12px">Estes quatro aparecem em quase toda licitação. Cada edital pode pedir outros, e o Pro lê o edital e mostra a lista.</p></div>
-    <ul class="lista docs">${DOCS.map(([t, d, ok]) => `<li${ok ? '' : ' class="falta"'}><b>${t}</b><br><span class="leve">${d}</span></li>`).join('')}</ul>
+    <div><ul class="lista docs">${DOCS.map(([t, d, ok]) => `<li${ok ? '' : ' class="falta"'}><b>${t}</b><br><span class="leve">${d}</span></li>`).join('')}</ul>
+    <a class="btn espaco" href="#planos" data-ativar>Ativar o alerta</a></div>
   </div></section>
-
-  <section class="bloco" style="background:#fff"><div class="caixa">
-    <h2>${r.outras.length > 1 ? 'As outras abertas' : 'A outra aberta'} do seu ramo</h2>
-    <ul class="outras">${r.outras.map(([t, o, v, a]) => `<li><b>${t}</b><span class="leve">${o}, até ${a}</span><span class="v">${reais(v, 2)}</span></li>`).join('')}</ul>
-  </div></section>
-
-  <section class="bloco oferta" id="planos"><div class="caixa">
-    <h2>Essas você já viu. E as que abrirem amanhã?</h2>
-    <p class="leve">Todo dia útil entram compras novas do que você vende. Escolha se quer só ficar sabendo ou também sair com a proposta pronta.</p>
+  <footer><div class="caixa">Dados públicos do PNCP. Valores são a estimativa do governo, não o preço fechado. O LicitaCerta não é um site do governo.</div></footer>`;
+}
+const planos = () => `<div class="caixa"><a class="volta" href="#relatorio">Voltar pro relatório</a>${trilha(1)}
+    <h1 tabindex="-1">Escolha como ativar o seu alerta</h1>
+    <p class="leve" style="margin-top:12px">São ${RAMOS[st.ramo].brasil[0]} abertas agora do seu ramo. O Essencial te avisa. O Pro te avisa e deixa a proposta pronta.</p>
     <div data-oferta></div>
-  </div></section>
-
-  <section class="bloco" style="background:#fff"><div class="estreita">
-    <h2>Antes de escolher</h2><div style="margin-top:16px">
+    <div style="max-width:660px;margin-top:var(--e4)"><h2>Antes de escolher</h2>
     <details><summary>E se não servir pra mim?</summary><p>Você tem 7 dias. Manda uma mensagem no WhatsApp e o dinheiro volta inteiro.</p></details>
     <details><summary>Nunca participei. Por qual começo?</summary><p>Pelo Pro, se quer mandar proposta: ele resume o edital, ajuda no preço e guia tela por tela. Pelo Essencial, se quer só acompanhar o que abre por enquanto.</p></details>
     <details><summary>Dá pra mudar de plano depois?</summary><p>Dá. Do Essencial pro Pro você passa quando quiser, dentro do app.</p></details>
-    <details><summary>Vocês garantem que eu ganho?</summary><p>Não. O resultado depende do seu preço e dos outros concorrentes. O nosso trabalho é te avisar a tempo e deixar a proposta pronta.</p></details>
-  </div></div></section>
-  <footer><div class="caixa">Dados públicos do PNCP. O LicitaCerta não é um site do governo.</div></footer>`;
-}
-let olho;
-function mostra(foco) {
-  $('#analisa').hidden = true; const m = $('#rel'); m.hidden = false; m.innerHTML = relatorio(); pintaOferta(); contaSobra();
-  const b = $('#barra-planos'); b.hidden = false; olho?.disconnect();
-  olho = new IntersectionObserver(() => { const y = $('#planos').getBoundingClientRect(); b.classList.toggle('some', scrollY < 300 || y.top < innerHeight * .9); }, { threshold: [0, .01, .2], rootMargin: '0px' });
-  for (const s of document.querySelectorAll('.numeros-rel,section.bloco')) olho.observe(s);
-  if (foco) { scrollTo(0, 0); $('h1', m).focus({ preventScroll: true }); }
-}
+    <details><summary>Vocês garantem que eu ganho?</summary><p>Não. O resultado depende do seu preço e dos outros concorrentes. O nosso trabalho é te avisar a tempo e deixar a proposta pronta.</p></details></div>
+  </div>`;
+let olho, pronto = false, altura = 0;
+function pinta() { $('#rel').innerHTML = relatorio(); contaSobra(); const b = $('#barra-planos'), vistos = new Set(); olho?.disconnect();
+  olho = new IntersectionObserver((es) => { for (const e of es) vistos[e.isIntersecting ? 'add' : 'delete'](e.target); b.classList.toggle('some', vistos.size > 0); });
+  for (const x of document.querySelectorAll('#rel [data-ativar]')) olho.observe(x); }
+// relatório e planos são duas vistas da mesma página: o voltar do celular traz o relatório de volta, no mesmo lugar
+function vista() { if (!pronto) return; const noPlano = location.hash === '#planos', era = !$('#vista-planos').hidden; $('#analisa').hidden = true;
+  if (noPlano && !era) { altura = scrollY; $('#vista-planos').innerHTML = planos(); pintaOferta(); }
+  $('#rel').hidden = noPlano; $('#vista-planos').hidden = !noPlano; $('#barra-planos').hidden = noPlano;
+  if (noPlano && !era) { scrollTo({ top: 0, behavior: 'instant' }); $('#vista-planos h1').focus({ preventScroll: true }); }
+  else if (era) scrollTo({ top: altura, behavior: 'instant' });
+  else if (location.hash === '#entenda') $('#entenda').scrollIntoView(); }
+addEventListener('hashchange', vista);
 addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return;
   if ('ajustar' in b.dataset) { const a = $('#ajuste'); a.hidden = !a.hidden; b.setAttribute('aria-expanded', !a.hidden); }
-  if (b.dataset.ramo) { st.ramo = b.dataset.ramo; history.replaceState(null, '', `?r=${st.ramo}`); mostra(true); } });
+  if (b.dataset.ramo) { st.ramo = b.dataset.ramo; history.replaceState(null, '', `?r=${st.ramo}`); pinta(); scrollTo({ top: 0, behavior: 'instant' }); $('#rel h1').focus({ preventScroll: true }); } });
 const passos = [...document.querySelectorAll('.analisa li')];
 const rapido = matchMedia('(prefers-reduced-motion:reduce)').matches || location.hash;
 passos.forEach((li, i) => setTimeout(() => { li.className = 'vai'; if (i) passos[i - 1].className = 'foi'; }, rapido ? 0 : i * 550));
-setTimeout(() => { mostra(!location.hash); if (location.hash) $(location.hash)?.scrollIntoView({ behavior: 'instant' }); }, rapido ? 0 : passos.length * 550 + 250);
+setTimeout(() => { pronto = true; pinta(); vista(); }, rapido ? 0 : passos.length * 550 + 250);
 </script>
 </body>
 </html>

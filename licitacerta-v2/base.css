@@ -134,6 +134,13 @@ footer{padding:var(--e4) 0 64px;color:var(--grafite);font-size:.9375rem}
 .planos .abas,.oferta .abas{max-width:420px;margin:var(--e3) 0}
 .abas button[aria-pressed=true]{background:#fff;color:var(--tinta);box-shadow:0 1px 3px rgba(14,27,46,.2)}
 .par{display:grid;gap:var(--e3);align-items:start}
+/* no celular os dois planos aparecem juntos na primeira tela; o toque leva pro detalhe */
+.lado{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 var(--e3)}
+.lado button{border:2px solid var(--tinta);border-radius:var(--r-toque);background:#fff;padding:14px;text-align:left;display:flex;flex-direction:column}
+.lado .pro{background:var(--tinta);color:#fff}
+.lado span{font:760 1.75rem/1.15 var(--display);font-stretch:88%;font-variant-numeric:tabular-nums}
+.lado small{font-size:.875rem;line-height:1.35}
+@media(min-width:860px){.lado{display:none}}
 .plano h3{font-size:1.625rem}
 .plano .btn{margin-top:var(--e3)}
 .preco-plano{margin-top:var(--e2);font-size:1.0625rem}

@@ -1,22 +1,23 @@
 // Rascunho do LicitaCerta v2 (21/12/2026): o que a página, o relatório e o guia usam em comum. Nada aqui cobra nem cadastra.
 // Licitações reais abertas no PNCP, lidas em 21/12/2026. No site de verdade isto vem da busca do dia.
+// `passou` = [quantas, valor] do ramo no estado em 3 meses, o que o relatório do site mostrou entre 16 e 21/12; `brasil` = abertas agora no país.
 const RAMOS = {
-  eletrica: { nome: 'Material elétrico', frase: 'pra quem vende material elétrico', un: 'conector', titulo: '2.000 conectores de emenda, fita isolante e outros itens elétricos', orgao: 'Universidade de São Paulo, Pirassununga/SP', total: 29188, ate: '5 de janeiro, 8h', me: false, item: 'Conector elétrico de emenda', qtd: 2000, unit: 1.36, n: '63025530000104/2026/4787',
+  eletrica: { onde: 'Em São Paulo', passou: [657, 20282937], brasil: [129, 218800727], fim: '2027-01-05T08:00:00-03:00', nome: 'Material elétrico', frase: 'pra quem vende material elétrico', un: 'conector', titulo: '2.000 conectores de emenda, fita isolante e outros itens elétricos', orgao: 'Universidade de São Paulo, Pirassununga/SP', total: 29188, ate: '5 de janeiro, 8h', me: false, item: 'Conector elétrico de emenda', qtd: 2000, unit: 1.36, n: '63025530000104/2026/4787',
     itens: [['Conector de emenda em nylon', 2000, 1.36], ['Conector perfurante isolado', 200, 40.15], ['Fita isolante, rolo de 20 m', 100, 40]],
     outras: [['Material elétrico pra Secretaria de Educação', 'Prefeitura de Pelotas/RS', 292058.19, '8 de janeiro']] },
-  limpeza: { nome: 'Limpeza', frase: 'pra quem vende produtos de limpeza', un: 'pacote', titulo: 'Produtos de limpeza pro ano todo', orgao: 'Câmara Municipal de Rio Casca/MG', total: 14266.81, ate: '6 de janeiro, 8h', me: false, item: 'Papel toalha, pacote com 2 rolos', qtd: 90, unit: 9.18, n: '03019715000184/2026/66',
+  limpeza: { onde: 'Em Minas Gerais', passou: [147, 4943705], brasil: [46, 99816408], fim: '2027-01-06T08:00:00-03:00', nome: 'Limpeza', frase: 'pra quem vende produtos de limpeza', un: 'pacote', titulo: 'Produtos de limpeza pro ano todo', orgao: 'Câmara Municipal de Rio Casca/MG', total: 14266.81, ate: '6 de janeiro, 8h', me: false, item: 'Papel toalha, pacote com 2 rolos', qtd: 90, unit: 9.18, n: '03019715000184/2026/66',
     itens: [['Papel toalha, pacote com 2 rolos', 90, 9.18], ['Sabão em pó, caixa de 1 kg', 10, 13.86], ['Rodo com cabo, 40 cm', 5, 23.99]],
     outras: [['Carrinhos, mops e itens de limpeza profissional', 'Prefeitura de Camaçari/BA', 25791.26, '23 de janeiro']] },
-  lanches: { nome: 'Lanches e refeições', frase: 'pra quem vende lanches e alimentos', un: 'lanche', titulo: '1.500 lanches pra eventos', orgao: 'DNIT, Porto Velho/RO', total: 57000, ate: '5 de janeiro, 8h', me: true, item: 'Lanche tipo coffee break', qtd: 1500, unit: 38, n: '04892707000704/2027/2',
+  lanches: { onde: 'Em Rondônia', passou: [48, 31576584], brasil: [378, 471070020], fim: '2027-01-05T08:00:00-03:00', nome: 'Lanches e refeições', frase: 'pra quem vende lanches e alimentos', un: 'lanche', titulo: '1.500 lanches pra eventos', orgao: 'DNIT, Porto Velho/RO', total: 57000, ate: '5 de janeiro, 8h', me: true, item: 'Lanche tipo coffee break', qtd: 1500, unit: 38, n: '04892707000704/2027/2',
     itens: [['Lanche tipo coffee break', 1500, 38]],
     outras: [['Alimentos pro ano de 2027', 'Câmara Municipal de Rio Casca/MG', 49892.72, '5 de janeiro'], ['Frutas e verduras', 'Assistência Social de Goiandira/GO', 23274, '5 de janeiro'], ['Alimentos pra merenda escolar', 'Educação de Goiandira/GO', 7527.6, '8 de janeiro']] },
-  placas: { nome: 'Placas e gráfica', frase: 'pra quem faz placas e serviços gráficos', un: 'placa', titulo: '20 placas em ACM com impressão', orgao: 'Corpo de Bombeiros do Pará, Belém/PA', total: 10610.6, ate: '27 de dezembro, 12h30', me: true, item: 'Placa em ACM 120 x 90 cm com impressão UV', qtd: 20, unit: 530.53, n: '34847236000180/2026/38',
+  placas: { onde: 'No Pará', passou: [7, 228483], brasil: [35, 44205006], fim: '2026-12-27T12:30:00-03:00', nome: 'Placas e gráfica', frase: 'pra quem faz placas e serviços gráficos', un: 'placa', titulo: '20 placas em ACM com impressão', orgao: 'Corpo de Bombeiros do Pará, Belém/PA', total: 10610.6, ate: '27 de dezembro, 12h30', me: true, item: 'Placa em ACM 120 x 90 cm com impressão UV', qtd: 20, unit: 530.53, n: '34847236000180/2026/38',
     itens: [['Placa em ACM 120 x 90 cm com impressão UV', 20, 530.53]],
     outras: [['Arte, impressão e instalação de adesivo vinílico', 'Marinha, Rio de Janeiro/RJ', 8962.67, '5 de janeiro']] },
-  obra: { nome: 'Obra e reforma', frase: 'pra quem faz obra e reforma', un: 'obra', titulo: 'Reforma da Praça XV de Novembro', orgao: 'Prefeitura de Vinhedo/SP', total: 46788.42, ate: '5 de janeiro, 9h', me: false, item: 'Reforma da praça, com material e mão de obra', qtd: 1, unit: 46788.42, n: '46446696000185/2026/448',
+  obra: { onde: 'Em São Paulo', passou: [58, 30565921], brasil: [222, 818965686], fim: '2027-01-05T09:00:00-03:00', nome: 'Obra e reforma', frase: 'pra quem faz obra e reforma', un: 'obra', titulo: 'Reforma da Praça XV de Novembro', orgao: 'Prefeitura de Vinhedo/SP', total: 46788.42, ate: '5 de janeiro, 9h', me: false, item: 'Reforma da praça, com material e mão de obra', qtd: 1, unit: 46788.42, n: '46446696000185/2026/448',
     itens: [['Reforma da praça, com material e mão de obra', 1, 46788.42]],
     outras: [['Rede de esgoto em prédio da Cultura', 'Prefeitura de Vinhedo/SP', 11996.03, '5 de janeiro'], ['Manutenção da cobertura do centro cultural', 'Prefeitura de Vinhedo/SP', 119334.78, '7 de janeiro'], ['Piso tátil no centro administrativo', 'Prefeitura de Caxias do Sul/RS', 10935.48, '5 de janeiro']] },
-  informatica: { nome: 'Informática', frase: 'pra quem vende informática', un: 'notebook', titulo: '4 notebooks com garantia de 3 anos', orgao: 'Prefeitura de Cruzeiro do Oeste/PR', total: 28088.32, ate: '8 de janeiro, 7h30', me: true, item: 'Notebook completo', qtd: 4, unit: 7022.08, n: '76381854000127/2026/149',
+  informatica: { onde: 'No Paraná', passou: [311, 35127160], brasil: [229, 484252385], fim: '2027-01-08T07:30:00-03:00', nome: 'Informática', frase: 'pra quem vende informática', un: 'notebook', titulo: '4 notebooks com garantia de 3 anos', orgao: 'Prefeitura de Cruzeiro do Oeste/PR', total: 28088.32, ate: '8 de janeiro, 7h30', me: true, item: 'Notebook completo', qtd: 4, unit: 7022.08, n: '76381854000127/2026/149',
     itens: [['Notebook completo', 4, 7022.08]],
     outras: [['Equipamentos de informática', 'Câmara Municipal de Perdões/MG', 7509.5, '5 de janeiro']] },
 };
@@ -62,11 +63,12 @@ const quando = () => (st.periodo === 'ano' ? 'por ano' : 'por mês');
 const em12 = (v) => reais(v * (439.17 / 397) / 12, 2);
 const precoDe = (id) => { const p = PLANOS[id], ano = st.periodo === 'ano'; return `<p class="preco-plano"><b>${reais(ano ? p.ano : p.mes)}</b> ${quando()}</p><p class="leve pequeno">${ano ? `ou 12x de ${em12(p.ano)} no cartão. À vista, economiza ${reais(p.mes * 12 - p.ano)} no ano.` : 'Cancela quando quiser, por mensagem.'}</p>`; };
 const oferta = () => { const sep = SEPARADO * vezes(), pro = PLANOS.pro[st.periodo]; return `<div class="abas" role="group" aria-label="Forma de pagar"><button type="button" aria-pressed="${st.periodo === 'ano'}" data-periodo="ano">Ano inteiro</button><button type="button" aria-pressed="${st.periodo === 'mes'}" data-periodo="mes">Mês a mês</button></div>
+  <div class="lado">${[['essencial', 'Te avisa'], ['pro', 'Avisa e faz a proposta']].map(([id, faz]) => `<button type="button" class="${id}" data-ver="${id}"><b>${PLANOS[id].nome}</b><span>${reais(PLANOS[id][st.periodo])}</span><small>${faz}</small></button>`).join('')}</div>
   <div class="par">
-  <div class="plano"><h3>${PLANOS.essencial.nome}</h3><p class="leve">${PLANOS.essencial.pra}</p>${precoDe('essencial')}
+  <div class="plano" data-plano="essencial"><h3>${PLANOS.essencial.nome}</h3><p class="leve">${PLANOS.essencial.pra}</p>${precoDe('essencial')}
     <ul class="lista">${RADAR.map((i) => `<li>${i}</li>`).join('')}</ul>
     <button type="button" class="btn contorno" data-compra="essencial">Quero o Essencial</button></div>
-  <div class="plano pro"><h3>${PLANOS.pro.nome}</h3><p class="leve">${PLANOS.pro.pra}</p>
+  <div class="plano pro" data-plano="pro"><h3>${PLANOS.pro.nome}</h3><p class="leve">${PLANOS.pro.pra}</p>
     <dl class="pilha">${AVULSO.map(([t, v]) => `<div><dt>${t}</dt><dd>${reais(v * vezes())}</dd></div>`).join('')}<div class="soma"><dt>Comprando separado</dt><dd><s>${reais(sep)}</s></dd></div></dl>
     ${precoDe('pro')}<p class="menos">${reais(sep - pro)} a menos ${quando()}</p>
     <button type="button" class="btn" data-compra="pro">Quero o Pro</button>
@@ -106,6 +108,7 @@ function folha(passo = passoFolha) {
 addEventListener('click', (e) => {
   const b = e.target.closest('button,a'); if (!b) return; const d = b.dataset;
   if (d.periodo) { st.periodo = d.periodo; const dono = b.closest('[data-oferta]'); pintaOferta(); $(`[data-periodo=${d.periodo}]`, dono)?.focus(); }
+  if (d.ver) $(`[data-plano=${d.ver}]`, b.closest('[data-oferta]')).scrollIntoView();
   if (d.compra) { st.plano = d.compra; folha('contato'); }
   if (d.meio) { st.meio = d.meio; folha('pagar'); $(`#folha [data-meio=${d.meio}]`).focus(); }
   if ('fecha' in d) $('#folha').close();
