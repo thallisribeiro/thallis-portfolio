@@ -329,6 +329,68 @@ h2+.lead,h2+.p{margin-top:24px}
   .barra-fixa i{display:none}
   body{padding-bottom:70px}
 }
+/* ===== Versão longa (22/12): cenas, telas do sistema e pilha da oferta ===== */
+.prosa>p{margin-top:1.05em;max-width:33em;line-height:1.6}
+.prosa>p.grande{margin-top:1.1em;line-height:1.15;font-size:clamp(24px,2.3vw,38px)}
+.acao{margin-top:clamp(36px,3.4vw,56px)}
+.cel{width:min(100%,300px);background:#120a0c;border-radius:36px;padding:8px;box-shadow:0 26px 54px #3b00043d;margin-inline:auto;flex:none}
+.cel img{height:auto;border-radius:29px}
+.par-cel{position:relative;display:flex;justify-content:center;align-items:center}
+.par-cel .cel{margin:0;position:relative;z-index:1}
+.par-cel .cel.tras{width:min(44%,240px);margin-right:-34px;rotate:-6deg;z-index:0}
+.par-cel.um{flex-direction:column}
+.legenda{font-size:14px;margin-top:14px;text-align:center}
+ul.xis{border:0;margin:14px 0 0;padding:0;font-size:1em}
+ul.xis li{padding:14px 0 14px 50px;border-bottom:1.5px solid var(--linha);line-height:1.45}
+ul.xis li:before{content:"✕";transform:none;border:0;left:0;top:13px;width:30px;height:30px;border-radius:50%;background:#f3d7dc;color:var(--berry);font:800 15px/30px 'DM Sans',sans-serif;text-align:center}
+.tres{list-style:none;padding:0;margin:28px 0 8px;counter-reset:m}
+.tres li{counter-increment:m;padding:18px 20px 18px 78px;border-radius:22px;background:#fff;margin-bottom:12px}
+.tres li:before{content:counter(m);transform:none;border:0;left:20px;top:18px;width:40px;height:40px;border-radius:50%;background:var(--pink);color:var(--wine);font:800 20px/40px Montserrat,sans-serif;text-align:center}
+.tres b{display:block;font:700 clamp(20px,1.6vw,26px)/1.2 Montserrat,sans-serif;letter-spacing:-.025em}
+.tres span{display:block;margin-top:4px;font-size:max(16px,.86em)}
+.tres .q{background:var(--wine);color:var(--paper)}
+.carrossel.telas{grid-auto-columns:min(74%,290px);gap:26px;scrollbar-color:var(--pink) transparent}
+.passo-cel .cel{box-shadow:none;outline:1px solid #ffffff2b}
+.passo-cel .leg{display:flex;gap:14px;margin-top:20px;align-items:flex-start}
+.passo-cel .leg>span{flex:none;width:38px;height:38px;border-radius:50%;background:var(--pink);color:var(--wine);font:800 19px/38px Montserrat,sans-serif;text-align:center}
+.passo-cel h3{font-size:21px;letter-spacing:-.02em;line-height:1.15;color:var(--paper)}
+.passo-cel p{font-size:16px;margin-top:6px;opacity:.92}
+.linhas{display:grid;gap:clamp(54px,6vw,104px)}
+.linha{display:grid;grid-template-columns:1.55fr 1fr;gap:clamp(28px,4.5vw,76px);align-items:center}
+.linha.vira{grid-template-columns:1fr 1.55fr}.linha.vira .janela{order:2}
+#menu a{white-space:nowrap}
+.fone video[src*=fluxo]{object-fit:contain;background:#fff}
+.janela{background:var(--wine);border-radius:20px;padding:34px 8px 8px;position:relative;box-shadow:0 26px 54px #3b000433;min-width:0}
+.janela>i{position:absolute;top:13px;left:18px;width:10px;height:10px;border-radius:50%;background:var(--pink)}
+.janela>i+i{left:35px;opacity:.65}.janela>i+i+i{left:52px;opacity:.35}
+.janela img{height:auto;border-radius:13px}
+.fala h3{font-size:clamp(25px,2.3vw,40px);letter-spacing:-.03em;line-height:1.1}
+.fala p{margin-top:14px;line-height:1.58}
+.fala .n{display:block;width:48px;height:48px;border-radius:50%;background:var(--berry);color:#fff;font:800 23px/48px Montserrat,sans-serif;text-align:center;margin-bottom:16px}
+.linhas+.fonte{margin-top:44px;font-size:14px}
+.msgs{display:grid;gap:12px;margin-top:16px}
+.msgs div{background:#fff;border-radius:20px 20px 20px 6px;padding:16px 20px;font-size:max(16px,.86em);line-height:1.5}
+.msgs b{display:block;color:var(--berry);font-size:14px;margin-bottom:3px}
+.pilha{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,1.8vw,28px)}
+.pilha>div{background:#fff;border-radius:28px;overflow:hidden;box-shadow:0 12px 28px #600a201f;display:flex;flex-direction:column}
+.pilha .cel{width:auto;margin:0;height:270px;overflow:hidden;border-radius:0;padding:26px 15% 0;background:var(--pink);box-shadow:none}
+.pilha .cel img{border-radius:22px 22px 0 0;border:6px solid #120a0c;border-bottom:0}
+.pilha>div:nth-child(even) .cel{background:var(--wine)}
+.pilha>div>div:last-child{padding:22px 24px 26px}
+.pilha h3{font-size:23px;letter-spacing:-.025em;line-height:1.15}
+.pilha p{margin-top:8px;font-size:max(16px,.84em);line-height:1.5}
+@media(max-width:1000px){.pilha{grid-template-columns:1fr 1fr}.linha{grid-template-columns:1.25fr 1fr}.linha.vira{grid-template-columns:1fr 1.25fr}}
+@media(max-width:760px){
+  .linha,.linha.vira,.pilha{grid-template-columns:1fr}
+  .linha.vira .janela{order:0}
+  .linha{gap:22px}
+  .janela{width:min(100%,340px);margin-inline:auto;border-radius:30px;padding:9px}
+  .janela>i{display:none}.janela img{border-radius:22px}
+  .acao .btn{width:100%;padding:16px 18px}
+  .par-cel .cel{width:min(66%,250px)}.par-cel .cel.tras{width:min(44%,170px)}
+  .duas-col.inv>.par-cel{order:2}
+  .tres li{padding-left:70px}.tres li:before{left:16px}
+}
 </style>
 </head>
 <body>
@@ -353,13 +415,13 @@ h2+.lead,h2+.p{margin-top:24px}
 <section id="inicio" class="hero">
 <header>
 <a class="logo" href="#inicio"><img class="marca-arredondada" src="assets/arredondada-nome.svg" alt="BemTeVi"></a>
-<nav id="menu" aria-label="Navegação principal"><a href="#como">Como funciona</a><a href="#vitrines">Onde usar</a><a href="#planos">Planos</a><a href="#duvidas">Dúvidas</a></nav>
+<nav id="menu" aria-label="Navegação principal"><a href="#cliente">Como funciona</a><a href="#dentro">O sistema</a><a href="#vitrines">Onde usar</a><a href="#planos">Planos</a><a href="#duvidas">Dúvidas</a></nav>
 <div class="actions"><a class="btn" data-app href="https://bemtevi.vertraweb.app/criar-conta">Provar grátis <svg><use href="#arrow"/></svg></a><button class="hamb" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><span></span><span></span></button></div>
 </header>
 <h1 class="texto">Sua cliente se vê com a sua roupa <em>antes de comprar.<svg><use href="#under"/></svg></em></h1>
-<p class="subtitle longo">Um botão <b>"Provar em mim"</b> entra sozinho em todas as peças da sua Nuvemshop. Ela manda uma selfie e se vê vestida em segundos.</p>
+<p class="subtitle longo">Um botão <b>"Provar em mim"</b> em todas as peças da sua Nuvemshop. Ela manda uma selfie e se vê vestida em segundos.</p>
 
-<div class="acoes-hero"><a class="btn" data-app href="https://bemtevi.vertraweb.app/criar-conta">Testar numa peça minha, grátis <svg><use href="#arrow"/></svg></a><div class="selos"><span>1ª prova sem pagar</span><span>Sem fidelidade</span><span>No ar hoje</span></div></div>
+<div class="acoes-hero"><a class="btn" data-app href="https://bemtevi.vertraweb.app/criar-conta">Testar numa peça minha, grátis <svg><use href="#arrow"/></svg></a><div class="selos"><span>1ª prova sem pagar</span><span>Sem fidelidade</span><span>Sem programador</span></div></div>
 <div class="stage" aria-label="Demonstração do provador com três looks" role="group">
 <div class="models" aria-hidden="true">
 <img class="model red left" src="assets/look0.webp" draggable="false" alt="">
@@ -380,7 +442,7 @@ h2+.lead,h2+.p{margin-top:24px}
 </div>
 </section>
 
-<div class="faixa" aria-hidden="true"><div><span>Compra sem a dúvida &quot;fica bom em mim?&quot;</span><span>O WhatsApp de quem provou</span><span>Sem programador, sem mexer no tema</span><span>No ar no mesmo dia</span><span>Funciona no site, no Instagram e na loja física</span><span>A partir de R$ 3,30 por dia</span><span>Primeira prova grátis, numa peça sua</span><span>Compra sem a dúvida &quot;fica bom em mim?&quot;</span><span>O WhatsApp de quem provou</span><span>Sem programador, sem mexer no tema</span><span>No ar no mesmo dia</span><span>Funciona no site, no Instagram e na loja física</span><span>A partir de R$ 3,30 por dia</span><span>Primeira prova grátis, numa peça sua</span></div></div>
+<div class="faixa" aria-hidden="true"><div><span>Compra sem a dúvida &quot;fica bom em mim?&quot;</span><span>O WhatsApp de quem provou</span><span>Sem programador, sem mexer no tema</span><span>Link do provador pronto no mesmo dia</span><span>Funciona no site, no Instagram e na loja física</span><span>A partir de R$ 3,30 por dia</span><span>Primeira prova grátis, numa peça sua</span><span>Compra sem a dúvida &quot;fica bom em mim?&quot;</span><span>O WhatsApp de quem provou</span><span>Sem programador, sem mexer no tema</span><span>Link do provador pronto no mesmo dia</span><span>Funciona no site, no Instagram e na loja física</span><span>A partir de R$ 3,30 por dia</span><span>Primeira prova grátis, numa peça sua</span></div></div>
 
 <!-- ============ ARRASTE E VEJA ============ -->
 <section id="veja" class="sec creme2">
@@ -393,6 +455,46 @@ h2+.lead,h2+.p{margin-top:24px}
 <p class="fonte">Prova gerada pelo próprio BemTeVi, na loja de demonstração.</p>
 <p style="margin-top:1.4em"><a class="btn dark" data-app href="https://bemtevi.vertraweb.app/criar-conta">Provar com a minha foto <svg><use href="#arrow"/></svg></a></p>
 </div>
+</div>
+</section>
+
+<!-- ============ IMAGINA A CENA ============ -->
+<section id="cena" class="sec">
+<div class="wrap duas-col">
+<div class="rev prosa">
+<div class="olho">fecha os olhos um segundo</div>
+<h2>Imagina <em>a cena.<svg><use href="#under"/></svg></em></h2>
+<p>São 22h47. A sua loja está fechada e você já está de pijama.</p>
+<p>A Ana, que você não conhece, está deitada no sofá olhando o seu Vestido Midi Coral. Ela gostou. Amplia a foto, volta, amplia de novo. E vem aquela pergunta: <b>será que fica bom em mim?</b></p>
+<p>Só que desta vez tem um botão embaixo do "Comprar". Ela toca, manda uma foto que já estava no celular e, uns dez segundos depois, está se vendo com o vestido. O rosto dela. O corpo dela. A janela da casa dela atrás.</p>
+<p>Ela sorri. Manda pra irmã. Põe na sacola.</p>
+<p>De manhã, você abre o painel e tem uma venda que passou pelo provador enquanto você dormia. E tem mais: quatro mulheres que provaram, não compraram e <b>deixaram o WhatsApp</b>.</p>
+<p class="grande">Você não respondeu mensagem. Não gravou vídeo provando roupa. <em>Ela se viu, e decidiu.</em></p>
+</div>
+<div class="rev par-cel"><div class="cel tras"><img src="telas/c6.webp" width="780" height="1600" loading="lazy" alt="Sacola com o vestido e a marca do provador"></div><div class="cel "><img src="telas/c5.webp" width="780" height="1600" loading="lazy" alt="Ana se vendo com o vestido coral e o botão Adicionar à sacola"></div></div>
+</div>
+</section>
+
+<!-- ============ A CENA DE VERDADE ============ -->
+<section id="hoje" class="sec creme2">
+<div class="wrap">
+<div class="rev"><h2>Agora a cena <em>de verdade.<svg><use href="#under"/></svg></em></h2>
+<p class="lead">Hoje a Ana entra, gosta, amplia a foto e fica com a mesma pergunta. Ninguém responde. Ela fecha a aba, e você nem fica sabendo que ela existiu.</p></div>
+<div class="duas-col mt">
+<div class="rev">
+<p><b>Vê se você se reconhece em alguma:</b></p>
+<ul class="xis">
+<li>Você passa a tarde fotografando peça nova, posta, recebe 40 curtidas e <b>nenhuma venda</b>.</li>
+<li>Você paga anúncio, vê a visita entrar na loja, e o carrinho continua vazio.</li>
+<li>Você grava vídeo provando tudo, e a cliente pergunta: "mas e em quem tem o quadril largo?"</li>
+<li>Você manda foto, medida e áudio no WhatsApp. Ela responde <b>"vou pensar"</b> e some.</li>
+<li>Você dá desconto achando que o problema era o preço. Vende menos caro, e a dúvida continua lá.</li>
+<li>Você embala a troca da semana fazendo a conta do frete que vai pagar duas vezes.</li>
+</ul>
+</div>
+<div class="rev"><div class="fone"><video src="v/d05.mp4" muted loop playsinline autoplay preload="metadata" aria-label="Duas lojistas olhando uma pilha de caixas de troca"></video></div></div>
+</div>
+<p class="grande mt rev">Você trabalhou direito. A foto está boa, o preço está bom. <em>O que falta é o espelho.</em></p>
 </div>
 </section>
 
@@ -458,12 +560,30 @@ h2+.lead,h2+.p{margin-top:24px}
 </div>
 </section>
 
+<!-- ============ O MECANISMO ============ -->
+<section id="porque" class="sec">
+<div class="wrap duas-col inv">
+<div class="rev par-cel um"><div class="cel "><img src="telas/c1.webp" width="780" height="1600" loading="lazy" alt="O botão Provar em mim na página do produto"></div></div>
+<div class="rev">
+<div class="olho">por que isso funciona</div>
+<h2>Foto vende o desejo. <em>Espelho vende a roupa.<svg><use href="#under"/></svg></em></h2>
+<p class="p">Toda venda de roupa passa por três momentos, nesta ordem:</p>
+<ol class="tres">
+<li><b>"Gostei."</b><span>A sua foto resolve. É pra isso que você capricha nela.</span></li>
+<li class="q"><b>"Fica bom em mim?"</b><span>Na loja física, a cabine resolve em dois minutos. Na internet, ninguém resolve. É aqui que ela sai.</span></li>
+<li><b>"Vou levar."</b><span>Ela só chega neste se o segundo tiver resposta.</span></li>
+</ol>
+<p class="p">Mais foto, mais vídeo, mais desconto: tudo isso melhora o primeiro momento, que já estava bom. O BemTeVi põe a cabine no segundo, no lugar exato onde a dúvida aparece: <b>embaixo do botão de comprar.</b></p>
+</div>
+</div>
+</section>
+
 <!-- ============ CONHEÇA ============ -->
 <section id="conheca" class="sec rosa tracejada">
 <div class="wrap duas-col">
 <div class="rev">
 <div class="olho">conheça o BemTeVi</div>
-<h2>O provador com IA que entra sozinho na sua <em>Nuvemshop<svg><use href="#under"/></svg></em></h2>
+<h2>O provador com IA feito pra sua <em>Nuvemshop<svg><use href="#under"/></svg></em></h2>
 <p class="p">O BemTeVi coloca um botão <b>"Provar em mim"</b> na página de cada produto. A cliente toca, manda uma selfie e, em segundos, se vê com a peça: o corpo dela, o rosto dela, o tom de pele dela. Gostou? O "Adicionar à sacola" já está ali do lado.</p>
 <p class="p">Sem app pra ela baixar. Sem senha pra ela criar. Sem você mexer em código.</p>
 <p class="p"><b>Quer ver com você mesma?</b> Crie a conta, mande uma foto sua e prove uma peça da sua loja. A primeira prova é grátis, antes de escolher o plano.</p>
@@ -476,20 +596,58 @@ h2+.lead,h2+.p{margin-top:24px}
 </div>
 </section>
 
+<!-- ============ O QUE A CLIENTE VÊ ============ -->
+<section id="cliente" class="sec vinho">
+<div class="wrap">
+<div class="rev"><div class="olho">tela por tela</div>
+<h2>O que a sua cliente vê, <em>do botão à sacola<svg><use href="#under"/></svg></em></h2>
+<p class="lead">Seis telas e uns dez segundos de espera. Tudo no celular dela, sem sair da sua loja.</p></div>
+<div class="carrossel telas mt" tabindex="0" aria-label="As seis telas da cliente">
+<div class="passo-cel"><div class="cel "><img src="telas/c1.webp" width="780" height="1600" loading="lazy" alt="Página do produto com o botão Provar em mim"></div><div class="leg"><span>1</span><div><h3>Ela toca em "Provar em mim"</h3><p>O botão fica na página do produto, embaixo do Comprar. Sem app pra baixar, sem conta pra criar.</p></div></div></div><div class="passo-cel"><div class="cel "><img src="telas/c2.webp" width="780" height="1600" loading="lazy" alt="Tela Como fica em você, com a foto da cliente"></div><div class="leg"><span>2</span><div><h3>Manda uma foto que já tem</h3><p>Pode ser a do espelho do quarto. A tela mostra se a foto está boa antes de seguir.</p></div></div></div><div class="passo-cel"><div class="cel "><img src="telas/c3.webp" width="780" height="1600" loading="lazy" alt="Tela que pede nome, WhatsApp e os consentimentos"></div><div class="leg"><span>3</span><div><h3>Deixa o WhatsApp e autoriza</h3><p>Nome, número, confirmação de idade e consentimento. É aqui que a visita anônima vira contato seu.</p></div></div></div><div class="passo-cel"><div class="cel "><img src="telas/c4.webp" width="780" height="1600" loading="lazy" alt="Tela Ajustando o caimento"></div><div class="leg"><span>4</span><div><h3>Espera uns 10 segundos</h3><p>O tempo de a curiosidade crescer. Ela pode continuar olhando a loja enquanto isso.</p></div></div></div><div class="passo-cel"><div class="cel "><img src="telas/c5.webp" width="780" height="1600" loading="lazy" alt="Resultado: Ana com o vestido coral"></div><div class="leg"><span>5</span><div><h3>Se vê com a peça</h3><p>Mesmo rosto, mesmo corpo, mesma pose. Só a roupa mudou. E o "Adicionar à sacola" está ali embaixo.</p></div></div></div><div class="passo-cel"><div class="cel "><img src="telas/c6.webp" width="780" height="1600" loading="lazy" alt="Sacola com a marca do provador no item"></div><div class="leg"><span>6</span><div><h3>Compra</h3><p>A peça entra na sacola com a marca do provador. É assim que o painel sabe que essa venda passou por ele.</p></div></div></div>
+</div>
+<div class="arraste"><span>arraste pro lado →</span><button type="button" class="seta" aria-label="Voltar"><svg aria-hidden="true"><use href="#arrow"/></svg></button><button type="button" class="seta" aria-label="Avançar"><svg aria-hidden="true"><use href="#arrow"/></svg></button></div>
+<p class="acao"><a class="btn" data-app href="https://bemtevi.vertraweb.app/criar-conta">Provar com a minha foto <svg><use href="#arrow"/></svg></a></p>
+</div>
+</section>
+
 <!-- ============ COMO FUNCIONA ============ -->
 <section id="como" class="sec creme2">
 <div class="wrap">
-<div class="centro rev">
-<div class="olho">como funciona</div>
-<h2>Três passos. <em>No ar no mesmo dia.<svg><use href="#under"/></svg></em></h2>
+<div class="rev"><div class="olho">como você coloca na sua loja</div>
+<h2>Quatro telas entre hoje e <em>o seu provador no ar<svg><use href="#under"/></svg></em></h2>
+<p class="lead">Se você cadastra um produto na Nuvemshop, consegue fazer isso. Não precisa de programador, de designer nem de foto nova.</p></div>
+<div class="linhas mt"><div class="linha rev"><div class="janela"><i></i><i></i><i></i><picture><source media="(max-width:760px)" srcset="telas/i1-m.webp" width="780" height="1360"><img src="telas/i1.webp" width="1680" height="960" loading="lazy" alt="Tela Tudo certo, sua loja já está conectada"></picture></div><div class="fala"><span class=n>1</span><h3>Conecte a sua Nuvemshop</h3><p>Você autoriza com um clique, do mesmo jeito que autoriza qualquer aplicativo. Nada de mandar senha, planilha ou acesso pra ninguém.</p></div></div><div class="linha rev vira"><div class="janela"><i></i><i></i><i></i><picture><source media="(max-width:760px)" srcset="telas/i2-m.webp" width="780" height="1520"><img src="telas/i2.webp" width="1680" height="960" loading="lazy" alt="Tela Preparando seu provador, com as peças chegando"></picture></div><div class="fala"><span class=n>2</span><h3>Suas peças entram sozinhas</h3><p>Produtos, fotos, cores e preços vêm da loja. O BemTeVi ainda olha cada foto e separa as que já estão boas pra prova. Você não cadastra peça por peça.</p></div></div><div class="linha rev"><div class="janela"><i></i><i></i><i></i><picture><source media="(max-width:760px)" srcset="telas/i3-m.webp" width="780" height="1360"><img src="telas/i3.webp" width="1680" height="960" loading="lazy" alt="Tela da primeira prova grátis, com a foto da lojista e o resultado"></picture></div><div class="fala"><span class=n>3</span><h3>Prove você primeiro, sem pagar</h3><p>Antes de escolher plano, você manda uma foto sua e se vê com uma peça da sua loja. É o que a sua cliente vai ver. Se não gostar, para por aqui.</p></div></div><div class="linha rev vira"><div class="janela"><i></i><i></i><i></i><picture><source media="(max-width:760px)" srcset="telas/i4-m.webp" width="780" height="1360"><img src="telas/i4.webp" width="1680" height="960" loading="lazy" alt="Tela Seu provador está no ar"></picture></div><div class="fala"><span class=n>4</span><h3>Coloque no ar</h3><p>Escolheu o plano, o provador fica no ar. O link pra bio do Instagram já sai pronto no mesmo dia. O botão no site da loja pode levar alguns dias pra aparecer.</p></div></div></div>
+<p class="acao"><a class="btn dark" data-app href="https://bemtevi.vertraweb.app/criar-conta">Testar numa peça minha, grátis <svg><use href="#arrow"/></svg></a></p>
 </div>
-<div class="passos3 mt">
-<div class="passo3 rev"><h3>Instale pela loja de apps da Nuvemshop</h3><p>Você autoriza e pronto: produtos, fotos, cores e preços entram sozinhos. Nada de cadastrar peça por peça.</p><div class="mini"><video src="v/chaves.mp4" muted loop playsinline autoplay preload="metadata"></video></div></div>
-<div class="passo3 rev"><h3>Ligue o botão</h3><p>O "Provar em mim" aparece em todas as peças. Você escolhe cor, texto e posição, e desliga onde quiser. Antes de ir pro ar, faz a primeira prova com uma peça sua.</p><div class="mini"><img src="img/manequim.jpg" alt="" loading="lazy"></div></div>
-<div class="passo3 rev"><h3>Suas clientes provam. Você acompanha.</h3><p>Cada prova, cada WhatsApp e cada venda que passou pelo provador aparecem no painel. Você sabe o que funcionou, sem adivinhar.</p><div class="mini"><video src="v/t18.mp4" muted loop playsinline autoplay preload="metadata"></video></div></div>
+</section>
+
+<!-- ============ POR DENTRO ============ -->
+<section id="dentro" class="sec">
+<div class="wrap">
+<div class="rev"><div class="olho">por dentro do sistema</div>
+<h2>O painel que mostra <em>o que a sua cliente quis<svg><use href="#under"/></svg></em></h2>
+<p class="lead">Hoje você sabe o que vendeu. Com o provador, passa a saber também o que elas experimentaram, o que quase levaram e quem são.</p></div>
+<div class="linhas mt"><div class="linha rev"><div class="janela"><i></i><i></i><i></i><picture><source media="(max-width:760px)" srcset="telas/p1-m.webp" width="780" height="1400"><img src="telas/p1.webp" width="1680" height="1050" loading="lazy" alt="Painel inicial com vendas, provas, WhatsApps e peças mais provadas"></picture></div><div class="fala"><h3>Quanto o provador vendeu</h3><p>A primeira tela responde a pergunta que importa: quanto entrou de venda de quem se viu na peça. Ao lado, quantas provas, quantos contatos e quais peças elas mais quiseram experimentar.</p></div></div><div class="linha rev vira"><div class="janela"><i></i><i></i><i></i><picture><source media="(max-width:760px)" srcset="telas/p2-m.webp" width="780" height="1400"><img src="telas/p2.webp" width="1680" height="1020" loading="lazy" alt="Funil do provador e provas por dia"></picture></div><div class="fala"><h3>Onde a venda para</h3><p>Quantas viram o botão, quantas abriram, quantas provaram, quantas compraram. Se uma peça é muito provada e pouco comprada, o problema é o preço, a cor ou a foto. Agora você sabe qual olhar.</p></div></div><div class="linha rev"><div class="janela"><i></i><i></i><i></i><picture><source media="(max-width:760px)" srcset="telas/p4-m.webp" width="780" height="1400"><img src="telas/p4.webp" width="1680" height="1020" loading="lazy" alt="Lista de clientes com o que cada uma provou e o botão do WhatsApp"></picture></div><div class="fala"><h3>Quem provou e não comprou</h3><p>Nome, WhatsApp e a peça que ela experimentou. O cartão rosa é dinheiro parado: gente que já se viu com a sua roupa. O selo mostra quem aceitou receber novidades, e um toque abre a conversa.</p></div></div><div class="linha rev vira"><div class="janela"><i></i><i></i><i></i><picture><source media="(max-width:760px)" srcset="telas/p3-m.webp" width="780" height="1400"><img src="telas/p3.webp" width="1680" height="1020" loading="lazy" alt="Lista de produtos com a qualidade da foto e a chave do provador"></picture></div><div class="fala"><h3>Peça por peça, você manda</h3><p>Ligue e desligue o provador em cada produto. O painel avisa quando a foto só mostra um detalhe e não serve pra prova, pra você trocar só aquela.</p></div></div><div class="linha rev"><div class="janela"><i></i><i></i><i></i><picture><source media="(max-width:760px)" srcset="telas/p5-m.webp" width="780" height="1400"><img src="telas/p5.webp" width="1680" height="1020" loading="lazy" alt="Canais do provador: botão, link, monte seu look e totem em breve"></picture></div><div class="fala"><h3>Todos os lugares onde ela prova</h3><p>O botão na loja, o link pra bio do Instagram e pro WhatsApp, o QR Code na vitrine. No plano Pro, a cliente monta o look inteiro, parte de cima e parte de baixo, e prova de uma vez.</p></div></div><div class="linha rev vira"><div class="janela"><i></i><i></i><i></i><picture><source media="(max-width:760px)" srcset="telas/p6-m.webp" width="780" height="1400"><img src="telas/p6.webp" width="1680" height="1020" loading="lazy" alt="Marca e aparência, com texto, cor e posição do botão"></picture></div><div class="fala"><h3>Com a cara da sua marca</h3><p>Texto, cor e posição do botão, logo, nome e Instagram. Pra cliente, o provador é da sua loja.</p></div></div><div class="linha rev"><div class="janela"><i></i><i></i><i></i><picture><source media="(max-width:760px)" srcset="telas/p7-m.webp" width="780" height="1400"><img src="telas/p7.webp" width="1680" height="1020" loading="lazy" alt="Configurações com regras automáticas e privacidade"></picture></div><div class="fala"><h3>Cuida sozinho do resto</h3><p>Peça nova com foto boa já entra com provador. Peça esgotada some do provador até voltar o estoque. E a foto da cliente é apagada no prazo que você escolher.</p></div></div></div>
+<p class="fonte">Telas do BemTeVi refeitas em alta resolução pra esta página. A loja, os nomes e os números são de exemplo, não são resultado de cliente.</p>
 </div>
-<p class="lead mt" style="margin-inline:0">Não precisa de designer, de programador nem de foto nova. As fotos que você já tem servem.</p>
-<p class="centro" style="margin-top:1.2em"><a class="btn dark" data-app href="https://bemtevi.vertraweb.app/criar-conta">Testar numa peça minha, grátis <svg><use href="#arrow"/></svg></a></p>
+</section>
+
+<!-- ============ O DIA SEGUINTE ============ -->
+<section id="dia-seguinte" class="sec rosa tracejada">
+<div class="wrap duas-col">
+<div class="rev">
+<div class="olho">a parte que quase ninguém espera</div>
+<h2>A venda que você ia perder <em>continua no dia seguinte<svg><use href="#under"/></svg></em></h2>
+<p class="p">Pensa em quem entra na sua loja hoje e sai sem comprar. Você não sabe o nome, não sabe de qual peça gostou, não tem como chamar. Acabou ali.</p>
+<p class="p">Com o provador, a Juliana experimentou cinco vezes o mesmo vestido às onze da noite, deixou o WhatsApp e aceitou receber novidades. De manhã, você não manda "oi, sumida". Você manda uma mensagem sobre a peça que ela já viu nela mesma.</p>
+<p class="p"><b>Três mensagens pra você copiar:</b></p>
+<div class="msgs">
+<div><b>No dia seguinte</b>"Oi, Juliana! Vi que você provou o Vestido Coral ontem. Ainda tenho o M e o G. Quer que eu separe um pra você até amanhã?"</div>
+<div><b>Quando a peça está acabando</b>"Juliana, aquele vestido que você provou ficou com duas unidades no M. Quer que eu guarde uma antes de acabar?"</div>
+<div><b>Quando chega coleção nova</b>"Chegou uma saia que combina com o vestido que você provou. Quer ver em você? É só tocar aqui, a foto pode ser a mesma."</div>
+</div>
+</div>
+<div class="rev par-cel um"><div class="cel "><img src="telas/c7.webp" width="780" height="1600" loading="lazy" alt="Conversa de exemplo entre a lojista e a cliente que provou o vestido"></div><p class="legenda">Conversa de exemplo</p></div>
 </div>
 </section>
 
@@ -503,9 +661,9 @@ h2+.lead,h2+.p{margin-top:24px}
 <div class="ganhos6 mt">
 <div class="ganho6 rev"><div class="ic"><svg aria-hidden="true"><use href="#i-bag"/></svg></div><h3>Mais vendas das visitas que você já paga</h3><p>Você não precisa de mais gente na loja. Precisa que quem já entrou pare de sair com dúvida. Quem se vê na peça não fica imaginando: decide.</p></div>
 <div class="ganho6 destaque rev"><div class="ic"><svg aria-hidden="true"><use href="#i-chat"/></svg></div><h3>Quem prova e não compra vira contato seu</h3><p>Pra receber o resultado, a cliente deixa o WhatsApp, com permissão. Quem provou e não comprou hoje, você chama amanhã, e ela ainda lembra de como a peça ficou nela. É uma lista de clientes que já disseram "eu quero essa peça".</p></div>
-<div class="ganho6 rev"><div class="ic"><svg aria-hidden="true"><use href="#i-box"/></svg></div><h3>Menos peça voltando</h3><p>Ela compra o que já viu nela. A peça chega do jeito que ela esperava, e não do jeito que a modelo vestia.</p></div>
+<div class="ganho6 rev"><div class="ic"><svg aria-hidden="true"><use href="#i-box"/></svg></div><h3>Ela compra o que já viu nela</h3><p>A peça chega parecida com o que ela viu no próprio corpo, e não com o que a modelo vestia. A surpresa ruim na frente do espelho perde força.</p></div>
 <div class="ganho6 rev"><div class="ic"><svg aria-hidden="true"><use href="#i-chart"/></svg></div><h3>Você sabe quanto o provador vendeu</h3><p>Provas, peças mais provadas e vendas que passaram pelo provador. Se ele não vender, você vê. Se vender, você também vê.</p></div>
-<div class="ganho6 rev"><div class="ic"><svg aria-hidden="true"><use href="#i-phone"/></svg></div><h3>No Instagram, no WhatsApp e na loja física</h3><p>Link da coleção na bio e na conversa, QR Code na vitrine, tablet no balcão. A cliente salva os looks no WhatsApp.</p></div>
+<div class="ganho6 rev"><div class="ic"><svg aria-hidden="true"><use href="#i-phone"/></svg></div><h3>No Instagram, no WhatsApp e na loja física</h3><p>Link da coleção na bio e na conversa, QR Code na vitrine. Em breve, tablet no balcão.</p></div>
 <div class="ganho6 rev"><div class="ic"><svg aria-hidden="true"><use href="#i-moon"/></svg></div><h3>Menos "fica bom em mim?" no seu WhatsApp</h3><p>Ela mesma responde a pergunta, às dez da noite, sem você precisar estar acordada.</p></div>
 </div>
 </div>
@@ -531,7 +689,7 @@ h2+.lead,h2+.p{margin-top:24px}
 <div class="channels">
 <div><button aria-expanded="true" aria-controls="online">No site</button><p id="online">O botão "Provar em mim" fica na página do produto. A cliente vê o resultado e põe a peça na sacola ali mesmo.</p></div>
 <div><button aria-expanded="false" aria-controls="social">Na bio do Instagram e no WhatsApp</button><p id="social" hidden>Monte uma coleção e ganhe um link só dela. Cole na bio, mande nos stories, dispare na lista de transmissão. A cliente manda <b>uma</b> foto e prova quantas peças quiser, com busca e filtro, e vai direto pra sacola.</p></div>
-<div><button aria-expanded="false" aria-controls="loja">Na loja física</button><p id="loja" hidden>Tablet ou TV no balcão, ligados por um código de 6 dígitos: a cliente escolhe até 3 peças, tira a foto ali e recebe as provas no WhatsApp. Ou cole um QR Code na vitrine e ela prova pelo celular, até com a loja fechada.</p></div>
+<div><button aria-expanded="false" aria-controls="loja">Na loja física</button><p id="loja" hidden>Cole um QR Code na vitrine e ela prova pelo celular, até com a loja fechada. Em breve: tablet ou TV no balcão, pra cliente provar ali mesmo.</p></div>
 </div>
 </div>
 <div class="photos" role="group" aria-label="Veja o provador em cada canal">
@@ -544,7 +702,7 @@ h2+.lead,h2+.p{margin-top:24px}
 <section class="sec" style="padding-top:0">
 <div class="wrap vitr-extra">
 <div class="vitr-card rev"><div class="ig"><div class="perfil"><span class="av"></span><span><b>ateliedacarla</b><br>Prove antes de comprar 👇<br><span class="lk">bemtevi.app/carla/verao</span></span></div><div class="grade"><img src="img/t08.jpg" alt=""><img src="img/manequim.jpg" alt=""><img src="img/t21.jpg" alt=""><img src="img/modelo.jpg" alt=""><img src="img/ana-resultado.jpg" alt=""><img src="img/ana-blazer.jpg" alt=""></div></div><div><h3>O link do provador na bio</h3><p>Uma coleção, um link. A cliente sai do Instagram, prova tudo com uma foto só e cai direto na sacola da sua loja.</p></div></div>
-<div class="vitr-card rev"><div class="totem2"><div class="tl"><b>Prove sem trocar de roupa</b><small>Escolha até 3 peças</small><div class="pc"><img class="s" src="img/manequim.jpg" alt=""><img class="s" src="img/modelo.jpg" alt=""><img src="img/t21.jpg" alt=""></div><span class="bt">📸 Tirar minha foto</span><small>As provas chegam no seu WhatsApp</small></div><div class="pe"></div><div class="base"></div></div><div><h3>Tablet ou totem no balcão</h3><p>Sem fila no provador, sem tirar a roupa, e o contato de cada cliente vai pro seu painel. Sem tablet? QR Code na vitrine.</p></div></div>
+<div class="vitr-card rev"><div class="totem2"><div class="tl"><b>Prove sem trocar de roupa</b><small>Escolha até 3 peças</small><div class="pc"><img class="s" src="img/manequim.jpg" alt=""><img class="s" src="img/modelo.jpg" alt=""><img src="img/t21.jpg" alt=""></div><span class="bt">📸 Tirar minha foto</span><small>Em breve na sua loja física</small></div><div class="pe"></div><div class="base"></div></div><div><h3>Em breve: tablet ou totem no balcão</h3><p>Sem fila no provador, sem tirar a roupa, e o contato de cada cliente vai pro seu painel. Hoje, o QR Code na vitrine já faz isso pelo celular dela.</p></div></div>
 </div>
 </section>
 
@@ -563,23 +721,6 @@ h2+.lead,h2+.p{margin-top:24px}
 </div>
 </section>
 
-<!-- ============ POR DENTRO ============ -->
-<section id="dentro" class="sec">
-<div class="wrap">
-<div class="rev">
-<div class="olho">por dentro do BemTeVi</div>
-<h2>Tudo o que você vê <em>depois de instalar<svg><use href="#under"/></svg></em></h2>
-</div>
-<div class="carrossel mt" tabindex="0" aria-label="Telas do painel">
-<div><div class="tela-app"><div class="st"><span>9:41</span><span>●●●</span></div><div class="tt">Bom dia, Carla</div><div class="kp"><div><b>R$ 3.480</b><span>vendas pelo provador</span></div><div><b>412</b><span>provas</span></div><div><b>286</b><span>WhatsApps</span></div><div><b>9,4%</b><span>conversão</span></div></div><div class="tt" style="font-size:13px;margin-top:4px">Peças mais provadas</div><div class="ln">Vestido Midi Coral<b>96</b></div><div class="ln">Blusa Linho Magenta<b>81</b></div><div class="ln">Conjunto Tricô<b>64</b></div></div><div class="tela-cap"><b>Painel</b>Números de exemplo</div></div>
-<div><div class="tela-app"><div class="st"><span>9:41</span><span>●●●</span></div><div class="tt">Produtos</div><div class="ln">Blusa Linho Magenta<span class="tg"></span></div><div class="ln">Vestido Midi Coral<span class="tg"></span></div><div class="ln">Cropped Canelado<span class="tg"></span></div><div class="ln">Calça Pantalona<span class="tg"></span></div><div class="ln">Saia Midi Linho<span class="tg off"></span></div><div class="ln">Conjunto Tricô<span class="tg"></span></div></div><div class="tela-cap"><b>Liga e desliga por peça</b>As novas entram sozinhas</div></div>
-<div><div class="tela-app"><div class="st"><span>9:41</span><span>●●●</span></div><div class="tt">Quem provou</div><div class="ln"><span><span class="z">✆</span>Ana · Blusa Magenta</span><b style="color:var(--berry)">comprou</b></div><div class="ln"><span><span class="z">✆</span>Juliana · Vestido Coral</span></div><div class="ln"><span><span class="z">✆</span>Patrícia · Tricô</span></div><div class="ln"><span><span class="z">✆</span>Renata · Blusa Magenta</span><b style="color:var(--berry)">comprou</b></div><div class="ln"><span><span class="z">✆</span>Bruna · Saia Midi</span></div></div><div class="tela-cap"><b>WhatsApp de quem provou</b>Só com a permissão dela</div></div>
-<div><div class="fone pq" style="width:100%;max-width:none;aspect-ratio:9/17"><video src="v/notificacao.mp4" muted loop playsinline autoplay preload="metadata"></video></div><div class="tela-cap"><b>A prova chega no WhatsApp dela</b>E ela volta pra comprar</div></div>
-</div>
-<div class="arraste"><span>arraste pro lado →</span><button type="button" class="seta" aria-label="Voltar"><svg aria-hidden="true"><use href="#arrow"/></svg></button><button type="button" class="seta" aria-label="Avançar"><svg aria-hidden="true"><use href="#arrow"/></svg></button></div>
-</div>
-</section>
-
 <!-- ============ AS 3 CRENÇAS ============ -->
 <section id="crencas" class="sec vinho">
 <div class="wrap">
@@ -589,7 +730,7 @@ h2+.lead,h2+.p{margin-top:24px}
 </div>
 <div class="crencas3 mt">
 <div class="crenca3 rev"><div class="diz">"Provador virtual deixa a cliente esquisita."</div><div class="vira">a verdade ↓</div><div class="verdade">Mantém o corpo, o rosto, o tom de pele e a pose dela.</div><p>Mais de 50 modelos de IA testados pra chegar nesse resultado. E vamos ser honestos: é uma prévia visual, não uma fita métrica. Pra tamanho, vale a sua tabela de medidas.</p></div>
-<div class="crenca3 rev"><div class="diz">"Eu não sei mexer com essas coisas."</div><div class="vira">a verdade ↓</div><div class="verdade">Se você instala um app na Nuvemshop, instala o BemTeVi.</div><p>Sem código, sem tema pra editar, sem foto nova. O painel te guia da sincronização até a primeira prova. Travou em alguma etapa? É só chamar o suporte.</p></div>
+<div class="crenca3 rev"><div class="diz">"Eu não sei mexer com essas coisas."</div><div class="vira">a verdade ↓</div><div class="verdade">Se você cadastra um produto na Nuvemshop, usa o BemTeVi.</div><p>Sem código, sem tema pra editar, sem foto nova. O painel te guia da sincronização até a primeira prova. Travou em alguma etapa? É só chamar o suporte.</p></div>
 <div class="crenca3 rev"><div class="diz">"Minha cliente não vai mandar foto."</div><div class="vira">a verdade ↓</div><div class="verdade">Ela já manda selfie do provador pra amiga. Aqui, a foto fica protegida.</div><p>Prova só com idade confirmada e consentimento. Você escolhe o prazo da foto, de logo após a prova até 90 dias. <b>Nunca</b> treina IA, fica em armazenamento privado com links que expiram em minutos. LGPD.</p></div>
 </div>
 </div>
@@ -616,6 +757,17 @@ h2+.lead,h2+.p{margin-top:24px}
 </div>
 </section>
 
+<!-- ============ PRA QUEM É ============ -->
+<section id="pra-quem" class="sec creme2">
+<div class="wrap">
+<div class="rev"><div class="olho">sem enrolação</div><h2>Pra quem é. E <em>pra quem não é.<svg><use href="#under"/></svg></em></h2></div>
+<div class="semcom mt">
+<div class="com rev"><h3>É pra você se</h3><ul><li>Você vende roupa feminina, masculina, fitness, plus size ou multimarcas</li><li>Já tem gente entrando na sua loja ou no seu Instagram</li><li>Suas peças têm foto boa, na modelo, no manequim ou no cabide</li><li>Você quer o contato de quem gostou e não levou</li><li>Você quer testar numa peça sua antes de pagar</li></ul></div>
+<div class="sem rev"><h3>Não é pra você se</h3><ul><li>Ninguém visita a sua loja ainda: o provador ajuda quem já chegou, não traz gente nova</li><li>Você quer que ele diga o tamanho certo: ele mostra como fica, a medida continua na sua tabela</li><li>Sua loja está na Shopify, Tray ou VTEX e você só quer o botão no site: por enquanto o botão é só pra Nuvemshop</li><li>Você vende pra menor de 18 anos: o provador só aceita foto de maior de idade</li></ul></div>
+</div>
+</div>
+</section>
+
 <!-- ============ COMPARAÇÃO ============ -->
 <section id="comparar" class="sec">
 <div class="wrap">
@@ -629,14 +781,29 @@ h2+.lead,h2+.p{margin-top:24px}
 <tbody>
 <tr><td>A cliente vê a peça nela</td><td class="nos"><span class="ok">✓</span></td><td><span class="no">✕</span></td><td><span class="ok">✓</span></td></tr>
 <tr><td>Custo por prova</td><td class="nos"><b>R$ 0,20 a R$ 0,40</b></td><td><span class="meio">sessão de fotos</span></td><td>R$ 0,60 a R$ 0,97<small>entre os que publicam preço</small></td></tr>
-<tr><td>Você instala sozinha, no ar no mesmo dia</td><td class="nos"><span class="ok">✓</span></td><td>—</td><td><span class="no">✕</span><small>demonstração, equipe ou até 30 dias</small></td></tr>
+<tr><td>Você conecta sozinha, sem reunião</td><td class="nos"><span class="ok">✓</span></td><td>—</td><td><span class="no">✕</span><small>demonstração, equipe ou até 30 dias</small></td></tr>
 <tr><td>Preço de todos os planos na página</td><td class="nos"><span class="ok">✓</span></td><td>—</td><td><span class="no">✕</span><small>a maioria não mostra</small></td></tr>
-<tr><td>Link no Instagram, QR na vitrine, totem</td><td class="nos"><span class="ok">✓</span></td><td><span class="no">✕</span></td><td><span class="meio">raro</span></td></tr>
+<tr><td>Link no Instagram e QR na vitrine</td><td class="nos"><span class="ok">✓</span></td><td><span class="no">✕</span></td><td><span class="meio">raro</span></td></tr>
 <tr><td>WhatsApp de quem provou</td><td class="nos"><span class="ok">✓</span></td><td><span class="no">✕</span></td><td><span class="meio">alguns</span></td></tr>
 </tbody>
 </table>
 </div>
 <p class="fonte centro">Comparação com as páginas públicas dos provadores com IA vendidos no Brasil, lidas em dezembro de 2026.</p>
+</div>
+</section>
+
+<!-- ============ TUDO O QUE VOCÊ RECEBE ============ -->
+<section id="recebe" class="sec">
+<div class="wrap">
+<div class="rev"><div class="olho">tudo junto</div><h2>O que entra na sua loja <em>quando você assina<svg><use href="#under"/></svg></em></h2></div>
+<div class="pilha mt">
+<div class="rev"><div class="cel "><img src="telas/c5.webp" width="780" height="1600" loading="lazy" alt="Resultado da prova"></div><div><h3>O provador com IA na sua loja</h3><p>O botão "Provar em mim" na página dos produtos, com o texto, a cor e a posição que você escolher.</p></div></div>
+<div class="rev"><div class="cel "><img src="telas/c8.webp" width="780" height="1600" loading="lazy" alt="Página do link do provador com várias peças"></div><div><h3>O link do provador</h3><p>Uma página só de provar, pra bio do Instagram, stories e WhatsApp. Uma foto, quantas peças ela quiser.</p></div></div>
+<div class="rev"><div class="cel "><img src="telas/c7.webp" width="780" height="1600" loading="lazy" alt="Conversa com a cliente que provou"></div><div><h3>A lista de quem provou</h3><p>Nome, WhatsApp e peça de cada cliente que autorizou, com exportação em planilha.</p></div></div>
+<div class="rev"><div class="cel "><img src="telas/p1-m.webp" width="780" height="1400" loading="lazy" alt="Painel no celular"></div><div><h3>O painel de vendas</h3><p>Vendas que passaram pelo provador, funil, peças mais provadas e provas por dia.</p></div></div>
+<div class="rev"><div class="cel "><img src="telas/p3-m.webp" width="780" height="1400" loading="lazy" alt="Produtos no celular"></div><div><h3>A sincronização com a Nuvemshop</h3><p>Peça nova entra, peça esgotada sai, preço muda sozinho. Você não mantém dois cadastros.</p></div></div>
+<div class="rev"><div class="cel "><img src="telas/p7-m.webp" width="780" height="1400" loading="lazy" alt="Privacidade no celular"></div><div><h3>A parte chata da LGPD, resolvida na tela</h3><p>Confirmação de idade, consentimento e prazo pra apagar a foto já vêm prontos.</p></div></div>
+</div>
 </div>
 </section>
 
@@ -650,13 +817,28 @@ h2+.lead,h2+.p{margin-top:24px}
 <ul><li>250 provas por mês</li><li>1 marca</li><li>Botão, WhatsApp e painel de vendas</li></ul>
 <a class="btn dark" data-app data-plano="essencial" href="https://bemtevi.vertraweb.app/criar-conta">Começar no Essencial</a></article>
 <article class="featured"><svg class="stamp" aria-hidden="true"><use href="#heart"/></svg><h3>Pro</h3><p style="font-family:Caveat,cursive;font-size:24px;color:var(--pink);margin-top:4px">recomendado</p><p class="price" style="margin-top:.6em"><span>R$ 207,50</span> /mês</p><div class="total">R$ 2.490 por ano, à vista</div><span class="porprova">R$ 0,25 por prova</span>
-<ul><li>1.000 provas por mês</li><li>Até 2 marcas</li><li>Tudo do Essencial, mais catálogos e Monte seu look</li></ul>
+<ul><li>1.000 provas por mês</li><li>Até 2 marcas</li><li>Tudo do Essencial, mais Monte seu look</li></ul>
 <a class="btn" data-app data-plano="pro" href="https://bemtevi.vertraweb.app/criar-conta">Começar no Pro</a></article>
 <article><h3>Escala</h3><p class="price"><span>R$ 415,83</span> /mês</p><div class="total">R$ 4.990 por ano, à vista</div><span class="porprova">R$ 0,20 por prova</span>
 <ul><li>2.500 provas por mês</li><li>Até 5 marcas</li><li>Tudo do Pro, mais equipe com acesso por marca</li></ul>
 <a class="btn dark" data-app data-plano="escala" href="https://bemtevi.vertraweb.app/criar-conta">Começar no Escala</a></article>
 </div>
 <p class="terms">Precisa de mais provas no meio do mês? 150 provas extras por R$ 69, que não expiram. <b>Sem fidelidade</b>: cancele no painel, em poucos cliques e sem multa.</p>
+</section>
+
+<!-- ============ POR QUE ESSE PREÇO ============ -->
+<section id="por-que-preco" class="sec creme2">
+<div class="wrap duas-col">
+<div class="rev prosa">
+<div class="olho">a pergunta justa</div>
+<h2>Por que <em>tão barato?<svg><use href="#under"/></svg></em></h2>
+<p>Porque o que custa caro num provador com IA é gerar cada imagem. O time testou mais de 50 modelos até achar um que mantém o rosto e o corpo da cliente sem custar uma fortuna por prova. Foi isso que baixou o preço pra você.</p>
+<p>E porque ninguém precisa te visitar, te ligar nem marcar demonstração pra vender. Você conecta, prova em você e decide.</p>
+<p>Agora compara com o que você já gasta: um dia de modelo e fotógrafo, um vídeo de influenciadora, uma semana de anúncio trazendo gente que sai com dúvida.</p>
+<p class="grande">O Essencial sai por R$ 99 no mês. O vestido desta página custa R$ 189,90. <em>Faz a conta: quantas peças a mais ele precisa ajudar a vender pra se pagar na sua loja?</em></p>
+</div>
+<div class="rev"><div class="fone"><video src="v/d12.mp4" muted loop playsinline autoplay preload="metadata" aria-label="Duas lojistas comemorando na frente do notebook"></video></div></div>
+</div>
 </section>
 
 <!-- ============ VEJA ANTES DE PAGAR ============ -->
@@ -677,8 +859,8 @@ h2+.lead,h2+.p{margin-top:24px}
 <section id="duvidas" class="faq wrap">
 <h2>Ficou com <br>alguma <br><em>dúvida?</em></h2>
 <div>
-<details><summary>Preciso de programador ou mexer no tema da loja?</summary><p>Não. Você instala pela loja de aplicativos da Nuvemshop e o botão entra sozinho na página do produto. Se o seu tema for muito personalizado e o botão não encaixar, fale com o suporte.</p></details>
-<details><summary>Quanto tempo leva pra ficar pronto?</summary><p>No mesmo dia. Os produtos sincronizam sozinhos e o painel te guia até a primeira prova e a ida ao ar.</p></details>
+<details><summary>Preciso de programador ou mexer no tema da loja?</summary><p>Não. Você conecta a sua Nuvemshop e o botão entra na página do produto. Se o seu tema for muito personalizado e o botão não encaixar, fale com o suporte.</p></details>
+<details><summary>Quanto tempo leva pra ficar pronto?</summary><p>O link do provador fica pronto no mesmo dia: os produtos sincronizam sozinhos e o painel te guia até a primeira prova. O botão no site da loja pode levar alguns dias pra aparecer.</p></details>
 <details><summary>A IA deforma o corpo da cliente?</summary><p>Não. O BemTeVi mantém o corpo, o rosto, o tom de pele e a pose da foto que ela mandou. Só a roupa muda.</p></details>
 <details><summary>O provador indica o tamanho?</summary><p>Não. É uma prévia visual de como a peça fica nela. Pra escolher o tamanho, a referência continua sendo a tabela de medidas da sua marca.</p></details>
 <details><summary>Que tipo de peça funciona?</summary><p>Roupas em geral: blusas, vestidos, calças, saias, conjuntos e moda fitness. Na dúvida, use a primeira prova grátis na peça mais difícil da sua loja.</p></details>
@@ -686,7 +868,7 @@ h2+.lead,h2+.p{margin-top:24px}
 <details><summary>E a foto da minha cliente? É seguro?</summary><p>Nenhuma prova é gerada sem a confirmação de idade e o consentimento dela. Você escolhe por quanto tempo a foto fica guardada, de logo depois da prova até 90 dias. As fotos nunca são usadas pra treinar IA e ficam em armazenamento privado, de acordo com a LGPD. O provador é só para maiores de 18 anos.</p></details>
 <details><summary>Como funcionam as provas do plano?</summary><p>Cada plano traz um número de provas por mês, que valem até a renovação. Se precisar de mais, você compra provas extras, que não expiram.</p></details>
 <details><summary>O que acontece se as provas acabarem?</summary><p>O botão sai da loja até o plano renovar ou você comprar provas extras: são 150 por R$ 69, e elas não expiram.</p></details>
-<details><summary>Como funciona o provador na loja física?</summary><p>Você abre o provador num tablet ou numa TV e liga ao seu painel com um código de 6 dígitos. A cliente escolhe até 3 peças, tira a foto ali mesmo e recebe as provas no WhatsApp. Também dá pra colar um QR Code na vitrine.</p></details>
+<details><summary>Como funciona o provador na loja física?</summary><p>Hoje você cola um QR Code na vitrine com o link do provador, e a cliente prova pelo celular. O provador em tablet ou TV no balcão está chegando.</p></details>
 <details><summary>Posso usar sem site, só no Instagram?</summary><p>O BemTeVi funciona com uma loja Nuvemshop ativa. Com ela, você também usa o link da coleção no Instagram e no WhatsApp, e o QR Code na loja física.</p></details>
 <details><summary>O que é o catálogo personalizado?</summary><p>Um recurso que está chegando: você sobe o catálogo em PDF que já tem (ou monta um do zero) e o BemTeVi gera um catálogo diferente pra cada cliente, com ela vestindo os looks. Ainda não tem data.</p></details>
 <details><summary>Funciona na Shopify, Tray ou VTEX?</summary><p>Por enquanto, só na Nuvemshop. Shopify, Tray, Loja Integrada e VTEX estão a caminho.</p></details>
@@ -701,12 +883,12 @@ h2+.lead,h2+.p{margin-top:24px}
 <div class="wrap">
 <div class="centro rev"><div class="olho">a decisão é sua</div><h2>Daqui você pode ir por <em>dois caminhos<svg><use href="#under"/></svg></em></h2></div>
 <div class="caminhos2 mt">
-<div class="c1 rev"><h3>Continuar como está</h3><p>Mais foto, mais vídeo, mais resposta no WhatsApp. A cliente continua olhando a peça na modelo, imaginando como ficaria nela, e a caixa de troca continua chegando.</p><div class="fone pq" style="margin-top:22px"><video src="v/d05.mp4" muted loop playsinline autoplay preload="metadata"></video></div></div>
-<div class="c2 rev"><h3>Deixar ela se ver</h3><p>Hoje mesmo, o "Provar em mim" entra em todas as peças da sua loja. A cliente se vê, decide e compra. Você vê no painel quanto isso vendeu.</p><div class="fone pq" style="margin-top:22px"><video src="v/t21.mp4" muted loop playsinline autoplay preload="metadata"></video></div></div>
+<div class="c1 rev"><h3>Continuar como está</h3><p>Mais foto, mais vídeo, mais resposta no WhatsApp. A cliente continua olhando a peça na modelo, imaginando como ficaria nela, e a caixa de troca continua chegando.</p><div class="fone pq" style="margin-top:22px"><video src="v/m12.mp4" muted loop playsinline autoplay preload="metadata"></video></div></div>
+<div class="c2 rev"><h3>Deixar ela se ver</h3><p>Com o BemTeVi, o "Provar em mim" entra em todas as peças da sua loja. A cliente se vê, decide e compra. Você vê no painel quanto isso vendeu.</p><div class="fone pq" style="margin-top:22px"><video src="v/t21.mp4" muted loop playsinline autoplay preload="metadata"></video></div></div>
 </div>
 <div class="ps2 rev">
-<p><b>P.S.</b> Se você pulou direto pro fim: o BemTeVi coloca um botão "Provar em mim" em todas as peças da sua Nuvemshop. A cliente manda uma selfie, se vê com a roupa em segundos e compra sem dúvida. Quem provou deixa o WhatsApp. Você instala sozinha, no mesmo dia, a partir de R$ 3,30 por dia, e a primeira prova é grátis.</p>
-<p style="margin-top:.8em"><b>P.P.S.</b> A Zara colocou isso no aplicativo dela. A sua loja pode ter hoje, sem time de tecnologia e sem o orçamento da Zara.</p>
+<p><b>P.S.</b> Se você pulou direto pro fim: o BemTeVi coloca um botão "Provar em mim" em todas as peças da sua Nuvemshop. A cliente manda uma selfie, se vê com a roupa em segundos e decide sabendo como fica. Quem provou deixa o WhatsApp. Você conecta sozinha, sem programador, a partir de R$ 3,30 por dia, e a primeira prova é grátis.</p>
+<p style="margin-top:.8em"><b>P.P.S.</b> A Zara colocou isso no aplicativo dela. A sua loja pode ter também, sem time de tecnologia e sem o orçamento da Zara.</p>
 </div>
 </div>
 </section>
