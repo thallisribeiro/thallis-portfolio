@@ -1,0 +1,1779 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta name="robots" content="noindex"><script>/* prévia */(() => {
+  const REL = {"cnpj":"11222333000181","tipo":"ramo","nome":"ELETRICA MODELO LTDA","cnae":"4321500","cnaeDescricao":"Instalação e manutenção elétrica","uf":"SP","periodo":"junho e julho de 2026","naUf":{"compras":107,"valor":10538816,"exemplos":[{"orgao":"Serviço Autonomo de Água e Esgotos de Mogi Mirim","uf":"SP","municipio":"MOGI MIRIM","encerramento":"2026-12-03T09:00:00","itens":1,"itensCasados":1,"valor":22283,"nomes":["Manutenção de disjuntores até 69kv"]},{"orgao":"Fundação Instituto Polo Avancado da Saúde de Ribeirão Preto","uf":"SP","municipio":"RIBEIRÃO PRETO","encerramento":"2026-12-11T08:00:00","itens":1,"itensCasados":1,"valor":7325,"nomes":["Manutenção e Reparo em Pára-Raio"]},{"orgao":"Secretaria da Administração Penitenciária de SP","uf":"SP","municipio":"OSASCO","encerramento":null,"itens":1,"itensCasados":1,"valor":23269,"nomes":["Manutenção de paineis elétricos"]},{"orgao":"Secretaria da Administração Penitenciária de SP","uf":"SP","municipio":"VOTORANTIM","encerramento":null,"itens":1,"itensCasados":1,"valor":23990,"nomes":["Manutenção de subestações de energia"]},{"orgao":"Secretaria da Administração Penitenciária de SP","uf":"SP","municipio":"MAIRINQUE","encerramento":null,"itens":5,"itensCasados":5,"valor":18394,"nomes":["Manutenção de Subestações de Energia"]}]},"nacional":{"compras":10603,"valor":11674122808},"jaTemRadar":false,"abertasAgora":null}, DEST = {"compras":10603,"valor":11674122687,"orgaos":1507,"ufs":27,"exemplos":[{"orgao":"Comando da Marinha","uf":"GO","municipio":"GOIÂNIA","itens":6,"valor":29000,"encerramento":"2026-10-08T08:00:00","termos":["insignia de uso pessoal","caixa","bandeira sinalização"]},{"orgao":"Inst. Nac. Colon. Reforma Agraria","uf":"AM","municipio":"MANAUS","itens":4,"valor":36062,"encerramento":"2026-11-09T08:00:00","termos":["manutenção / higienização","manutenção de poço","manutenção de geladeiras"]},{"orgao":"Prefeitura de Brasilandia do Sul","uf":"PR","municipio":"BRASILÂNDIA DO SUL","itens":17,"valor":366440,"encerramento":"2026-12-01T09:00:00","termos":["fertilizante sintetico","muda de planta","seixo rolado"]},{"orgao":"Prefeitura de Mogi das Cruzes","uf":"SP","municipio":"MOGI DAS CRUZES","itens":8,"valor":4607565,"encerramento":"2026-10-22T09:00:00","termos":["veículo transporte","automóvel","caminhão carga potência"]},{"orgao":"Universidade Federal de Sergipe","uf":"SE","municipio":"SÃO CRISTÓVÃO","itens":37,"valor":320726,"encerramento":"2026-12-21T08:30:00","termos":["metamitrona","oxicloreto de cobre","regulador crescimento"]},{"orgao":"Consorcio Publico Intermunicipal de Inovacao e…","uf":"PR","municipio":"ASTORGA","itens":7,"valor":2055633,"encerramento":"2026-10-26T08:59:00","termos":["emulsão asfáltica"]},{"orgao":"Universidade Federal de Viçosa","uf":"MG","municipio":"FLORESTAL","itens":2,"valor":397800,"encerramento":"2026-10-29T09:00:00","termos":["aparelho ar condicionado"]},{"orgao":"Comando do Exército","uf":"RS","municipio":"JAGUARÃO","itens":26,"valor":43323,"encerramento":null,"termos":["verdura in natura","legume in natura","fruta"]},{"orgao":"Universidade Estadual da Paraiba","uf":"PB","municipio":"CAMPINA GRANDE","itens":18,"valor":1143967,"encerramento":"2026-10-14T08:59:00","termos":["escrivaninha","mesa material","mesa reunião redonda"]},{"orgao":"Fundo Municipal de Saúde Pmvr Sms","uf":"RJ","municipio":"VOLTA REDONDA","itens":2,"valor":652500,"encerramento":"2027-01-05T09:00:00","termos":["reagente para diagnóstico"]},{"orgao":"Fundo Municipal de Assistência Social de Nova Iguacu","uf":"RJ","municipio":"NOVA IGUAÇU","itens":10,"valor":1006897,"encerramento":"2026-12-18T09:59:00","termos":["manutenção de sistemas"]},{"orgao":"Universidade Estadual Paulista Julio de Mesquita Filho","uf":"SP","municipio":"SÃO JOSÉ DO RIO PRETO","itens":2,"valor":44200,"encerramento":"2026-11-03T08:59:00","termos":["instalação / manutenção"]}],"abertasHoje":[{"orgao":"MUNICIPIO DE BOM JESUS DO TOCANTINS","uf":"PA","municipio":"Bom Jesus do Tocantins","objeto":"[Portal de Compras Públicas] - Aquisição de veículo automotor, tipo Unidade Móvel de Saúde Ambulância Tipo…","encerramento":"2026-12-24T07:00"},{"orgao":"MUNICIPIO DE ENCANTO","uf":"RN","municipio":"Encanto","objeto":"Registro de Preços para futura e eventual Aquisição de Material de Expediente destinado as Secretarias Muni…","encerramento":"2026-12-24T07:59"},{"orgao":"SECRETARIA MUNICIPAL DE EDUCACAO","uf":"PE","municipio":"Amaraji","objeto":"AQUISIÇÃO PARCELADA DE MATERIAL DE EXPEDIENTE PARA ATENDER AS NECESSIDADES DA SECRETARIA DE EDUCAÇÃO E ESCO…","encerramento":"2026-12-24T07:59"},{"orgao":"MUNICIPIO DE CASCA","uf":"RS","municipio":"Casca","objeto":"PRESTAÇÃO DE SERVIÇOS DE SEGURANÇA NÃO ARMADA, NOS TERMOS DA LEGISLAÇÃO VIGENTE, PARA DIVERSOS EVENTOS CULT…","encerramento":"2026-12-24T08:00"},{"orgao":"MUNICIPIO DE MANCIO LIMA","uf":"AC","municipio":"Mâncio Lima","objeto":"REGISTRO DE PREÇOS PARA FUTURA E EVENTUAL AQUISIÇÃO DE VEÍCULO ON-OFF-ROAD, TIPO QUADRICICLO 4x4","encerramento":"2026-12-24T08:00"},{"orgao":"MUNICIPIO DE PORECATU","uf":"PR","municipio":"Porecatu","objeto":"Aquisição de equipamentos e materiais permanentes de saúde, destinados ao aparelhamento e fortalecimento da…","encerramento":"2026-12-24T08:00"},{"orgao":"MUNICIPIO DE PARNAGUA","uf":"PI","municipio":"Parnaguá","objeto":"[LICITANET] - Constitui objeto deste contrato a aquisição de artigos de enxoval para recém-nascidos, para a…","encerramento":"2026-12-24T08:00"},{"orgao":"SECRETARIA DE EDUCACAO E CULTURA DO MUNICIPIO DE JOAO PESSOA","uf":"PB","municipio":"João Pessoa","objeto":"Registro de Preço para aquisição de KIT ESCOLAR, para atender o ano letivo de 2027, incluso montagem e entr…","encerramento":"2026-12-24T08:30"}],"periodo":{"inicio":"2026-06-01","fim":"2026-07-31","rotulo":"junho e julho de 2026","curto":"jun–jul/2026"}}, AG = {"abertasAgora":null};
+  const vai = window.fetch.bind(window), resp = (x) => new Response(JSON.stringify(x), { status: 200, headers: { 'content-type': 'application/json' } }); let ramos;
+  navigator.sendBeacon = () => true;
+  window.fetch = async (u, o) => { u = String(u); if (!u.includes('/api/')) return vai(u, o);
+    if (u.includes('/api/relatorio')) { await new Promise((r) => setTimeout(r, 900)); const c = JSON.parse(o.body).cnae; if (!c) return resp(REL);
+      ramos ??= await (await vai('ramos.json')).json(); const l = (ramos.ramos || ramos).find((x) => String(x[0] ?? x.c).replace(/\D/g, '') === String(c)); return resp({ ...REL, cnae: c, ramoEscolhido: c, cnaeDescricao: (l && (l[1] ?? l.d)) || REL.cnaeDescricao }); }
+    if (u.includes('/api/cliente')) return resp({ ok: true, id: 'previa', token: 'previa', url: '#', checkout: '#', checkoutAnual: '#', precos: { mensal: 49, anual: 397 } });
+    return resp(u.includes('destaques') ? DEST : u.includes('abertas-agora') ? AG : { ok: true }); };
+  window.LC_CHECKOUT_PROPRIO = ({ plano, valor }) => alert('Prévia: no site, aqui abre o Pix ou o cartão do plano ' + plano + ', R$ ' + valor + '. Nada foi cadastrado nem cobrado.');
+})();</script>
+<meta charset="utf-8">
+<script>
+  // Mesmas tags da home: sem ID do Ads a tag não carrega; conversões offline nunca entram aqui (ver eventos.js).
+  window.LC_ADS_ID = 'AW-976631344';
+  window.LC_CONVERSOES = { radar_criado: '2m0QCNWulc4dELDs2NED', cnpj_consultado: '' };
+</script>
+<script src="consulta-carregando.js" defer></script>
+<link rel="icon" href="icone-32.png" type="image/png">
+<link rel="apple-touch-icon" href="icone-180.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Licitações abertas pro seu CNPJ, no WhatsApp | LicitaCerta</title>
+<meta name="description" content="Digite o CNPJ e veja grátis as licitações que eram pra sua empresa e o que está aberto agora no seu ramo. O radar avisa no WhatsApp todo dia útil.">
+
+
+<meta property="og:title" content="Quais licitações abertas são pra sua empresa? Veja com o CNPJ">
+<meta property="og:image" content="https://licitacerta.com.br/og.jpg">
+
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://licitacerta.com.br/">
+<meta property="og:description" content="Grátis, sem cadastro, resultado na hora. O radar do LicitaCerta lê todo dia útil as licitações publicadas e manda no WhatsApp só o que é pra você.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://licitacerta.com.br/og.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"LicitaCerta","url":"https://licitacerta.com.br","logo":"https://licitacerta.com.br/icone-512.png","sameAs":["https://instagram.com/licitacertabr","https://x.com/licitacerta"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"LicitaCerta","url":"https://licitacerta.com.br"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"LicitaCerta","applicationCategory":"BusinessApplication","operatingSystem":"Web, WhatsApp","url":"https://licitacerta.com.br","inLanguage":"pt-BR","areaServed":"BR","description":"Radar de licitações públicas para fornecedores brasileiros. Cruza o CNPJ e as categorias marcadas pela empresa com as compras publicadas no PNCP e no compras.gov.br, lê item por item e avisa pelo WhatsApp só o que tem relação com o que a empresa vende ou faz. Não envia propostas, não dá lances e não participa da licitação pelo usuário.","offers":{"@type":"Offer","price":"49.00","priceCurrency":"BRL","url":"https://licitacerta.com.br/#preco","availability":"https://schema.org/InStock","priceSpecification":{"@type":"UnitPriceSpecification","price":"49.00","priceCurrency":"BRL","billingDuration":1,"billingIncrement":1,"unitCode":"MON"}},"featureList":["Alerta diário no WhatsApp","Filtro por categoria do ramo, estado e valor mínimo","Leitura item a item das licitações do PNCP","Consulta gratuita por CNPJ, sem cadastro"],"isBasedOn":[{"@type":"Dataset","name":"PNCP — Portal Nacional de Contratações Públicas","url":"https://pncp.gov.br"},{"@type":"Dataset","name":"compras.gov.br — dados abertos","url":"https://dadosabertos.compras.gov.br"}],"provider":{"@type":"Organization","name":"LicitaCerta","url":"https://licitacerta.com.br"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,700..800&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,700..800&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@600;700&display=swap"></noscript>
+<style>
+/* SITE V2 (27/09/2026). Três ideias no lugar de doze:
+   1. A abertura continua a história do anúncio que mais vende (V5: "outra empresa viu e levou; olha essa,
+      abre sexta"). Perda que já aconteceu + a próxima com prazo.
+   2. A assinatura é o MURAL: avisos de licitação reais, abertos hoje, com o carimbo do prazo. É o produto
+      mostrado pelo que ele é — o que abriu e quando fecha — e não um celular desenhado.
+   3. Um caminho só: todo botão da página leva ao campo do CNPJ. O /comecar (senha, nome) sai da vitrine. */
+:root{
+  --tinta:#0E1B2E; --papel:#FFFFFF; --neblina:#F1F3F6; --linha:#D9DEE5; --grafite:#4A5565; --suave:#6B7686;
+  --laranja:#E0500F; --cta:#C2410C; --cta-hover:#9A330A; --zap:#0B6B45; --zap-claro:#E3F2EA; --carimbo:#B42318;
+  --papel-aviso:#FBFBF8;
+  --display:"Archivo",system-ui,sans-serif; --corpo:"Public Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace; --titulo:"Inter",var(--corpo);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--neblina);color:var(--tinta);font:400 17px/1.55 var(--corpo);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--tinta);color:#fff}
+a{color:inherit}
+h1,h2,h3{text-wrap:balance;margin:0}
+p{margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding-inline:20px}
+.btn{font:700 17px/1.2 var(--corpo);padding:18px 22px;border-radius:10px;border:0;background:var(--cta);color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:10px;text-align:center;transition:background .15s,transform .15s}
+.btn:hover{background:var(--cta-hover)}
+.btn:active{transform:translateY(1px)}
+.btn:focus-visible,.link:focus-visible,summary:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid var(--laranja);outline-offset:3px}
+.btn[disabled]{opacity:.65;cursor:wait}
+.btn.sec{background:transparent;color:var(--tinta);border:2px solid var(--tinta)}
+.btn.sec:hover{background:var(--tinta);color:#fff}
+.link{font:inherit;color:var(--cta);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.mono{font-family:var(--mono)}
+.rotulo{font:600 12px/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--suave)}
+
+/* ---------- topo ---------- */
+.topo{padding:16px 0 4px}
+.topo img{height:28px;width:auto;display:block}
+
+/* ---------- abertura ---------- */
+.abertura{padding:14px 0 40px}
+.abertura .wrap{display:grid;gap:34px;grid-template-columns:minmax(0,1fr)}
+.vivo{display:inline-flex;align-items:center;gap:8px;font:600 14px/1.3 var(--corpo);color:var(--tinta);margin:0 0 18px}
+.vivo i{width:8px;height:8px;border-radius:50%;background:var(--zap)}
+h1{font-family:var(--titulo);font-weight:700;font-size:clamp(31px,8.4vw,58px);line-height:1.06;letter-spacing:-.035em}
+h1 em{font-style:normal;color:var(--laranja);display:block;font-size:.62em;line-height:1.2;letter-spacing:-.025em;margin-top:10px}
+h1 em.junto{display:inline;font-size:inherit;line-height:inherit;letter-spacing:inherit;margin:0;color:var(--cta)}
+.sub{font-size:19px;color:var(--grafite);max-width:46ch;margin:18px 0 24px}
+.sub b{color:var(--tinta);font-weight:600}
+form.cnpj{display:grid;gap:10px;max-width:560px}
+form.cnpj label{font-weight:600;font-size:15px}
+form.cnpj input{width:100%;font:500 22px/1 var(--mono);padding:18px;border:2px solid var(--tinta);border-radius:10px;background:var(--papel);color:var(--tinta);letter-spacing:.03em;min-width:0}
+form.cnpj input::placeholder{color:#9AA3B1}
+form.cnpj .btn{width:100%}
+.erro{color:var(--carimbo);font-weight:600;font-size:15px;min-height:1.3em;margin:8px 0 0}
+.garantias{display:flex;flex-wrap:wrap;gap:6px 14px;margin:4px 0 0;padding:0;list-style:none;font-size:14.5px;font-weight:600}
+.garantias li{display:flex;align-items:center;gap:6px}
+.garantias li::before,.checks li::before{content:"";width:16px;height:16px;flex:none;background:var(--zap);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E") center/contain no-repeat}
+.prova-social{font-size:15px;color:var(--grafite);margin:14px 0 0}
+.prova-social b{color:var(--tinta)}
+.exemplo{font-size:14px;color:var(--grafite);margin:8px 0 0}
+.exemplo .link{padding:10px 0;display:inline-block}
+/* PRIMEIRA DOBRA NO CELULAR BAIXO (24/10/2026, rodada 2). Do clique do Instagram, 33,8% tocam no CNPJ; do Facebook, 46,9%
+   (16–22/10, N = 7.792 × 3.229, p < 0,001). Depois do relatório os dois apertam "Ligar o radar" igual (14,7% × 14,8%): a
+   perda é na 1ª tela, e a barra do app tira ~100–150 px de altura. Em 360 px de largura o botão do CNPJ terminava em ~630 px
+   (~680 com a faixa de cookies, que no celular entra no fluxo, em cima). Só layout, mesmas palavras e a mesma ordem no HTML:
+   a linha das abertas desce pra depois das garantias, título e subtítulo encolhem, o topo aperta.
+   Conta em 360 × 600 úteis (valem as duas regras; texto em 320 px): cookies 50 + topo 8+28 + 4 + título 4 linhas × 29,6
+   (30,2 px × .98) + subtítulo 4 × 23,2 + 8 + 12 + rótulo 23,3 + 10 + campo 62 + 10 + botão 56,4 = ~483 px (~536 com 5
+   linhas no título e no subtítulo: cabe até no iPhone SE no app do Instagram, ~550). Só a 1ª regra, de 641 a 760 px: ~530
+   (~592 com 5 linhas). Com o teclado aberto no app a página encolhe e a regra apertada passa a valer; o Chrome ancora a
+   rolagem e o campo fica no lugar. */
+@media (max-width:600px) and (max-height:760px){
+  .topo{padding:10px 0 2px}
+  .abertura{padding-top:8px}
+  .abertura .wrap>div{display:flex;flex-direction:column}
+  .abertura .vivo{order:1;align-self:flex-start;margin:14px 0 0}
+  .abertura .prova-social,.abertura .exemplo{order:2}
+  h1{font-size:clamp(28px,7.6vw,33px)}
+  .sub{font-size:17px;margin:10px 0 14px}
+}
+@media (max-width:600px) and (max-height:640px){
+  .topo{padding:8px 0 0}
+  .abertura{padding-top:4px}
+  h1{font-size:clamp(26px,7.2vw,29px)}
+  .sub{font-size:16px;line-height:1.45;margin:8px 0 12px}
+}
+
+/* ---------- o mural: a assinatura da página ---------- */
+.mural{display:grid;gap:12px;align-content:start;min-width:0}
+/* 03/10/2026: sem isto o card estica até caber o nome da cidade (o protocolo é nowrap) e no celular o mural sai cortado à direita. */
+.mural>*{min-width:0}
+.mural-cab{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.mural-cab .rotulo{white-space:nowrap}
+.mural-cab h2{font:700 17px/1.2 var(--corpo)}
+.aviso{position:relative;background:var(--papel-aviso);border:1px solid var(--linha);border-left:4px solid var(--tinta);border-radius:6px;padding:14px 16px 14px 16px;box-shadow:0 1px 0 rgba(14,27,46,.04),0 10px 24px -18px rgba(14,27,46,.35)}
+.aviso .protocolo{display:block;font:600 11.5px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--grafite);padding-right:128px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.aviso .orgao{font-weight:700;font-size:15.5px;line-height:1.3;margin:14px 0 4px}
+.aviso .objeto{font-size:14.5px;color:var(--grafite);line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.carimbo{position:absolute;top:10px;right:10px;font:800 11.5px/1 var(--display);font-stretch:85%;letter-spacing:.1em;text-transform:uppercase;color:var(--carimbo);border:2.5px double var(--carimbo);border-radius:4px;padding:5px 7px;transform:rotate(-5deg);background:rgba(255,255,255,.7);white-space:nowrap}
+.carimbo.frio{color:var(--suave);border-color:var(--suave)}
+.carimbo.verde{color:var(--zap);border-color:var(--zap)}
+.aviso:nth-child(odd) .carimbo{transform:rotate(4deg)}
+.mural .entrega{display:flex;gap:10px;align-items:flex-start;background:var(--zap);color:#fff;border-radius:12px;padding:14px 16px;font-size:15px;line-height:1.45}
+.mural .entrega svg{flex:none;width:22px;height:22px;margin-top:1px}
+.mural .fonte{font:500 12px/1.4 var(--mono);color:var(--grafite)}
+.aviso.esqueleto{min-height:104px;background:linear-gradient(90deg,#F4F5F7 25%,#ECEEF2 50%,#F4F5F7 75%);background-size:200% 100%;animation:brilho 1.4s infinite}
+@keyframes brilho{to{background-position:-200% 0}}
+.aviso.chega{animation:chega .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes chega{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* ---------- relatório (resultado da consulta) ---------- */
+.doc{background:var(--papel);border:1px solid var(--linha);border-top:6px solid var(--tinta);border-radius:8px;padding:20px 18px 18px;position:relative;display:none;scroll-margin-top:12px}
+.doc.on{display:block;animation:chega .45s cubic-bezier(.2,.8,.2,1)}
+.doc-cab{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font:600 11.5px/1.4 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--suave);border-bottom:1px dashed var(--linha);padding-bottom:10px;margin-bottom:14px}
+.doc .carimbo{position:static;display:inline-block;margin:0 0 10px;font-size:12px}
+.doc h2{font-family:var(--display);font-weight:800;font-stretch:85%;font-size:clamp(24px,6.4vw,32px);line-height:1.08;letter-spacing:-.01em;margin:0 0 6px}
+.doc .empresa{font-size:14.5px;color:var(--grafite);margin:0 0 12px}
+.linha-doc{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:12px 0;border-top:1px solid var(--linha)}
+.linha-doc .rot{color:var(--grafite);font-size:14.5px}
+.linha-doc .val{font:600 21px/1.1 var(--mono);white-space:nowrap}
+.val.perda{color:var(--carimbo)} .val.ganho{color:var(--zap)}
+.itens{margin:0;padding:0;list-style:none;font-size:14.5px}
+.itens li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px dotted var(--linha)}
+.itens li span:last-child{white-space:nowrap;font-family:var(--mono);color:var(--carimbo)}
+.itens li.mais{color:var(--grafite);font-style:italic}
+.agora{margin:12px 0 0;border-radius:10px;background:var(--zap-claro);color:var(--zap);padding:12px 14px;font-size:15.5px;line-height:1.4}
+.agora b{font-weight:700}
+.doc .itens{margin-top:18px}
+.futuro{margin:14px 0 0;border-radius:10px;background:var(--neblina);padding:14px 16px}
+.futuro h3{font:700 15px/1.3 var(--corpo);color:var(--zap);margin:0 0 8px}
+.futuro ul{margin:0;padding-left:18px;font-size:15px;display:grid;gap:5px}
+.pedido{margin:16px 0 0;display:grid;gap:10px}
+.pedido .passos-mini{font:600 12px/1.4 var(--mono);color:var(--suave);letter-spacing:.02em}
+.pedido .passos-mini b{color:var(--tinta)}
+.pedido label.campo{font-weight:600;font-size:15px}
+.pedido input[type=tel],.pedido input[type=email]{width:100%;font:500 20px/1 var(--mono);padding:16px;border:2px solid var(--tinta);border-radius:10px;background:var(--papel);min-width:0}
+.optin{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--grafite);line-height:1.4;cursor:pointer}
+.optin input{margin-top:3px;flex:none;width:18px;height:18px}
+.pagantes-preco{margin:14px 0 10px;font-size:15px;color:var(--zap)}
+.inclui-t{font:700 15px/1.3 var(--corpo);margin:18px 0 8px}
+.quem .lead{max-width:62ch}
+.antes-depois{display:grid;gap:8px;margin-top:16px;max-width:62ch}
+.antes-depois p{margin:0;padding:12px 14px;border-radius:10px;background:var(--papel)}
+.antes-depois p:last-child{background:var(--zap-claro)}
+.garantia-lead{font-size:14px;font-weight:600;color:var(--zap);line-height:1.4;margin:0}
+.pedido .btn{width:100%}
+.miudo{font-size:13.5px;color:var(--grafite)}
+.ok{color:var(--zap);font-weight:700;font-size:17px}
+.planos{display:grid;gap:10px}
+.plano{display:block;width:100%;text-align:left;background:var(--papel);border:1.5px solid var(--linha);border-radius:12px;padding:16px;cursor:pointer;font:inherit;color:inherit;position:relative}
+.plano:hover{border-color:var(--laranja)}
+.plano .selo{display:inline-block;background:var(--cta);color:#fff;font:700 11px/1 var(--corpo);letter-spacing:.06em;text-transform:uppercase;padding:5px 9px;border-radius:99px;margin:0 0 8px}
+.plano .valor{display:block;font:800 26px/1.1 var(--display);font-stretch:88%}
+.plano .desc{display:block;margin-top:6px;font-size:14px;color:var(--grafite);line-height:1.4}
+.plano.destaque{border:2px solid var(--laranja);background:#FFF6F1}
+.acesso-tela{margin-top:12px;padding:12px 14px;border:1.5px dashed var(--linha);border-radius:10px;font-size:14px;line-height:1.45;overflow-wrap:anywhere}
+
+/* barra fixa no celular: repete o botão do pedido até ele aparecer na tela */
+.barra-cta{display:none}
+@media (max-width:720px){
+  .barra-cta{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:var(--papel);border-top:1px solid var(--linha);box-shadow:0 -6px 24px rgba(14,27,46,.14);transform:translateY(110%);transition:transform .2s ease}
+  .barra-cta.on{transform:none}
+  .barra-cta .btn{width:100%}
+}
+
+/* ---------- seções ---------- */
+section.bloco{padding:56px 0}
+section.bloco.branco{background:var(--papel);border-block:1px solid var(--linha)}
+h2.sec{font-family:var(--display);font-weight:800;font-stretch:84%;font-size:clamp(30px,7.6vw,48px);line-height:1.02;letter-spacing:-.015em;max-width:20ch;margin:0 0 14px}
+.lead{font-size:18px;color:var(--grafite);max-width:52ch;margin:0 0 28px}
+
+/* PNCP x WhatsApp: a diferença em dois números */
+.comparar{display:grid;gap:12px;max-width:900px}
+.lado{border-radius:12px;padding:22px}
+.lado .onde{font:600 12.5px/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.lado strong{display:block;font:800 clamp(52px,15vw,84px)/1 var(--display);font-stretch:80%;letter-spacing:-.02em;margin:8px 0 6px;font-variant-numeric:tabular-nums}
+.lado p{font-size:15.5px;max-width:34ch}
+.lado.pncp{background:var(--neblina);color:var(--grafite)}
+.lado.pncp strong{color:#7C8697}
+/* `whats`, não `zap` (07/10/2026): `.zap` é a grade de 2 colunas da seção do WhatsApp, e no computador ela empurrava o "~30" pra coluna da direita. */
+.lado.whats{background:var(--zap);color:#fff}
+.lado.whats p{color:#D5EBDF}
+
+/* como funciona: uma sequência de verdade, então numerada */
+.passos{list-style:none;margin:0;padding:0;display:grid;gap:14px;counter-reset:p}
+.passos li{counter-increment:p;background:var(--papel);border:1px solid var(--linha);border-radius:12px;padding:20px 20px 20px 70px;position:relative}
+.passos li::before{content:counter(p);position:absolute;left:20px;top:18px;width:34px;height:34px;border-radius:50%;background:var(--tinta);color:#fff;display:grid;place-items:center;font:800 17px/1 var(--display)}
+.passos h3{font:700 19px/1.25 var(--corpo);margin:0 0 4px}
+.passos p{color:var(--grafite);font-size:15.5px}
+
+/* oferta */
+.oferta{display:grid;gap:22px;align-items:start}
+.conta{margin:0;max-width:420px;font-size:15.5px}
+.conta div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:11px 0;border-bottom:1px dashed var(--linha)}
+.conta dt{color:var(--grafite)}
+.conta dd{margin:0;font:600 19px/1 var(--mono);white-space:nowrap}
+.conta .total{border-bottom:0;border-top:3px double var(--tinta);padding-top:14px}
+.conta .total dt{color:var(--tinta);font-weight:700}
+.conta .total dd{color:var(--zap);font-size:30px}
+.caixa-preco{background:var(--papel);border:2px solid var(--tinta);border-radius:14px;padding:22px 20px}
+.toggle{display:inline-flex;background:var(--neblina);border-radius:999px;padding:4px;margin:0 0 16px}
+.toggle button{font:600 14px var(--corpo);min-height:44px;padding:9px 18px;border:0;border-radius:999px;background:transparent;color:var(--grafite);cursor:pointer}
+.toggle button.on{background:var(--tinta);color:#fff}
+.toggle .tag{margin-left:6px;font:700 11px var(--corpo);color:var(--zap);background:rgba(11,107,69,.14);padding:2px 7px;border-radius:999px}
+.toggle button.on .tag{color:#fff;background:rgba(255,255,255,.22)}
+.preco-valor{font:800 56px/1 var(--display);font-stretch:85%;letter-spacing:-.02em}
+.preco-valor small{font:500 17px var(--corpo);color:var(--grafite);letter-spacing:0}
+.inclui{list-style:none;margin:16px 0 18px;padding:0}
+.inclui li{padding:9px 0 9px 28px;position:relative;border-top:1px solid var(--linha);font-size:15.5px;color:var(--grafite)}
+.inclui li b{color:var(--tinta)}
+.inclui li::before{content:"";position:absolute;left:0;top:13px;width:17px;height:17px;background:var(--zap);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E") center/contain no-repeat}
+.caixa-preco .btn{width:100%}
+.selo-garantia{display:flex;gap:12px;align-items:center;margin:14px 0 0;padding:12px 14px;border-radius:10px;background:var(--neblina);font-size:14.5px;line-height:1.4}
+.selo-garantia svg{flex:none;width:30px;height:30px;stroke:var(--tinta);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* perguntas */
+.faq{max-width:760px}
+.faq details{background:var(--papel);border:1px solid var(--linha);border-radius:10px;padding:0 18px;margin:0 0 10px}
+.faq details p{padding-bottom:16px}
+.faq details[open]{border-color:var(--tinta)}
+.faq summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:48px;padding:12px 0}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:700 22px/1 var(--mono);color:var(--suave)}
+.faq details[open] summary::after{content:"−"}
+.faq p{margin:10px 0 0;color:var(--grafite);font-size:16px}
+
+/* fecho */
+.fecho{background:var(--tinta);color:#fff;border-radius:16px;padding:36px 22px;display:grid;gap:14px;justify-items:start}
+.fecho h2{font-family:var(--display);font-weight:800;font-stretch:84%;font-size:clamp(28px,7vw,44px);line-height:1.04;max-width:20ch}
+.fecho p{color:#C4CCD8;max-width:46ch}
+.fecho .btn{background:var(--cta)}
+.fecho .btn:hover{background:var(--cta-hover)}
+footer{padding:36px 0 90px;color:var(--grafite);font-size:14px}
+footer ul{list-style:none;margin:0 0 16px;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px}
+footer a{text-decoration:none;border-bottom:1px solid var(--linha);display:inline-block;padding:10px 0}
+
+@media (min-width:900px){
+  .topo{padding:22px 0 6px}
+  .abertura{padding:26px 0 72px}
+  .abertura .wrap{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:start}
+  .abertura .doc{grid-column:1/-1}
+  form.cnpj{max-width:520px}
+  .doc{padding:28px 30px 26px;max-width:780px}
+  .doc .carimbo{position:absolute;top:58px;right:28px}
+  .doc h2{padding-right:190px}
+  section.bloco{padding:84px 0}
+  .comparar{grid-template-columns:1fr 1fr}
+  .passos{grid-template-columns:repeat(3,1fr)}
+  .oferta{grid-template-columns:1fr 1fr;gap:48px}
+  .fecho{padding:56px;justify-items:center;text-align:center}
+  .fecho h2,.fecho p{margin-inline:auto}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+/* ---------- v6 (04/10/2026) ---------- */
+.prova-vivo{display:flex;gap:8px;align-items:baseline}
+.prova-vivo i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--zap);transform:translateY(-1px)}
+.aberta{margin:12px 0 0;border:2px solid var(--zap);border-radius:12px;background:var(--papel);padding:14px 14px 12px;display:grid;gap:6px}
+.aberta-cab{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;font:600 12px/1.3 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--zap)}
+.aberta-cab .fecha{background:var(--carimbo);color:#fff;border-radius:999px;padding:4px 9px;letter-spacing:.02em;text-transform:none;font-size:12.5px}
+.aberta .orgao{margin:0;font-weight:700;font-size:15.5px;line-height:1.35}
+.aberta .objeto{margin:0;font-size:15px;line-height:1.45;color:var(--grafite)}
+.aberta .batem{margin:0;font-size:14px;line-height:1.4}
+.aberta-pe{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline;border-top:1px dashed var(--linha);padding-top:8px;margin-top:2px}
+.aberta-pe b{font:600 17px/1.2 var(--mono)}
+.aberta-pe a{color:var(--zap);font-weight:600;font-size:14.5px}
+.travadas{margin:10px 0 0;border-radius:12px;background:var(--neblina);padding:12px 14px;display:grid;gap:8px}
+.travadas .borrada{height:14px;border-radius:6px;background:linear-gradient(90deg,var(--linha),#e9edf2);filter:blur(1.5px)}
+.travadas .borrada:nth-child(2){width:72%}
+.travadas p{margin:0;font-size:15px;line-height:1.4}
+/* Relatório B (01/11/2026): até 3 abertas em cartão, o objeto em 3 linhas; nada estoura a largura no celular. */
+.aberta.b{overflow-wrap:anywhere}
+.aberta.b .objeto{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.doc .passado{margin:12px 0 0;font-size:14.5px;line-height:1.4;color:var(--grafite)}
+.escolha{border:0;padding:0;margin:0;display:grid;gap:8px;min-width:0}
+.escolha legend{font-weight:600;font-size:15px;padding:0;margin-bottom:8px}
+.opcao{display:grid;gap:2px;border:1.5px solid var(--linha);border-radius:10px;padding:12px 14px 12px 42px;position:relative;cursor:pointer;background:var(--papel)}
+.opcao.on{border:2px solid var(--laranja);background:#FFF6F1}
+.opcao input{position:absolute;left:14px;top:15px;width:18px;height:18px;margin:0;accent-color:var(--cta)}
+.op-linha{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:16.5px}
+.op-linha .selo{background:var(--cta);color:#fff;font:700 10.5px/1 var(--corpo);letter-spacing:.06em;text-transform:uppercase;padding:4px 8px;border-radius:99px}
+.op-desc{font-size:14px;color:var(--grafite);line-height:1.4}
+.prazo-vivo{margin:0;font:600 14px/1.4 var(--mono);color:var(--carimbo);text-align:center}
+.zap{display:grid;gap:14px;grid-template-columns:minmax(0,1fr);max-width:720px}
+@media (min-width:760px){.zap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.bolha{background:#E7FFDB;border-radius:4px 14px 14px 14px;padding:12px 14px;font-size:15px;line-height:1.45;box-shadow:0 1px 1px rgba(0,0,0,.08);align-self:start}
+.bolha .rodape{display:block;margin-top:6px;font-size:12px;color:var(--suave)}
+.bolha .botao-zap{display:block;margin:10px -14px -12px;border-top:1px solid rgba(0,0,0,.08);padding:10px;text-align:center;color:#027EB5;font-weight:600}
+.zap .cartao-app{background:var(--papel);border:1px solid var(--linha);border-radius:12px;padding:14px;display:grid;gap:6px;align-self:start}
+.cartao-app .orgao{margin:0;font-weight:700;font-size:15px}
+.cartao-app .objeto{margin:0;font-size:14.5px;color:var(--grafite)}
+.sub-sec{font:700 18px/1.25 var(--corpo);margin:26px 0 0}
+.depos{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:12px}
+.depo{margin:0;padding:16px;border-radius:12px;background:var(--papel);display:grid;gap:10px;align-content:start}
+.depo blockquote{margin:0;font-size:16px;line-height:1.5}
+.depo figcaption{font-size:13.5px;color:var(--grafite)}
+.depo-o{margin:0;font-size:17px;font-weight:700;line-height:1.3}
+.depo-org{margin:0;font-size:14.5px;color:var(--grafite)}
+.depo-org b{color:inherit;font-weight:700}
+.quem-cab{display:flex;gap:14px;align-items:center;margin-bottom:14px}
+.cartao-app .fecha{justify-self:start;background:var(--carimbo);color:#fff;border-radius:999px;padding:3px 9px;font:600 12px/1.3 var(--mono)}
+.quem-cab img{width:64px;height:64px;border-radius:50%;flex:none;object-fit:cover}
+.quem-cab .sec{margin:0}
+/* ---------- /radar (01/11/2026): os blocos no molde do Robô Jurídico, com as cores da v6 ---------- */
+/* O AVISO em caixa vermelha, como lá; vem depois do botão, pra não empurrar o CNPJ pra baixo. */
+/* A ilustração do topo (o "você pede → folha" de lá): um aviso no WhatsApp. No celular vem depois do preço. */
+.ilustra{margin:0;display:grid;gap:8px;align-self:center;max-width:420px;min-width:0}
+.ilustra-tela{background:#EFE7DD;border:1px solid var(--linha);border-radius:16px;overflow:hidden;box-shadow:0 18px 40px -24px rgba(14,27,46,.45)}
+.ilustra-cab{display:flex;align-items:center;gap:10px;background:var(--zap);color:#fff;font-weight:700;font-size:15px;padding:10px 14px}
+.ilustra-cab img{width:30px;height:30px;border-radius:50%;background:#fff}
+.ilustra .bolha{margin:16px 36px 18px 12px}
+.ilustra figcaption{text-align:right}
+.ilustra .bolha.extra{display:none}
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:12px;max-width:900px}
+.checks li{display:flex;gap:10px;align-items:flex-start;font-size:17px;line-height:1.45}
+.checks li::before{width:20px;height:20px;margin-top:2px}
+.checks b{color:var(--cta)}
+.prova{display:flex;align-items:baseline;gap:6px 14px;flex-wrap:wrap;max-width:900px;margin:28px 0 0;padding-top:24px;border-top:1px solid var(--linha)}
+.prova strong{font:800 clamp(52px,14vw,80px)/1 var(--display);font-stretch:80%;color:var(--cta);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.prova span{font:700 19px/1.3 var(--corpo)}
+.passos-cta{margin:22px 0 0}
+.bonus{list-style:none;margin:0;padding:0;display:grid;gap:14px;max-width:900px}
+.bonus li{display:grid;gap:6px;background:var(--papel);border:1px solid var(--linha);border-top:4px solid var(--cta);border-radius:12px;padding:18px;font-size:16px;line-height:1.45;color:var(--grafite)}
+.bonus li b{color:var(--tinta)}
+.bonus .rot-bonus{font:800 13px/1 var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--cta)}
+.urgencia{margin:24px 0 0;font:700 17px/1.4 var(--corpo);color:var(--carimbo);text-align:center}
+.chega{list-style:none;margin:0;padding:0;display:grid;gap:10px;max-width:900px}
+.chega li{display:flex;gap:12px;align-items:flex-start;background:var(--papel);border:1px solid var(--linha);border-radius:12px;padding:16px;font-size:16.5px;line-height:1.4;font-weight:600}
+.chega li::before{content:"✕";flex:none;width:26px;height:26px;border-radius:50%;background:var(--carimbo);color:#fff;display:grid;place-items:center;font:800 13px/1 var(--corpo);margin-top:-1px}
+/* O selo dos 7 dias: o mesmo carimbo de borda dupla do relatório, em verde e redondo. */
+.garantia7{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;max-width:720px;background:var(--papel);border:1px solid var(--linha);border-radius:14px;padding:20px}
+.selo7{width:104px;height:104px;border-radius:50%;border:4px double var(--zap);color:var(--zap);display:grid;place-content:center;text-align:center;transform:rotate(-6deg);margin:0}
+.selo7 .n{display:block;font:800 52px/.9 var(--display);font-stretch:80%}
+.selo7 .t{display:block;font:700 10.5px/1.15 var(--corpo);letter-spacing:.06em;text-transform:uppercase;max-width:9ch;margin:2px auto 0}
+.garantia7 p{font-size:16px;line-height:1.45}
+.garantia7 .trava{grid-column:1/-1;border-top:1px dashed var(--linha);padding-top:14px;font-weight:700;color:var(--tinta)}
+.quem .cred{max-width:62ch;margin:-14px 0 0;font-size:15px;color:var(--grafite)}
+
+@media (min-width:760px){.bonus{grid-template-columns:1fr 1fr}}
+@media (min-width:900px){
+  .checks.duas{grid-template-columns:1fr 1fr;gap:14px 34px}
+  .chega{grid-template-columns:1fr 1fr}
+  .garantia7{padding:26px 28px;gap:26px}
+  .selo7{width:124px;height:124px}
+  .selo7 .n{font-size:64px}
+}
+/* PRIMEIRA DOBRA NO MOLDE DO PRINT DO THALLIS (09/11/2026, "no PC tem que ficar mais ou menos assim"; a versão centralizada em
+   Poppins ficou "horrível"): título em Inter 700 com o trecho de destaque em laranja na mesma linha, botão com sombra, prova
+   social num selo, e no PC uma coluna só de 780 px com o logo alinhado nela. */
+form.cnpj .btn{box-shadow:0 10px 24px -10px rgba(194,65,12,.6)}
+.abertura .prova-social{margin:22px 0 0;padding:13px 20px;border:1px solid var(--linha);border-radius:18px;background:var(--papel);text-wrap:pretty}
+.abertura .prova-social::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--zap);margin:0 10px 2px 0;vertical-align:middle}
+.sub{text-wrap:pretty}
+@media (min-width:900px){
+  .abertura .wrap{grid-template-columns:minmax(0,1fr) 340px;gap:72px;align-items:center}
+  /* 10/11 (Thallis: "no PC essa imagem tinha que ser maior, um mockup do celular inteiro"): a conversa vira um celular. */
+  .abertura .ilustra{max-width:none;justify-self:end}
+  .ilustra-tela{position:relative;width:340px;height:640px;display:flex;flex-direction:column;border:12px solid #10151C;border-radius:48px;box-shadow:0 40px 80px -30px rgba(14,27,46,.55)}
+  .ilustra-tela::before{content:"";position:absolute;top:8px;left:50%;width:92px;height:24px;margin-left:-46px;background:#10151C;border-radius:20px}
+  .ilustra-cab{padding:42px 16px 12px}
+  .ilustra .bolha{margin:14px 40px 0 12px}
+  .ilustra .bolha.extra{display:block}
+  .ilustra-tela::after{content:"Mensagem";margin:auto 10px 12px;padding:11px 16px;border-radius:24px;background:#fff;color:var(--suave);font-size:15px}
+  .ilustra figcaption{text-align:center}
+  form.cnpj{max-width:none}
+  h1{text-wrap:pretty}
+  .sub{font-size:20px}
+}
+</style>
+<style>
+:root{--tinta:#0C264E; --neblina:#F3F5F9; --papel:#FFFFFF; --linha:#D7DEE8; --grafite:#47566E;
+  --laranja:#F56012; --cta:#BF4107; --cta-hover:#DB4F08; --verde:#0B6B45; --verde-claro:#E3F2EA; --carimbo:#B42318; --nevoa-escura:#B7C5DB;
+  --display:Archivo,"Arial Narrow",Arial,sans-serif; --corpo:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --t1:clamp(2.15rem,1.55rem + 2.7vw,3.5rem); --t2:clamp(1.7rem,1.35rem + 1.5vw,2.5rem); --t3:1.25rem;
+  --e1:8px; --e2:16px; --e3:24px; --e4:40px; --e5:72px;
+  --r-papel:4px; --r-toque:10px;}
+.nv *{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 1rem/1.55 var(--corpo);color:var(--tinta);background:var(--neblina);overflow-wrap:break-word}
+.nv h1,.nv h2,.nv h3{font-family:var(--display);font-weight:760;font-stretch:88%;letter-spacing:-.018em;text-wrap:balance}
+.nv h1{font-size:var(--t1);line-height:1.04}
+.nv h2{font-size:var(--t2);line-height:1.1}
+.nv h3{font-size:var(--t3);line-height:1.25;font-stretch:94%}
+.nv p{text-wrap:pretty}
+.nv a{color:var(--cta)}
+.nv ::selection{background:var(--laranja);color:#fff}
+.nv input{caret-color:var(--laranja)}
+.nv button,.nv input,.nv select{font:inherit;color:inherit}
+.nv button{cursor:pointer}
+.nv button,.nv a,.nv summary,.nv input{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.nv :focus-visible{outline:3px solid #2563EB;outline-offset:3px;border-radius:4px}
+.nv ul{list-style:none;padding:0}
+.nv .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:56px;padding:12px 16px;border:0;border-radius:var(--r-toque);background:var(--laranja);color:#fff;font-weight:700;font-size:1.125rem;text-decoration:none;text-align:center;transition:background .15s,transform .1s}
+.nv .btn:active{transform:scale(.985)}
+@media(hover:hover){
+.nv .btn:hover{background:var(--cta-hover)}
+}
+.nv .link{background:none;border:0;padding:8px 0;min-height:44px;color:var(--cta);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.nv .campo{display:block;font-weight:650;margin-bottom:var(--e1)}
+.nv .campo span{font-weight:400;color:var(--grafite)}
+.nv .entrada{width:100%;min-height:56px;padding:0 16px;border:2px solid var(--tinta);border-radius:var(--r-toque);background:#fff;font-size:1.25rem;font-variant-numeric:tabular-nums}
+.nv .entrada::placeholder{color:#6B7686}
+.nv .erro{color:var(--carimbo);font-weight:600;font-size:.875rem;min-height:1.5em;margin-top:4px}
+.nv .lista li{position:relative;text-wrap:balance;padding:8px 0 8px 32px}
+.nv .lista li::before{content:"";position:absolute;left:3px;top:13px;width:14px;height:8px;border:solid var(--verde);border-width:0 0 3px 3px;transform:rotate(-45deg)}
+.nv .lista b{font-weight:700}
+.nv details{border-bottom:1px solid var(--linha)}
+.nv summary{min-height:56px;padding:16px 32px 16px 0;font-weight:650;cursor:pointer;position:relative;list-style:none}
+.nv summary::-webkit-details-marker{display:none}
+.nv summary::after{content:"";position:absolute;right:8px;top:23px;width:9px;height:9px;border:solid var(--tinta);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.nv details[open] summary::after{transform:rotate(225deg);top:27px}
+.nv details p{padding-bottom:16px;color:var(--grafite)}
+.nv .nota{font-size:.875rem;color:var(--grafite);margin-top:12px}
+.nv .selo{position:absolute;top:-16px;left:24px;padding:4px 12px;border-radius:8px;background:var(--laranja);color:var(--tinta);font-weight:700;line-height:1.5}
+@media(max-width:640px){
+@keyframes nv-sobe{from{transform:translateY(40px);opacity:0}}
+}
+@media (prefers-reduced-motion:reduce){
+.nv *{animation:none!important;transition:none!important}
+html{scroll-behavior:auto}
+}
+body{background:#fff;overflow-x:clip}
+:root{--sai:cubic-bezier(.16,1,.3,1);--gelo:#EFF2F8;--raio:24px}
+.nv video{display:block;width:100%;height:100%;object-fit:cover}
+.nv h2{font-size:clamp(2.1rem,1.5rem + 2.6vw,3.5rem);line-height:1.04;font-weight:720;font-stretch:96%;letter-spacing:-.03em;max-width:18ch}
+.nv .larga{width:min(1240px,100% - clamp(40px,9vw,140px));margin-inline:auto}
+.nv section.parte{padding:clamp(72px,9vw,128px) 0 0}
+html{scroll-padding-top:84px}
+.nv .menu{position:sticky;top:0;z-index:6;background:#fff;box-shadow:0 1px 0 var(--linha)}
+.nv .menu .larga{display:flex;align-items:center;justify-content:space-between;gap:24px;height:72px}
+.nv .marca,.nv .marca img{display:block}
+.nv .marca img{height:27px;width:auto}
+.nv .menu nav{display:none;align-items:center;gap:clamp(16px,2.1vw,32px)}
+.nv .menu nav a:not(.btn){display:inline-flex;align-items:center;min-height:44px;color:#33435E;font-weight:550;font-size:1rem;text-decoration:none;white-space:nowrap}
+.nv .menu nav .btn{width:auto;min-height:44px;padding:8px 16px;border-radius:12px;white-space:nowrap}
+.nv .gaveta{border:0}
+.nv .gaveta summary{min-height:48px;width:48px;margin-right:-12px;padding:0;display:grid;place-items:center}
+.nv .gaveta summary::after{content:none}
+.nv .gaveta i,.nv .gaveta i::before,.nv .gaveta i::after{display:block;width:24px;height:2.5px;border-radius:2px;background:var(--tinta);transition:transform .25s,background .2s}
+.nv .gaveta i{position:relative}
+.nv .gaveta i::before,.nv .gaveta i::after{content:"";position:absolute;left:0;top:-8px}
+.nv .gaveta i::after{top:8px}
+.nv .gaveta[open] i{background:#0000}
+.nv .gaveta[open] i::before{transform:translateY(8px) rotate(45deg)}
+.nv .gaveta[open] i::after{transform:translateY(-8px) rotate(-45deg)}
+.nv .gaveta div{position:absolute;inset:100% 0 auto;background:#fff;padding:4px 20px 18px;box-shadow:0 24px 30px -18px #0C264E59}
+.nv .gaveta div a{display:flex;align-items:center;min-height:56px;border-bottom:1px solid var(--linha);color:var(--tinta);font-weight:650;font-size:1.125rem;text-decoration:none}
+.nv .gaveta div a:last-child{border:0}
+@media(hover:hover){
+.nv .menu a:not(.btn):hover{color:var(--cta)}
+}
+@media(min-width:1120px){
+.nv .menu nav{display:flex}
+.nv .gaveta{display:none}
+}
+.nv .cine{background:var(--tinta);color:#fff;position:relative;overflow:hidden}
+.nv .heroi{position:relative;z-index:1}
+.nv .heroi h1{font-size:clamp(2.3rem,1.7rem + 2.5vw,3.75rem);line-height:1.02;font-weight:740;font-stretch:96%;letter-spacing:-.032em}
+.nv .heroi h1 em{display:block;font-style:normal;color:#FF7A33;font-size:.66em;line-height:1.14;letter-spacing:-.022em;margin-top:12px}
+.nv .heroi .subt{font-size:1.125rem;margin:16px 0 24px;color:#D5DEED;max-width:44ch}
+.nv .heroi .entrada{border-color:#fff;color:var(--tinta)}
+.nv .heroi .erro{color:#FFC2A3}
+.nv .heroi .btn{margin-top:8px}
+.nv .heroi .nota{color:#B7C5DB}
+.nv .heroi .nota b{color:#fff}
+.nv .cena{position:relative;overflow:hidden}
+.nv .palco{position:relative;height:500px;margin:24px -20px 0}
+.nv .palco .cena{position:absolute;inset:0;-webkit-mask:linear-gradient(#0000,#000 22%);mask:linear-gradient(#0000,#000 22%)}
+.nv .palco video{width:160%;max-width:none;margin-left:-60%;object-position:50% 34%}
+.nv .fone{position:absolute;right:20px;bottom:-26px;width:208px;height:420px;padding:7px;border-radius:34px;background:#060F20;box-shadow:0 30px 60px -18px rgba(3,10,24,.8);display:flex;animation:nv-sobe .9s .15s var(--sai) both}
+@keyframes nv-sobe{from{transform:translateY(120px);opacity:0}}
+.nv .fone.treme{animation:nv-treme .42s linear}
+@keyframes nv-treme{20%{transform:translateX(-3px) rotate(-1deg)}40%{transform:translateX(3px) rotate(1deg)}60%{transform:translateX(-2px) rotate(-.6deg)}80%{transform:translateX(2px)}}
+.nv .visor{flex:1;min-width:0;border-radius:27px;overflow:hidden;background:#EDE6DD;color:#14233C;display:flex;flex-direction:column}
+.nv .visor .visor-cab{background:#0B6B45;color:#fff;padding:28px 12px 10px;font-weight:700;font-size:.875rem;display:flex;align-items:center;gap:8px;position:relative}
+.nv .visor .visor-cab::before{content:"";position:absolute;top:8px;left:50%;width:58px;height:15px;margin-left:-29px;border-radius:9px;background:#060F20}
+.nv .visor .visor-cab img{width:26px;height:26px;border-radius:50%;background:#fff;padding:2px}
+.nv .papo{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;padding:10px 9px 34px;overflow:hidden}
+.nv .papo p{background:#fff;border-radius:3px 12px 12px;padding:9px 11px;font-size:.8125rem;line-height:1.38;text-wrap:wrap;box-shadow:0 1px 1px rgba(20,35,60,.12);animation:nv-chega .5s var(--sai);transform-origin:0 100%}
+.nv .papo b{display:block}
+.nv .papo strong{color:#0B6B45;font-size:1rem}
+.nv .papo .digita{align-self:flex-start;display:flex;gap:4px;padding:11px 13px}
+.nv .digita i{width:6px;height:6px;border-radius:50%;background:#7F8CA0;animation:nv-pula 1s infinite}
+.nv .digita i:nth-child(2){animation-delay:.15s}
+.nv .digita i:nth-child(3){animation-delay:.3s}
+@keyframes nv-chega{from{opacity:0;transform:translateY(18px) scale(.92)}}
+@keyframes nv-pula{30%{transform:translateY(-4px)}60%{transform:none}}
+.nv .passando{padding:40px 0 0;overflow:hidden}
+.nv .tres{display:grid;grid-template-columns:1fr 1fr;gap:24px 16px;margin-bottom:32px}
+.nv .tres li{font-size:1rem;line-height:1.35;color:var(--grafite);text-wrap:balance}
+.nv .tres li:first-child{grid-column:1/-1;font-size:1.125rem}
+.nv .tres b{display:block;margin-bottom:8px;font:740 clamp(1.5rem,7.4vw,2rem)/1 var(--display);font-stretch:96%;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--tinta);white-space:nowrap}
+.nv .tres li:first-child b{font-size:clamp(4rem,21vw,5.5rem);letter-spacing:-.045em}
+@media(min-width:760px){
+.nv .tres{grid-template-columns:1.5fr 1fr 1fr;gap:32px;align-items:baseline;margin-bottom:40px}
+.nv .tres li:first-child{grid-column:auto}
+.nv .tres b{font-size:2.5rem}
+.nv .tres li:first-child b{font-size:clamp(4rem,7.4vw,5.5rem)}
+}
+.nv .pausa{min-height:44px;padding:0;margin-top:8px;border:0;background:none;color:#B7C5DB;font-weight:600;font-size:.875rem;text-decoration:underline;text-underline-offset:4px}
+.nv .fita{display:flex;width:max-content;gap:12px;animation:nv-anda 110s linear infinite}
+.nv .fita article{width:272px;min-height:170px;background:var(--gelo);border-radius:12px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+.nv .fita h3{font-size:1.125rem;line-height:1.22;letter-spacing:-.01em}
+.nv .fita small{color:var(--grafite);font-size:.875rem;line-height:1.35;display:block;margin-top:2px}
+.nv .fita strong{font:720 1.5rem/1 var(--display);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+@keyframes nv-anda{to{transform:translateX(calc(-50% - 8px))}}
+@media(hover:hover){
+.nv .fita:hover{animation-play-state:paused}
+}
+.nv .atos{display:flex;flex-direction:column;gap:4px;height:660px;margin-top:32px;border-radius:var(--raio);overflow:hidden;background:var(--tinta)}
+.nv .ato{position:relative;flex:1 1 0;min-width:0;min-height:0;border:0;padding:0;overflow:hidden;text-align:left;color:#fff;background:var(--tinta);transition:flex-grow .9s var(--sai)}
+.nv .ato[aria-pressed=true]{flex-grow:4.2}
+.nv .ato video{position:absolute;inset:0;object-position:50% 28%;opacity:.5;transition:opacity .6s}
+.nv .ato[aria-pressed=true] video{opacity:1}
+.nv .ato::after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(#0C264E00,#081A37);opacity:0;transition:opacity .6s}
+.nv .ato[aria-pressed=true]::after{opacity:.94}
+.nv .ato span{position:absolute;z-index:1;left:22px;right:22px;bottom:20px;font:700 clamp(1.5rem,1.2rem + 1.3vw,2.375rem)/1.08 var(--display);letter-spacing:-.025em;max-width:15ch;opacity:0;transform:translateY(14px);transition:opacity .2s,transform .2s}
+.nv .ato[aria-pressed=true] span{opacity:1;transform:none;transition:opacity .5s .35s,transform .7s .35s var(--sai)}
+.nv .ato:focus-visible{outline-offset:-5px;outline-color:#fff}
+.nv .troca{display:grid;background:var(--gelo);border-radius:var(--raio);overflow:hidden}
+.nv .troca .cena{height:280px}
+.nv .troca video{object-position:50% 30%}
+.nv .troca>div:last-child{padding:32px 24px}
+.nv .troca ul{display:grid;gap:24px;margin-top:32px}
+.nv .troca s{display:inline;color:#5D6B82;font-size:1.125rem;text-decoration:none;background:linear-gradient(var(--laranja),var(--laranja)) 0 58%/0 2px no-repeat;transition:background-size .5s calc(var(--i)*.35s + .2s) var(--sai)}
+.nv .troca b{display:block;text-wrap:balance;margin-top:4px;font:700 clamp(1.375rem,1.2rem + .8vw,1.75rem)/1.15 var(--display);letter-spacing:-.02em;opacity:0;transform:translateY(8px);transition:opacity .4s calc(var(--i)*.35s + .5s),transform .5s calc(var(--i)*.35s + .5s) var(--sai)}
+.nv .viu s{background-size:100% 2px}
+.nv .viu b{opacity:1;transform:none}
+.nv .telas{display:grid;gap:16px;margin-top:32px}
+.nv .tela{border-radius:var(--raio);overflow:hidden;position:relative}
+.nv .tela h3{font-size:clamp(1.5rem,1.3rem + .9vw,2.125rem);line-height:1.1;letter-spacing:-.025em;font-stretch:96%;font-weight:700;max-width:16ch}
+.nv .filtro{background:var(--gelo);padding:24px 24px 32px;display:grid;gap:24px}
+.nv .funil b{display:block;font:740 clamp(4.6rem,3rem + 7.4vw,9.5rem)/.86 var(--display);font-stretch:90%;font-variant-numeric:tabular-nums;letter-spacing:-.04em}
+.nv .funil span{display:block;font-weight:650;font-size:1.125rem;margin-top:12px;color:var(--grafite)}
+.nv .funil.achou b{color:var(--laranja);animation:nv-estala .7s var(--sai)}
+@keyframes nv-estala{from{transform:scale(.7)}}
+.nv .funil b{transform-origin:0 100%}
+.nv .papeis{display:grid;grid-template-columns:repeat(18,1fr);gap:4px;margin-top:24px}
+.nv .papeis i{aspect-ratio:3/4;background:#C3CEE0;border-radius:2px;transition:transform .7s calc(var(--d)*1ms) cubic-bezier(.5,0,.8,.4),opacity .5s calc(var(--d)*1ms)}
+.nv .limpa .papeis i:not(.meu){transform:translateY(80px) rotate(var(--g));opacity:0}
+.nv .limpa .papeis .meu{background:var(--laranja);transform:scale(1.45);transition:transform .6s 1.4s var(--sai),background .3s 1.3s}
+.nv .edital{height:520px;color:#fff;background:var(--tinta)}
+.nv .edital video{position:absolute;inset:0;object-position:50% 30%}
+.nv .edital::after{content:"";position:absolute;inset:0;background:linear-gradient(#081A37E6,#081A3700 38%,#081A3700 55%,#081A37B3)}
+.nv .edital h3{position:absolute;z-index:2;left:24px;top:26px;right:24px}
+.nv .fala{position:absolute;z-index:2;max-width:82%;padding:12px 16px;font-size:1rem;line-height:1.38;border-radius:12px;color:var(--tinta);opacity:0}
+.nv .fala.eu{right:18px;bottom:122px;background:#D9F6C9;border-bottom-right-radius:4px}
+.nv .fala.ele{left:18px;bottom:20px;background:#fff;border-bottom-left-radius:4px}
+.nv .viu .fala{animation:nv-entra 7s infinite both}
+.nv .viu .fala.ele{animation-name:nv-responde}
+@keyframes nv-entra{0%,6%{opacity:0;transform:translateY(14px)}12%,92%{opacity:1;transform:none}to{opacity:0}}
+@keyframes nv-responde{0%,30%{opacity:0;transform:translateY(14px)}36%,92%{opacity:1;transform:none}to{opacity:0}}
+.nv .pronta{background:var(--tinta);color:#fff;padding:24px;height:520px}
+.nv .pronta p{margin-top:8px;color:#B7C5DB}
+.nv .folhas img{position:absolute;left:12%;top:152px;width:76%;height:auto;border-radius:2px;background:#fff;box-shadow:0 16px 40px -12px #03101FCC;opacity:0;transform:translateY(120px)}
+.nv .viu .folhas img{opacity:1;transition:opacity .3s,transform .8s var(--sai)}
+.nv .viu .folhas img:nth-child(1){transform:translate(-9%,24px) rotate(-7deg)}
+.nv .viu .folhas img:nth-child(2){transform:translate(9%,16px) rotate(6deg);transition-delay:.25s}
+.nv .viu .folhas img:nth-child(3){transform:rotate(-1deg);transition-delay:.55s}
+.nv .painel{background:var(--tinta);color:#fff;border-radius:var(--raio);overflow:hidden;position:relative;padding:32px 24px 0}
+.nv .duvida{display:grid;gap:8px;margin:24px 0 0;position:relative;z-index:1}
+.nv .duvida button{min-height:56px;padding:12px 16px;text-align:left;border:0;border-radius:12px;background:#1C3A6B;color:#fff;font-weight:650;font-size:1.125rem;transition:background .2s,color .2s}
+.nv .duvida button[aria-pressed=true]{background:#fff;color:var(--tinta)}
+@media(hover:hover){
+.nv .duvida button:not([aria-pressed=true]):hover{background:#284B82}
+}
+.nv .edy{height:520px;margin:0 -24px;position:relative}
+.nv .edy .cena{position:absolute;inset:0;-webkit-mask:linear-gradient(#0000,#000 24%);mask:linear-gradient(#0000,#000 24%)}
+.nv .edy video{object-position:50% 40%}
+.nv .edy p{position:absolute;left:20px;right:20px;bottom:22px;background:#fff;color:var(--tinta);border-radius:12px 12px 12px 4px;padding:16px 16px;font-weight:600;font-size:1rem;line-height:1.4}
+.nv .edy p.muda{animation:nv-chega .5s var(--sai)}
+.nv .pergs{display:grid;gap:24px}
+.nv .fim{margin-top:clamp(72px,9vw,128px)}
+.nv .fim .texto{position:relative;z-index:1;padding-top:64px}
+.nv .fim .btn{margin-top:24px;max-width:400px;min-height:64px}
+.nv .fim .cena{height:500px;margin:12px -20px 0;-webkit-mask:linear-gradient(#0000,#000 22%);mask:linear-gradient(#0000,#000 22%)}
+.nv .fim video{object-position:50% 45%}
+@media(min-width:760px){
+.nv .atos{flex-direction:row;height:600px}
+.nv .ato span{left:32px;bottom:30px}
+.nv .telas{grid-template-columns:1fr 1fr}
+.nv .filtro{grid-column:1/-1;grid-template:auto 1fr auto/.85fr 1fr;padding:40px 48px;gap:0 56px}
+.nv .funil{display:contents}
+.nv .funil b{align-self:end;margin-top:56px}
+.nv .filtro .papeis{grid-area:1/2/4/3;margin:0;align-self:center;grid-template-columns:repeat(12,1fr);gap:8px}
+.nv .edital,.nv .pronta{height:580px}
+.nv .edital h3{left:36px;top:34px}
+.nv .pronta{padding:32px}
+.nv .folhas img{left:17%;top:168px;width:66%}
+.nv .fala.eu{right:28px;bottom:132px}
+.nv .fala.ele{left:28px;bottom:28px;max-width:70%}
+}
+@media(min-width:920px){
+.nv .heroi{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);min-height:680px;align-items:center;padding:48px 0 56px}
+.nv .heroi form{max-width:500px}
+.nv .palco{position:static;height:auto;margin:0}
+.nv .palco .cena{inset:auto;position:absolute;top:0;bottom:0;left:56%;width:calc(44% + (100vw - 100%)/2);-webkit-mask:linear-gradient(90deg,#0000,#000 46%);mask:linear-gradient(90deg,#0000,#000 46%)}
+.nv .palco video{width:100%;margin-left:0;object-position:50% 38%}
+.nv .fone{right:auto;left:52.5%;bottom:-34px;width:262px;height:548px;border-radius:44px;padding:9px}
+.nv .visor{border-radius:35px}
+.nv .papo{padding:14px 12px 48px;gap:10px}
+.nv .papo p{font-size:.9375rem}
+.nv .troca{grid-template-columns:.85fr 1fr}
+.nv .troca .cena{height:auto;min-height:620px}
+.nv .troca>div:last-child{padding:64px;align-self:center}
+.nv .painel{padding:64px;min-height:620px;display:grid;grid-template-columns:1fr 1fr;align-items:center}
+.nv .duvida{max-width:420px}
+.nv .edy{position:absolute;inset:0 0 0 46%;height:auto;margin:0}
+.nv .edy .cena{-webkit-mask:linear-gradient(90deg,#0000,#000 40%);mask:linear-gradient(90deg,#0000,#000 40%)}
+.nv .edy p{left:auto;right:36px;bottom:36px;width:min(400px,70%)}
+.nv .pergs{grid-template-columns:.8fr 1.2fr;gap:72px}
+.nv .fim{min-height:620px;display:grid;align-items:center}
+.nv .fim .texto{padding:0}
+.nv .fim .cena{position:absolute;inset:0 0 0 48%;height:auto;margin:0;-webkit-mask:linear-gradient(90deg,#0000,#000 46%);mask:linear-gradient(90deg,#0000,#000 46%)}
+}
+.nv .fixo{position:fixed;inset:auto 0 0;z-index:5;padding:8px 16px calc(8px + env(safe-area-inset-bottom));background:#fff;box-shadow:0 -10px 30px -12px #0C264E40;transition:transform .35s var(--sai),visibility .35s}
+.nv .fixo.some{transform:translateY(120%);visibility:hidden}
+@media(min-width:760px){
+.nv .fixo{display:none}
+}
+@media(max-width:759px){
+.nv section.parte{padding-top:64px}
+.nv .menu .larga{height:60px}
+.nv .marca img{height:24px}
+html{scroll-padding-top:72px}
+.nv .heroi{padding-top:24px}
+.nv .heroi h1{font-size:clamp(2rem,8.9vw,2.6rem)}
+.nv .heroi .subt{font-size:1.125rem;margin:12px 0 16px}
+.nv .palco{height:440px;margin-top:4px;margin-inline:calc(clamp(40px,9vw,140px)/-2)}
+.nv .fone{height:388px;width:min(204px,54vw)}
+.nv .passando{padding-top:32px}
+.nv .fita{gap:8px}
+.nv .fita article{width:232px;min-height:152px;padding:16px}
+@keyframes nv-anda{to{transform:translateX(calc(-50% - 4px))}}
+.nv .atos{height:540px;margin-top:24px}
+.nv .telas{margin-top:24px;gap:12px}
+.nv .filtro{padding:24px 16px;gap:16px}
+.nv .papeis{margin-top:16px}
+.nv .edital{height:460px}
+.nv .pronta{height:480px}
+.nv .painel{padding-top:32px}
+.nv .duvida{margin-top:16px;gap:8px}
+.nv .duvida button{min-height:56px}
+.nv .edy{height:430px}
+.nv .fim{margin-top:64px}
+.nv .fim .texto{padding-top:48px}
+.nv .fim .cena{height:400px;margin-inline:0}
+}
+.parado .nv *{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){
+.nv .fala,.nv .troca b,.nv .folhas img{opacity:1}
+.nv .fita{overflow-x:auto;width:auto}
+.nv .fita article{flex:none}
+.nv .pausa{display:none}
+}
+/* ---- do lado B, fora do rascunho ---- */
+:root{--zap:#0B6B45;--zap-claro:#E3F2EA;--suave:#5D6B82;--mono:var(--corpo);--titulo:var(--display)}
+body{font:400 1rem/1.55 var(--corpo)}
+.nv{display:contents}
+.btn{min-height:56px;padding:12px 16px;border-radius:12px;background:var(--laranja);color:#fff;font:700 1.125rem/1.25 var(--corpo)}
+.btn:hover{background:var(--cta-hover)}
+.link{min-height:44px;font-weight:600;color:var(--cta)}
+.nv .nv-exemplo{min-height:44px;padding:0;border:0;background:none;color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+#nv-outro{display:none}
+.abertura{padding:0}
+/* durante a leitura e no relatório a venda sai da tela: é uma página nova, com espaço */
+body[data-nv] .nv-venda{display:none!important}
+body:has(.abertura .doc.on) .nv-venda{display:none!important}
+body[data-nv] #nv-outro{display:block}
+body[data-nv],body:has(.abertura .doc.on){background:var(--neblina)}
+body[data-nv] .abertura{padding:24px 0 56px}
+body:has(.abertura .doc.on) .abertura{padding:24px 0 56px}
+.abertura .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;max-width:760px;padding-inline:12px}
+.lc-lendo{margin-block:24px}
+
+/* o relatório: papel com a faixa marinho */
+.doc{border:0;border-top:6px solid var(--tinta);border-radius:4px;padding:16px 20px 24px;max-width:none;box-shadow:0 18px 40px -24px rgba(12,38,78,.45);scroll-margin-top:88px}
+.doc-cab{border:0;margin:0 0 12px;padding:0;font:400 .875rem/1.5 var(--corpo);letter-spacing:0;text-transform:none;color:var(--grafite)}
+.doc .carimbo{position:static;margin:0 0 16px -4px;padding:4px 12px;border:3px solid var(--carimbo);border-radius:4px;font:760 1rem/1.2 var(--display);font-stretch:86%;letter-spacing:0;text-transform:none;transform:rotate(-3.5deg);background:none}
+.doc .carimbo.verde{border-color:var(--zap)}.doc .carimbo.frio{border-color:var(--suave)}
+.doc h2{font-family:var(--display);font-weight:760;font-stretch:88%;font-size:clamp(1.75rem,1.35rem + 1.9vw,2.5rem);line-height:1.08;letter-spacing:-.018em;padding:0;margin:0;outline:0}
+.doc .empresa{margin:12px 0 0;font-size:1rem}
+.nv-ajustar p{margin:0}
+.linha-doc{display:block;border:0;padding:0;margin-top:8px}
+.linha-doc .rot{display:block;font-size:1rem}
+.linha-doc .val{display:block;margin-top:4px;font:760 2rem/1.1 var(--display);font-stretch:88%;font-variant-numeric:tabular-nums}
+.agora{margin-top:16px;padding:16px;border-radius:12px;color:#07452D;font-size:1rem;line-height:1.5}
+.aberta{margin-top:12px;padding:16px;border-radius:12px;gap:8px}
+.aberta-cab{font:700 1rem/1.35 var(--corpo);letter-spacing:0;text-transform:none}
+.aberta-cab .fecha{border-radius:4px;padding:4px 12px;font-size:.875rem}
+.aberta .orgao{font-size:1rem;font-weight:400;color:var(--grafite);order:1}
+.aberta .objeto{font:720 1.25rem/1.25 var(--display);font-stretch:92%;color:var(--tinta);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.aberta .batem{order:2;font-size:1rem}
+.aberta-pe{order:3;border:0;padding:0;margin:0}
+.aberta-pe b{font:760 1.5rem/1.1 var(--display);font-stretch:88%;font-variant-numeric:tabular-nums}
+.travadas{margin-top:12px;border-radius:12px;padding:16px;background:var(--neblina)}
+.travadas .borrada{height:12px;border-radius:4px;background:#C9D1DC;filter:none}
+.travadas p{font-size:1rem}
+.doc .itens{margin-top:16px;font-size:1rem}
+.itens li{padding:8px 0;border-top:1px solid var(--linha)}
+.itens li span:last-child{font-weight:700;font-variant-numeric:tabular-nums}
+.futuro{display:none}
+.pedido{margin-top:0;gap:0}
+.doc .pedido#doc-cta{margin-top:24px}
+
+/* um passo por tela: relatório, plano, contato */
+.doc[data-passo=relatorio] :is(.np-plano,.np-contato),.doc[data-passo=plano] .np-contato,.doc[data-passo=contato] .np-plano{display:none}
+.doc:is([data-passo=plano],[data-passo=contato])>*:not(#doc-cta){display:none!important}
+.doc:is([data-passo=plano],[data-passo=contato]) #nv-ativar{display:none}
+.doc:is([data-passo=plano],[data-passo=contato]) #doc-cta{margin-top:0}
+body:is([data-nv=plano],[data-nv=contato]) .nv-depois{display:none}
+.np-trilha{display:flex;flex-wrap:wrap;gap:4px 8px;margin:0 0 16px;font-size:.875rem;color:var(--grafite)}
+.np-trilha>*{font-style:normal;font-weight:400}
+.np-trilha>*:not(:last-child)::after{content:"";display:inline-block;width:6px;height:6px;border:solid #8A95A5;border-width:2px 2px 0 0;transform:rotate(45deg);margin:0 0 2px 8px}
+.np-trilha i{color:var(--zap)}.np-trilha b{color:var(--tinta);font-weight:700}
+.np-lista{list-style:none;padding:0;margin:16px 0 24px}
+.np-lista li{position:relative;padding:0 0 0 32px;color:var(--grafite);line-height:1.4}
+.np-lista li+li{margin-top:12px}
+.np-lista li::before{content:"";position:absolute;left:4px;top:4px;width:14px;height:8px;border:solid var(--laranja);border-width:0 0 3px 3px;transform:rotate(-45deg)}
+.np-lista b{color:var(--tinta);font-weight:700}
+.escolha{gap:12px}
+.escolha legend{font:720 1.25rem/1.25 var(--display);font-stretch:94%;margin-bottom:12px}
+/* o mesmo cartão de escolha na página e no pedido */
+.forma,.nv .forma{position:relative;display:grid;gap:4px;width:100%;padding:16px 16px 16px 56px;border:2px solid #A9B5C6;border-radius:12px;background:#fff;color:var(--tinta);text-align:left;cursor:pointer;transition:border-color .15s,background .15s}
+.forma.on,.nv .forma[aria-pressed=true]{border-color:var(--laranja);background:#FFF4EE}
+.nv .forma::before{content:"";box-sizing:border-box;position:absolute;left:16px;top:50%;width:24px;height:24px;margin-top:-12px;border:2px solid #5D6B82;border-radius:50%;background:#fff}
+.nv .forma[aria-pressed=true]::before{border:7px solid var(--laranja)}
+.opcao.forma input{left:16px;top:50%;width:24px;height:24px;margin:-12px 0 0;accent-color:var(--laranja)}
+.forma .op-linha{gap:4px 8px;font-size:1.25rem;line-height:1.3}
+.forma .op-linha b{font-weight:700}
+.forma .selo{position:static;padding:4px 8px;border-radius:8px;background:#0C264E;color:#fff;font:700 .875rem/1.3 var(--corpo);letter-spacing:0;text-transform:none}
+.forma .op-desc{font-size:1rem;line-height:1.4;color:var(--grafite)}
+.op-brinde{display:flex;align-items:center;gap:8px}
+.op-brinde svg{width:20px;height:20px;flex:none;color:var(--cta)}
+.pedido .btn{margin-top:24px}
+.np-selos{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 24px;list-style:none;margin:16px 0 0;padding:0;font-size:.875rem;color:var(--grafite)}
+.np-selos li{display:flex;align-items:center;gap:4px;white-space:nowrap}
+.np-selos svg{width:20px;height:20px;color:var(--tinta)}
+.np-termos{margin-top:16px;text-align:center;font-size:.875rem;color:var(--grafite)}
+.np-contato h2{margin-bottom:16px}
+.np-resumo{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:4px 16px;border-radius:12px;background:var(--neblina);margin-bottom:24px}
+.np-contato label.campo{display:block;margin:16px 0 8px;font-size:1rem}
+.pedido input[type=tel],.pedido input[type=email]{min-height:56px;padding:0 16px;border-radius:12px;font:500 1.25rem/1.2 var(--corpo);font-variant-numeric:tabular-nums}
+.np-contato .garantia-lead{margin-top:16px;font-weight:400;color:var(--grafite)}
+.np-contato .miudo,.np-contato .prazo-vivo{margin-top:12px;font-size:.875rem}
+.prazo-vivo{font-family:var(--corpo)}
+
+/* abaixo do papel: a licitação explicada e os documentos */
+.nv-depois{display:none;gap:24px}
+body[data-nv=relatorio] .nv-depois{display:grid}
+.nv-depois>div{background:#fff;border-radius:4px;padding:24px 20px;box-shadow:0 18px 40px -24px rgba(12,38,78,.45)}
+.nv-depois h3{font:760 1.5rem/1.15 var(--display);font-stretch:88%;letter-spacing:-.015em}
+.nv-depois h3+p{margin-top:8px;color:var(--grafite)}
+.nv-depois dl{margin:16px 0 0}
+.nv-depois dl div{padding:16px 0;border-top:1px solid var(--linha)}
+.nv-depois dl div:last-child{padding-bottom:0}
+.nv-depois dt{font-size:.875rem;color:var(--grafite)}
+.nv-depois dd{margin:4px 0 0;font-weight:700;font-size:1.125rem;line-height:1.35}
+.nv-depois dd.oque{font-weight:400;font-size:1rem;color:var(--grafite)}
+.nv-docs ul{list-style:none;margin:16px 0 0;padding:0}
+.nv-docs li{position:relative;padding:0 0 16px 32px;color:var(--grafite)}
+.nv-docs li b{color:var(--tinta)}
+.nv-docs li::before{content:"";position:absolute;left:2px;top:4px;width:16px;height:16px;border:2px solid #8A95A5;border-radius:50%}
+.nv-docs li.tem::before{left:4px;top:6px;width:14px;height:8px;border:solid var(--zap);border-width:0 0 3px 3px;border-radius:0;transform:rotate(-45deg)}
+.nv-docs .btn{width:100%}
+
+/* preço na página */
+.nv .nv-preco{display:grid;gap:32px}
+.nv .cartao{background:var(--gelo);border-radius:var(--raio);padding:24px 16px}
+.nv .cartao h3{font-size:1.5rem}
+.nv .formas{display:grid;gap:12px;margin:16px 0 24px}
+.nv .cartao .nota{text-align:center}
+.nv .nv-pagam{font-weight:650}
+@media(min-width:920px){.nv .nv-preco{grid-template-columns:1fr minmax(0,520px);gap:72px;align-items:center}.nv .cartao{padding:32px}.nv .np-lista{margin-top:32px;font-size:1.125rem}}
+@media(min-width:760px){.doc{padding:24px 40px 40px}.nv-depois>div{padding:32px 40px 40px}.nv-docs .btn,.pedido .btn{max-width:none}}
+
+/* rodapé */
+footer{background:var(--tinta);color:#B7C5DB;padding:32px 0 40px}
+footer .wrap{max-width:none;width:min(1240px,100% - clamp(40px,9vw,140px));padding:0}
+footer a{border:0;padding:12px 0;color:#fff}
+.pausa{min-height:44px;padding:0;border:0;background:none;color:#B7C5DB;font:600 .875rem/1.4 var(--corpo);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+body[data-nv] .pausa{display:none}
+@media(max-width:759px){footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}.barra-cta{padding:8px 16px calc(8px + env(safe-area-inset-bottom,0px))}}
+@media(min-width:900px){.doc .carimbo{position:static}.doc h2{padding:0}}
+@media(prefers-reduced-motion:reduce){.pausa{display:none}}
+</style>
+</head>
+<body>
+<div class="nv">
+<header class="menu"><div class="larga">
+  <a class="marca" href="/" aria-label="LicitaCerta, início"><img src="logo-header.png" width="383" height="56" alt="LicitaCerta"></a>
+  <nav class="nv-venda" aria-label="Principal"><a href="#como">Como funciona</a><a href="#abertas">Licitações abertas</a><a href="#precos">Preço</a><a href="#perguntas">Perguntas</a><a href="https://licitacerta.com.br/entrar">Já sou cliente</a><a class="btn" href="#cnpj" data-foco>Ver minhas licitações</a></nav>
+  <details class="gaveta nv-venda"><summary aria-label="Menu"><i></i></summary><div><a href="#como">Como funciona</a><a href="#abertas">Licitações abertas</a><a href="#precos">Preço</a><a href="#perguntas">Perguntas</a><a href="https://licitacerta.com.br/entrar">Já sou cliente</a></div></details>
+  <button type="button" class="link nv-outro" id="nv-outro">Consultar outro CNPJ</button>
+</div></header>
+<div class="cine nv-venda"><span class="vivo" hidden>8.597 licitações abertas</span>
+<div class="larga heroi" id="inicio">
+  <div>
+    <h1>Venda pro governo sem procurar edital: <em>as licitações pra sua empresa chegam todo dia no seu WhatsApp.</em></h1>
+    <p class="subt">Digite o CNPJ e veja agora, grátis, as que estão abertas pra você.</p>
+    <form id="form-cnpj" novalidate>
+      <label class="campo" for="cnpj">CNPJ da sua empresa</label>
+      <input class="entrada" id="cnpj" name="cnpj" inputmode="numeric" enterkeyhint="go" autocomplete="off" placeholder="00.000.000/0000-00" maxlength="18" required aria-describedby="erro-cnpj">
+      <p class="erro" id="erro-cnpj" role="alert"></p>
+      <button class="btn" type="submit" id="btn-cnpj">Ver minhas licitações</button>
+    </form>
+    <p class="nota" id="dica-cnpj" hidden>Não lembra o CNPJ? Está na nota fiscal, no cartão CNPJ ou no app do banco da empresa.</p>
+    <p class="nota">Sem cadastro. O resultado sai na hora. <button type="button" class="nv-exemplo" id="exemplo">Ver com um CNPJ de exemplo</button></p>
+  </div>
+  <div class="palco" role="img" aria-label="Dona de sacolão sorri ao receber licitações no WhatsApp">
+    <div class="cena"><video data-v="jo-celular"></video></div>
+    <div class="fone" id="nv-fone"><div class="visor"><div class="visor-cab"><img src="icone-32.png" alt="">LicitaCerta</div><div class="papo" id="nv-papo" data-msgs="[&quot;Bom dia! 6 licitações novas do que você vende.&quot;,{&quot;t&quot;:&quot;Gêneros alimentícios hortifrutigranjeiros&quot;,&quot;o&quot;:&quot;Taiaçu/SP&quot;,&quot;v&quot;:&quot;R$ 332.959&quot;,&quot;d&quot;:&quot;8/01&quot;},{&quot;t&quot;:&quot;Confecção e fornecimento de uniformes variados&quot;,&quot;o&quot;:&quot;Caraá/RS&quot;,&quot;v&quot;:&quot;R$ 140.026&quot;,&quot;d&quot;:&quot;24/12&quot;},{&quot;t&quot;:&quot;Materiais Elétricos&quot;,&quot;o&quot;:&quot;Piracicaba/SP&quot;,&quot;v&quot;:&quot;R$ 114.064&quot;,&quot;d&quot;:&quot;30/12&quot;},{&quot;t&quot;:&quot;Impressos&quot;,&quot;o&quot;:&quot;São Bernardo do Campo/SP&quot;,&quot;v&quot;:&quot;R$ 356.523&quot;,&quot;d&quot;:&quot;5/01&quot;},{&quot;t&quot;:&quot;Coffee break e kit lanche&quot;,&quot;o&quot;:&quot;Vitória/ES&quot;,&quot;v&quot;:&quot;R$ 52.564&quot;,&quot;d&quot;:&quot;4/01&quot;},{&quot;t&quot;:&quot;Materiais de expediente&quot;,&quot;o&quot;:&quot;Piraquara/PR&quot;,&quot;v&quot;:&quot;R$ 320.171&quot;,&quot;d&quot;:&quot;15/01&quot;}]"></div></div></div>
+  </div>
+</div></div>
+</div>
+
+<main>
+<section class="abertura"><div class="wrap">
+
+  <article class="doc" id="doc" aria-live="polite">
+    <div class="doc-cab"><span>Relatório · <span id="doc-periodo">jun–jul/2026</span></span><span id="doc-cnpj"></span></div>
+    <span class="carimbo" id="carimbo">Fecharam sem você</span>
+    <h2 id="doc-titulo"></h2>
+    <p class="empresa" id="doc-empresa"></p>
+    <button type="button" class="link" id="nv-ajustar" aria-expanded="false" aria-controls="nv-ajuste">Não é isso? Ajustar</button>
+    <div id="nv-ajuste" hidden></div>
+    <div id="doc-linhas"></div>
+    <ul class="itens" id="doc-itens"></ul>
+    
+    <p class="agora" id="doc-agora" hidden></p>
+    <div id="doc-aberta" hidden></div>
+    <div class="pedido" id="doc-cta">
+      <button type="button" class="btn" id="nv-ativar" data-ativar>Ativar o alerta</button>
+      <form class="pedido" id="form-lead" novalidate><div class="np-plano">
+  <p class="np-trilha" aria-hidden="true"><i>Consulta</i><b>Plano</b><span>WhatsApp</span><span>Pagamento</span></p>
+  <h2 tabindex="-1">Ative o seu alerta</h2>
+  <ul class="lista np-lista"><li><b>Licitações no seu WhatsApp todo dia útil</b><br>só do que a sua empresa vende</li><li><b>Valor, prazo e quem pode entrar</b><br>em cada licitação que chega</li><li><b>Lembrete na véspera do prazo</b><br>pra não perder a hora de mandar</li></ul>
+  <fieldset class="escolha">
+    <legend>Como você prefere pagar?</legend>
+    <label class="opcao forma on"><input type="radio" name="plano" value="anual" checked><span class="op-linha"><b>Anual, R$ 397</b> <span class="selo">R$ 191 a menos</span></span><span class="op-desc">Pix ou 12x de R$ 36,60 no cartão (total R$ 439,17)</span><span class="op-desc op-brinde"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9a1 1 0 0 1 1 -1h16a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-16a1 1 0 0 1 -1 -1l0 -2"/><path d="M12 8l0 13"/><path d="M19 12v7a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0 -5a4.8 8 0 0 1 4.5 5a4.8 8 0 0 1 4.5 -5a2.5 2.5 0 0 1 0 5"/></svg>Brinde: Kit Primeira Proposta</span></label>
+    <label class="opcao forma"><input type="radio" name="plano" value="mensal"><span class="op-linha"><b>Mensal, R$ 49</b></span><span class="op-desc">R$ 1,63 por dia. Pix ou cartão</span></label>
+  </fieldset>
+  <button type="button" class="btn" id="nv-continuar">Ativar o alerta agora</button>
+  <ul class="np-selos"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.46 20.846a12 12 0 0 1 -7.96 -14.846a12 12 0 0 0 8.5 -3a12 12 0 0 0 8.5 3a12 12 0 0 1 -.09 7.06"/><path d="M15 19l2 2l4 -4"/></svg>Garantia de 7 dias</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5l10 -10"/></svg>Sem fidelidade</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-6"/><path d="M11 16a1 1 0 1 0 2 0a1 1 0 0 0 -2 0"/><path d="M8 11v-4a4 4 0 1 1 8 0v4"/></svg>Cancela pelo WhatsApp</li></ul>
+  <p class="np-termos">Ao continuar, você aceita os <a href="https://licitacerta.com.br/termos" target="_blank" rel="noopener">Termos de uso</a> e a <a href="https://licitacerta.com.br/privacidade" target="_blank" rel="noopener">Política de privacidade</a>.</p>
+</div><div class="np-contato"><p class="np-trilha" aria-hidden="true"><i>Consulta</i><i>Plano</i><b>WhatsApp</b><span>Pagamento</span></p>
+  <h2 tabindex="-1">Onde você quer receber?</h2>
+  <p class="np-resumo"><span><b id="nv-resumo">Plano anual, R$ 397</b></span><button type="button" class="link" id="nv-trocar">Trocar</button></p>
+        <label class="campo" for="lead-wa">Seu WhatsApp <span class="miudo">com DDD</span></label>
+        <input id="lead-wa" name="whatsapp" type="tel" placeholder="(11) 99999-9999" inputmode="tel" autocomplete="tel" enterkeyhint="send" required>
+        
+        <p class="miudo" id="brasil-todo" hidden>O radar olha o <b>Brasil todo</b> (você ajusta os estados depois).</p>
+        
+        <label class="campo" for="lead-email">E-mail</label>
+        <input id="lead-email" name="email" type="email" placeholder="voce@empresa.com.br" inputmode="email" autocomplete="email">
+        
+        <p class="garantia-lead">7 dias de garantia: não serviu, o dinheiro volta.</p>
+        <button class="btn" type="submit" id="btn-lead">Ativar o alerta por R$&nbsp;397/ano</button>
+        <p class="prazo-vivo" id="prazo-vivo" hidden></p>
+        <p class="miudo">No próximo passo: Pix ou cartão. A primeira leitura chega em até 30 minutos depois do pagamento. A gente avisa a licitação; a proposta e o lance são seus.</p>
+      </div></form>
+      <div id="exemplo-aviso" hidden>
+        <button class="btn" type="button" id="ir-cnpj">Ver o relatório da minha empresa</button>
+        <p class="miudo" style="margin-top:8px">De graça, com o CNPJ da sua empresa: o relatório acima é de um CNPJ de exemplo.</p>
+      </div>
+      <p class="erro" id="erro-lead" role="alert"></p>
+    </div>
+    
+    <div class="futuro">
+      <h3>Isso já passou. O alerta cuida das próximas:</h3>
+      <ul><li>Todo dia útil, só as <b>novas</b> que batem com o que você vende, com o motivo.</li><li>Prazo em cada uma e <b>lembrete na véspera</b>.</li></ul>
+    </div>
+  </article>
+<section class="nv-depois" id="nv-depois">
+  <div id="nv-entenda" hidden></div>
+  <div class="nv-docs"><h3>O que você precisa pra entrar</h3><p>Estes quatro aparecem em quase toda licitação. Cada edital pode pedir outros.</p>
+    <ul><li class="tem"><b>Cartão do CNPJ</b><br>Mostra que a empresa existe e está ativa. Já achamos o seu.</li><li><b>Certidão da Receita Federal</b><br>Prova que não há imposto federal em aberto. É grátis e sai na hora.</li><li><b>Certidão do FGTS</b><br>Prova que o fundo dos funcionários está em dia. Grátis, no site da Caixa.</li><li><b>Certidão trabalhista</b><br>Prova que não há dívida na Justiça do Trabalho. Grátis, no site dela.</li></ul>
+    <button type="button" class="btn" data-ativar>Ativar o alerta</button></div>
+</section>
+</div></section>
+<div class="barra-cta" id="barra-cta" aria-hidden="true" inert><button class="btn" type="button" id="barra-btn">Ativar o alerta</button></div>
+
+
+<div class="nv nv-venda">
+<div class="passando" id="abertas"><ul class="larga tres">
+    <li><b data-ate="8597">8.597</b>licitações abertas agora no Brasil</li>
+    
+    <li><b>Mais de 70</b>sites de compra do governo lidos todo dia útil</li>
+  </ul>
+  <div class="fita"><article><div><h3>Gêneros alimentícios hortifrutigranjeiros</h3><small>Prefeitura de Taiaçu/SP</small></div><div><strong>R$ 332.959</strong><small>até 8/01</small></div></article><article><div><h3>Confecção e fornecimento de uniformes variados</h3><small>Prefeitura de Caraá/RS</small></div><div><strong>R$ 140.026</strong><small>até 24/12</small></div></article><article><div><h3>Materiais Elétricos</h3><small>Prefeitura de Piracicaba/SP</small></div><div><strong>R$ 114.064</strong><small>até 30/12</small></div></article><article><div><h3>Impressos</h3><small>Prefeitura de São Bernardo do Campo/SP</small></div><div><strong>R$ 356.523</strong><small>até 5/01</small></div></article><article><div><h3>Coffee break e kit lanche</h3><small>Prefeitura de Vitória/ES</small></div><div><strong>R$ 52.564</strong><small>até 4/01</small></div></article><article><div><h3>Materiais de expediente</h3><small>Prefeitura de Piraquara/PR</small></div><div><strong>R$ 320.171</strong><small>até 15/01</small></div></article><article><div><h3>Contentores móveis de polietileno</h3><small>Prefeitura de São Marcos/RS</small></div><div><strong>R$ 377.272</strong><small>até 11/01</small></div></article><article><div><h3>Equipamentos de informática</h3><small>Prefeitura de Nova Araçá/RS</small></div><div><strong>R$ 58.247</strong><small>até 28/12</small></div></article><article><div><h3>Gás liquefeito de petróleo (glp) e vasilhames</h3><small>Prefeitura de Nova Odessa/SP</small></div><div><strong>R$ 336.538</strong><small>até 11/01</small></div></article><article><div><h3>Equipamentos de proteção individual EPIs SMDR</h3><small>Prefeitura de Cachoeira do Sul/RS</small></div><div><strong>R$ 79.225</strong><small>até 5/01</small></div></article><article><div><h3>Tendas 03m x 03m</h3><small>Prefeitura de Medianeira/PR</small></div><div><strong>R$ 115.333</strong><small>até 6/01</small></div></article><article aria-hidden="true"><div><h3>Gêneros alimentícios hortifrutigranjeiros</h3><small>Prefeitura de Taiaçu/SP</small></div><div><strong>R$ 332.959</strong><small>até 8/01</small></div></article><article aria-hidden="true"><div><h3>Confecção e fornecimento de uniformes variados</h3><small>Prefeitura de Caraá/RS</small></div><div><strong>R$ 140.026</strong><small>até 24/12</small></div></article><article aria-hidden="true"><div><h3>Materiais Elétricos</h3><small>Prefeitura de Piracicaba/SP</small></div><div><strong>R$ 114.064</strong><small>até 30/12</small></div></article><article aria-hidden="true"><div><h3>Impressos</h3><small>Prefeitura de São Bernardo do Campo/SP</small></div><div><strong>R$ 356.523</strong><small>até 5/01</small></div></article><article aria-hidden="true"><div><h3>Coffee break e kit lanche</h3><small>Prefeitura de Vitória/ES</small></div><div><strong>R$ 52.564</strong><small>até 4/01</small></div></article><article aria-hidden="true"><div><h3>Materiais de expediente</h3><small>Prefeitura de Piraquara/PR</small></div><div><strong>R$ 320.171</strong><small>até 15/01</small></div></article><article aria-hidden="true"><div><h3>Contentores móveis de polietileno</h3><small>Prefeitura de São Marcos/RS</small></div><div><strong>R$ 377.272</strong><small>até 11/01</small></div></article><article aria-hidden="true"><div><h3>Equipamentos de informática</h3><small>Prefeitura de Nova Araçá/RS</small></div><div><strong>R$ 58.247</strong><small>até 28/12</small></div></article><article aria-hidden="true"><div><h3>Gás liquefeito de petróleo (glp) e vasilhames</h3><small>Prefeitura de Nova Odessa/SP</small></div><div><strong>R$ 336.538</strong><small>até 11/01</small></div></article><article aria-hidden="true"><div><h3>Equipamentos de proteção individual EPIs SMDR</h3><small>Prefeitura de Cachoeira do Sul/RS</small></div><div><strong>R$ 79.225</strong><small>até 5/01</small></div></article><article aria-hidden="true"><div><h3>Tendas 03m x 03m</h3><small>Prefeitura de Medianeira/PR</small></div><div><strong>R$ 115.333</strong><small>até 6/01</small></div></article></div></div>
+
+<section class="parte"><div class="larga">
+  <h2>O governo compra o que você vende. Só que ninguém te avisa.</h2>
+  <div class="atos" role="group" aria-label="A história em três cenas">
+    <button type="button" class="ato" aria-pressed="true"><video data-v="jo-espera"></video><span>Você esperando cliente entrar.</span></button>
+    <button type="button" class="ato" aria-pressed="false"><video data-v="jo-merenda"></video><span>A prefeitura precisando do que você tem.</span></button>
+    <button type="button" class="ato" aria-pressed="false"><video data-v="entrega"></video><span>Com o aviso, dá tempo de vender.</span></button>
+  </div>
+</div></section>
+
+<section class="parte"><div class="larga"><div class="troca">
+  <div class="cena"><video data-v="padeiro"></video></div>
+  <div><h2>Daqui pra frente é assim</h2>
+  <ul data-olha>
+    <li style="--i:0"><s>Abrir site por site</s><b>As suas chegam no WhatsApp</b></li>
+    <li style="--i:1"><s>Ler 60 páginas de edital</s><b>O assistente lê e tira suas dúvidas</b></li>
+    <li style="--i:2"><s>Descobrir depois do prazo</s><b>Aviso um dia antes de fechar</b></li>
+    <li style="--i:3"><s>Travar nos documentos</s><b>A lista do que mandar, pronta</b></li>
+  </ul></div>
+</div></div></section>
+
+<section class="parte" id="como"><div class="larga">
+  <h2>Você vende. O resto a gente adianta.</h2>
+  <div class="telas">
+    <div class="tela filtro" id="nv-filtro" data-abertas="8597"><h3>De todas as abertas, chegam só as suas</h3><div class="funil"><b>8.597</b><span>abertas no Brasil</span><div class="papeis" aria-hidden="true"></div></div></div>
+    <div class="tela edital" data-olha><video data-v="edy-edital"></video><h3>O assistente lê o edital por você e tira suas dúvidas</h3><p class="fala eu">O que eles pedem?</p><p class="fala ele">Papel toalha, sabão em pó e rodo. Está na página 4, com as quantidades.</p></div>
+    <div class="tela pronta" data-olha><h3>A proposta sai pronta no seu nome</h3><p>Com as declarações já preenchidas.</p>
+      <div class="folhas"><img src="nova/folha-1.webp" width="500" height="698" loading="lazy" alt=""><img src="nova/folha-2.webp" width="500" height="698" loading="lazy" alt=""><img src="nova/folha-0.webp" width="900" height="1412" loading="lazy" alt="Proposta de preços de exemplo: 1.500 lanches a R$ 34,00, total de R$ 51.000,00"></div></div>
+  </div>
+  <p class="nota">Conversa, proposta e quantidade de avisos são de exemplo. Você confere a proposta, põe o seu preço e envia no portal do governo.</p>
+</div></section>
+
+<section class="parte"><div class="larga"><div class="painel">
+  <div><h2>Pode perguntar. Todo mundo pergunta.</h2>
+    <div class="duvida" role="group" aria-label="Perguntas frequentes"><button type="button" aria-pressed="true" data-p="0">É tudo marmelada?</button><button type="button" aria-pressed="false" data-p="1">Prefeitura paga?</button><button type="button" aria-pressed="false" data-p="2">Sou MEI. Posso vender?</button></div></div>
+  <div class="edy"><div class="cena"><video data-v="edy-mesa"></video></div><p id="nv-resposta" aria-live="polite">Todo resultado tem que ser publicado: quem ganhou e por quanto. Você confere no app.</p></div>
+</div></div></section>
+
+<section class="parte" id="precos"><div class="larga nv-preco">
+  <div><h2>Um plano só. Você escolhe como pagar.</h2>
+    <ul class="lista np-lista"><li><b>Licitações no seu WhatsApp todo dia útil</b><br>só do que a sua empresa vende</li><li><b>Valor, prazo e quem pode entrar</b><br>em cada licitação que chega</li><li><b>Lembrete na véspera do prazo</b><br>pra não perder a hora de mandar</li></ul></div>
+  <div class="cartao">
+    <h3 id="nv-como">Como você prefere pagar?</h3>
+    <div class="formas" role="group" aria-labelledby="nv-como">
+      <button type="button" class="forma" id="plano-anual" aria-pressed="true"><span class="op-linha"><b>Anual, R$ 397</b> <span class="selo">R$ 191 a menos</span></span><span class="op-desc">Pix ou 12x de R$ 36,60 no cartão (total R$ 439,17)</span><span class="op-desc op-brinde"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9a1 1 0 0 1 1 -1h16a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-16a1 1 0 0 1 -1 -1l0 -2"/><path d="M12 8l0 13"/><path d="M19 12v7a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0 -5a4.8 8 0 0 1 4.5 5a4.8 8 0 0 1 4.5 -5a2.5 2.5 0 0 1 0 5"/></svg>Brinde: Kit Primeira Proposta</span></button>
+      <button type="button" class="forma" id="plano-mensal" aria-pressed="false"><span class="op-linha"><b>Mensal, R$ 49</b></span><span class="op-desc">R$ 1,63 por dia. Pix ou cartão</span></button>
+    </div>
+    <a class="btn" href="#cnpj" id="btn-preco">Ver minhas licitações</a>
+    <ul class="np-selos"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.46 20.846a12 12 0 0 1 -7.96 -14.846a12 12 0 0 0 8.5 -3a12 12 0 0 0 8.5 3a12 12 0 0 1 -.09 7.06"/><path d="M15 19l2 2l4 -4"/></svg>Garantia de 7 dias</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5l10 -10"/></svg>Sem fidelidade</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-6"/><path d="M11 16a1 1 0 1 0 2 0a1 1 0 0 0 -2 0"/><path d="M8 11v-4a4 4 0 1 1 8 0v4"/></svg>Cancela pelo WhatsApp</li></ul>
+    <p class="nota" id="preco-nota">Primeiro você vê, de graça, o que tem pro seu CNPJ.</p>
+  </div>
+  <div hidden><p id="preco-valor"></p><p id="preco-gatilho"></p><div id="zap-cartao"></div></div>
+</div></section>
+
+<section class="parte" id="perguntas"><div class="larga pergs">
+  <h2>Ainda na dúvida?</h2>
+  <div>
+    <details><summary>Nunca participei. Consigo?</summary><p>Consegue. Cada licitação chega explicada, e na proposta a gente mostra o que o edital pede, o que você já tem e onde tirar o que falta. Você confere, põe o seu preço e envia.</p></details>
+    <details><summary>O portal do governo é grátis. Por que pagar?</summary><p>Porque lá você procura. Aqui a gente lê tudo e manda só o que você vende.</p></details>
+    <details><summary>Funciona pro meu ramo?</summary><p>Serve pra qualquer ramo. A gente lê no CNPJ o que a sua empresa vende, e você ajusta se precisar.</p></details>
+    <details><summary>Como é o pagamento? Tem multa?</summary><p>Pix ou cartão. Não tem fidelidade nem multa: pra cancelar, é uma mensagem no WhatsApp.</p></details>
+    <details><summary>Vocês garantem que eu vou ganhar?</summary><p>Não, e desconfie de quem garante. A gente garante que você fica sabendo a tempo.</p></details>
+    <details><summary>Quem está por trás?</summary><p>Eu sou o Thallis, fundador do LicitaCerta. Quando é caso de gente, quem responde no WhatsApp sou eu.</p></details>
+  </div>
+</div></section>
+
+<section class="cine fim"><div class="larga texto"><h2>O próximo cliente a entrar pode ser a prefeitura.</h2><a class="btn" href="#cnpj" id="btn-passos">Ver minhas licitações</a></div>
+  <div class="cena"><video data-v="jo-abre"></video></div>
+</section>
+<div class="fixo some" id="nv-fixo"><a class="btn" href="#cnpj" data-foco>Ver minhas licitações</a></div>
+</div></main>
+
+<footer><div class="wrap"><button type="button" class="pausa" id="nv-pausa" aria-pressed="false">Parar as animações</button>
+  <ul>
+    <li><a href="https://licitacerta.com.br/entrar">Entrar na minha conta</a></li>
+    <li><a href="https://licitacerta.com.br/metodologia">Metodologia</a></li>
+    <li><a href="https://licitacerta.com.br/sobre">Quem faz</a></li>
+    <li><a href="https://licitacerta.com.br/perguntas">Perguntas frequentes</a></li>
+    <li><a href="https://licitacerta.com.br/blog">Blog</a></li>
+    <li><a href="https://licitacerta.com.br/privacidade">Privacidade e LGPD</a></li><li><a href="https://licitacerta.com.br/termos">Termos de uso</a></li><li><a href="https://wa.me/5511936188808?text=Quero%20cancelar%20minha%20assinatura" target="_blank" rel="noopener">Cancelar: fale no WhatsApp</a></li>
+    <li><a href="https://instagram.com/licitacertabr" rel="noopener" target="_blank">Instagram</a></li>
+  </ul>
+  <p>LicitaCerta · dados públicos do PNCP e do compras.gov.br · nenhum dado seu é vendido ou compartilhado.</p>
+</div></footer>
+
+<script>
+(function(){
+  const $ = (s, r = document) => r.querySelector(s), todos = (s) => [...document.querySelectorAll(s)];
+  const quieto = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  let parado = false;
+  const espera = async (ms) => { for (let t = 0; t < ms; t += 100) { await new Promise((r) => setTimeout(r, 100)); while (parado || document.hidden) await new Promise((r) => setTimeout(r, 200)); } };
+
+  // ---------- o relatório em etapas: relatório, plano, contato. O "voltar" do celular volta uma etapa ----------
+  const doc = $('#doc'), form = $('#form-lead');
+  const temPedido = () => !form.hidden && !!$('.np-plano', form);
+  const mostra = (p) => { doc.dataset.passo = p; document.body.dataset.nv = p; for (const b of todos('[data-ativar]')) b.hidden = !temPedido(); };
+  const sobe = (alvo) => { doc.scrollIntoView({ behavior: 'instant', block: 'start' }); if (alvo) alvo.focus({ preventScroll: true }); };
+  const NV = window.LCNova = {
+    abriu(j) {
+      mostra('relatorio');
+      if (!(history.state && history.state.nv)) history.pushState({ nv: 'relatorio' }, '');
+      $('#nv-ajustar').hidden = j.tipo === 'vencedor' || !!j.jaTemRadar; $('#nv-ajuste').hidden = true; $('#nv-ajustar').setAttribute('aria-expanded', 'false');
+    },
+    ir(p) {
+      if (!temPedido()) return false;
+      mostra(p); history.pushState({ nv: p }, '');
+      if (window.LC_MARCO) window.LC_MARCO(p === 'plano' ? 'nova-plano' : 'nova-contato');
+      sobe($(p === 'plano' ? '.np-plano h2' : '.np-contato h2'));
+      return true;
+    },
+    // a licitação aberta, linha por linha: tudo o que está aqui veio do portal do governo
+    entenda(e, ate) {
+      const batem = (e.itens || []).length, itens = batem ? e.itens.slice(0, 4) : [e.objeto];
+      $('#nv-entenda').innerHTML = `<h3>Entenda a licitação aberta</h3><p>Licitação é uma compra do governo aberta pra qualquer empresa que cumpra as regras. Esta, linha por linha:</p><dl>
+        <div><dt>Quem compra</dt><dd>${esc(e.quem)}</dd><dd class="oque">É quem recebe o produto ou serviço e paga a nota.</dd></div>
+        <div><dt>O que querem</dt><dd>${itens.map(esc).join('<br>')}</dd><dd class="oque">${batem ? 'Os itens que batem com o que a sua empresa faz.' : 'Como está escrito na publicação do governo.'}</dd></div>
+        ${e.valor ? `<div><dt>Valor estimado</dt><dd>${esc(e.valor)}</dd><dd class="oque">É a referência do governo. Em geral ganha o menor preço que cumpre o que foi pedido.</dd></div>` : ''}
+        <div><dt>Prazo</dt><dd>Até ${esc(ate)}</dd><dd class="oque">Até essa hora dá pra mandar a proposta.</dd></div></dl>`;
+      $('#nv-entenda').hidden = false;
+    },
+  };
+  const praHome = () => { doc.classList.remove('on'); delete document.body.dataset.nv; $('#barra-cta').classList.remove('on'); scrollTo({ top: 0, behavior: 'instant' }); };
+  addEventListener('popstate', (e) => { const p = e.state && e.state.nv; if (!p) praHome(); else if (doc.classList.contains('on') && (p === 'relatorio' || temPedido())) { mostra(p); sobe(); } });
+  $('#nv-outro').addEventListener('click', () => { praHome(); history.replaceState(null, ''); const c = $('#cnpj'); c.value = ''; c.focus(); });
+  $('#ir-cnpj').addEventListener('click', praHome, true);
+  for (const b of todos('[data-ativar]')) b.addEventListener('click', () => { if (!NV.ir('plano')) $('#doc-cta').scrollIntoView(); });
+  // Enter com um plano marcado é "continuar", não cadastro com o WhatsApp vazio
+  doc.addEventListener('submit', (e) => { if (doc.dataset.passo === 'plano' && temPedido()) { e.preventDefault(); e.stopPropagation(); NV.ir('contato'); } }, true);
+  $('#nv-continuar').addEventListener('click', () => NV.ir('contato'));
+  $('#nv-trocar').addEventListener('click', () => history.back());
+  const doPlano = () => { const ano = $('input[name=plano]:checked', form).value === 'anual'; $('#nv-resumo').textContent = ano ? 'Plano anual, R$ 397' : 'Plano mensal, R$ 49'; };
+  for (const r of todos('input[name=plano]')) r.addEventListener('change', doPlano);
+  // o plano tocado na seção de preço já chega marcado no pedido
+  for (const id of ['anual', 'mensal']) $('#plano-' + id).addEventListener('click', () => {
+    const r = $(`input[name=plano][value=${id}]`, form); if (r && !r.checked) { r.checked = true; r.dispatchEvent(new Event('change')); } });
+
+  // ---------- "Não é isso? Ajustar": todos os ramos, com busca ----------
+  $('#form-cnpj').addEventListener('submit', () => { window.LC_RAMO = null; $('#nv-entenda').hidden = true; }, true);
+  $('#nv-ajustar').addEventListener('click', (ev) => {
+    const a = $('#nv-ajuste'); a.hidden = !a.hidden; ev.currentTarget.setAttribute('aria-expanded', String(!a.hidden));
+    if (a.hidden || a.firstChild) return;
+    const abre = () => window.LCBuscaRamo.montar(a, { aoEscolher: async ({ codigo, nome }) => {
+      a.hidden = true; const t = $('#doc-titulo'); t.textContent = `Refazendo a conta pra ${nome}…`; t.scrollIntoView({ block: 'center' });
+      $('#nv-entenda').hidden = true;
+      try { await window.LC_REFAZER(codigo); window.LC_RAMO = codigo; if (window.LC_MARCO) window.LC_MARCO('ramo-ajustado'); }
+      catch (e) { t.textContent = 'Não consegui refazer agora. Toque em Ajustar e tente de novo.'; a.hidden = false; }
+    } });
+    if (window.LCBuscaRamo) return abre();
+    const s = document.createElement('script'); s.src = 'busca-ramo.js'; s.onload = abre; document.head.append(s);
+  });
+
+  // ---------- a página de venda ----------
+  const papo = $('#nv-papo'), fone = $('#nv-fone');
+  let msgs = []; try { msgs = JSON.parse(papo.dataset.msgs); } catch {}
+  const recebe = (m) => { const d = $('.digita', papo); if (d) d.remove(); papo.insertAdjacentHTML('beforeend', m.t ? `<p><b>${esc(m.t)}</b>${esc(m.o)}<br><strong>${esc(m.v)}</strong><br>até ${esc(m.d)}</p>` : `<p><b>${esc(m)}</b></p>`); while (papo.children.length > 5) papo.firstChild.remove(); };
+  (async () => {
+    msgs.slice(0, 3).forEach(recebe); if (quieto || msgs.length < 4) return;
+    for (let i = 3; ; i = (i + 1) % msgs.length) {
+      await espera(1100); papo.insertAdjacentHTML('beforeend', '<p class="digita"><i></i><i></i><i></i></p>');
+      await espera(900); recebe(msgs[i]); fone.classList.remove('treme'); void fone.offsetWidth; fone.classList.add('treme');
+      await espera(1300);
+    }
+  })();
+
+  // vídeo só baixa perto da tela e só roda enquanto aparece; com economia de dados ligada fica a imagem
+  const leve = innerWidth < 760 ? '-m' : '', poupa = navigator.connection && navigator.connection.saveData, videos = todos('.nv video');
+  const olhoV = new IntersectionObserver((es) => { for (const { target: v, isIntersecting: s } of es) { v.dataset.vendo = s ? 1 : ''; if (s && !v.src && !quieto && !poupa) v.src = `nova/${v.dataset.v}${leve}.mp4`; if (s && v.src && !parado && !quieto) v.play().catch(() => {}); else v.pause(); } }, { rootMargin: '120px 0px' });
+  for (const v of videos) { v.muted = v.loop = v.playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true'); v.poster = `nova/${v.dataset.v}${leve}.webp`; olhoV.observe(v); }
+
+  const conta = (el, de, ate, ms) => new Promise((ok) => { const t0 = performance.now(); (function f(t) { const k = Math.min(1, Math.max(0, (t - t0) / ms)); el.textContent = Math.round(de + (ate - de) * (1 - (1 - k) ** 3)).toLocaleString('pt-BR'); if (k < 1) requestAnimationFrame(f); else ok(); })(t0); });
+  $('.papeis').innerHTML = Array.from({ length: 72 }, (_, i) => `<i${[4, 17, 27, 38, 49, 66].includes(i) ? ' class="meu"' : ''} style="--d:${(i * 379) % 1300};--g:${(i * 53) % 90 - 45}deg"></i>`).join('');
+  const total = +$('#nv-filtro').dataset.abertas, funil = $('#nv-filtro .funil');
+  const filtrado = () => { funil.classList.add('limpa'); $('b', funil).textContent = '6'; $('span', funil).textContent = 'são do que você vende'; };
+  async function filtra() { const b = $('b', funil), s = $('span', funil);
+    for (;;) { funil.classList.remove('achou', 'limpa'); b.textContent = total.toLocaleString('pt-BR'); s.textContent = 'abertas no Brasil'; await espera(1700); funil.classList.add('limpa'); await conta(b, total, 6, 1500); funil.classList.add('achou'); s.textContent = 'são do que você vende'; await espera(4200); } }
+  const olho = new IntersectionObserver((es) => { for (const { target: x, isIntersecting: s } of es) if (s) { olho.unobserve(x); if (x.id === 'nv-filtro') { if (quieto) filtrado(); else filtra(); } else if (x.dataset.ate) { if (!quieto) conta(x, 0, +x.dataset.ate, 1400); } else x.classList.add('viu'); } }, { threshold: .3 });
+  for (const x of todos('[data-olha],[data-ate],#nv-filtro')) olho.observe(x);
+
+  const comBotao = new Set(), olhoB = new IntersectionObserver((es) => { for (const e of es) comBotao[e.isIntersecting ? 'add' : 'delete'](e.target); $('#nv-fixo').classList.toggle('some', comBotao.size > 0); });
+  for (const x of todos('#form-cnpj,#precos,.fim')) olhoB.observe(x);
+
+  const gaveta = $('.gaveta');
+  addEventListener('click', (e) => { if (gaveta.open && (e.target.closest('.gaveta a') || !gaveta.contains(e.target))) gaveta.open = false; });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && gaveta.open) { gaveta.open = false; $('summary', gaveta).focus(); } });
+  $('#nv-pausa').addEventListener('click', (e) => { parado = !parado; document.body.classList.toggle('parado', parado); e.target.setAttribute('aria-pressed', parado); e.target.textContent = parado ? 'Voltar as animações' : 'Parar as animações'; for (const v of videos) { if (parado) v.pause(); else if (v.dataset.vendo && v.src) v.play().catch(() => {}); } });
+
+  // as três cenas passam sozinhas enquanto aparecem; tocou, a pessoa manda
+  const atos = todos('.ato'); let mandou = false;
+  const abreAto = (n) => atos.forEach((x, i) => x.setAttribute('aria-pressed', i === n));
+  atos.forEach((x, i) => x.addEventListener('click', () => { mandou = true; abreAto(i); }));
+  if (!quieto) (async () => { for (let n = 1; !mandou; n = (n + 1) % 3) { await espera(4200); while (!mandou && !$('video', atos[0]).dataset.vendo) await espera(300); if (!mandou) abreAto(n); } })();
+
+  const RESPOSTAS = [$('#nv-resposta').textContent, 'Por lei, ela paga na ordem de chegada. E no app você vê se ela costuma pagar em dia, antes de entrar.', 'Pode! E item de até R$ 80 mil é, por regra, só pra empresa pequena.'];
+  for (const b of todos('[data-p]')) b.addEventListener('click', () => { for (const x of todos('[data-p]')) x.setAttribute('aria-pressed', x === b); const p = $('#nv-resposta'); p.textContent = RESPOSTAS[+b.dataset.p]; p.classList.remove('muda'); void p.offsetWidth; p.classList.add('muda'); });
+  for (const b of todos('[data-foco]')) b.addEventListener('click', (e) => { e.preventDefault(); const c = $('#cnpj'); c.scrollIntoView({ behavior: quieto ? 'auto' : 'smooth', block: 'center' }); setTimeout(() => c.focus({ preventScroll: true }), quieto ? 0 : 500); });
+})();
+</script>
+<script>
+(function(){
+  const $ = (id) => document.getElementById(id);
+  const brl = (n) => 'R$ ' + Math.round(n || 0).toLocaleString('pt-BR');
+  const cap = (s) => String(s || '').toLowerCase().replace(/(^|\s)\S/g, (c) => c.toUpperCase());
+  // Órgão e objeto vêm do PNCP, digitados por servidor público: texto de terceiro, nunca HTML nosso.
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const semMovimento = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fmtCnpj = (d) => d.replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})$/, '$1.$2.$3/$4-$5');
+  const novoId = () => (crypto.randomUUID && crypto.randomUUID()) || String(Date.now()) + Math.random();
+  // "hoje", "amanhã", "em 3 dias" ou "em 12/10", no dia da Bahia.
+  const quandoFecha = (iso) => {
+    const dia = (d) => new Date(new Date(d).getTime() - 3 * 3600000).toISOString().slice(0, 10);
+    const n = Math.round((Date.parse(dia(iso)) - Date.parse(dia(Date.now()))) / 86400000);
+    if (n <= 0) return 'hoje';
+    if (n === 1) return 'amanhã';
+    if (n <= 6) return `em ${n} dias`;
+    return 'em ' + new Date(iso).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', timeZone: 'America/Bahia' });
+  };
+  // Marcos no nosso servidor: mesma lista fechada da home (MARCOS_JORNADA). A página vai junto, então o
+  // funil separa /v2 de /. Sempre '/v2', mesmo servida na "/" pelo sorteio (03/10/2026).
+  const marco = (m) => { try { navigator.sendBeacon('/api/visita-js', new Blob([JSON.stringify({ sid: (window.LC_ATRIBUICAO || {}).sid, pagina: '/radar', marco: m })], { type: 'application/json' })); } catch {} };
+  // Marcos de leitura (23/10/2026, plano L1.G1.3): cada um 1 vez por página, só o nome, nunca dígito nem e-mail.
+  const marcados = new Set();
+  const marco1 = (m) => { if (!marcados.has(m)) { marcados.add(m); marco(m); } };
+
+  // Resposta que não é JSON (Apache durante restart) vira segunda tentativa; 503 = fila cheia, espera e tenta.
+  // SERVIDOR TRAVADO NÃO PERDE O CADASTRO (15/10/2026). Às 13h40 as duas cópias do site travaram por ~2 min: uma empresa
+  // vinda do anúncio C2 tentou se cadastrar duas vezes, tomou 502 nas duas e foi embora. Antes era 1 tentativa extra em
+  // 1,5 s. Agora conexão caída, resposta que não é JSON (página de erro do Apache) e 502/503/504 tentam de novo por até
+  // ~1 min, com a tela de espera aberta. 4xx continua respondendo na hora.
+  const ESPERAS_MS = [1500, 3000, 5000, 8000, 12000, 15000, 15000];
+  async function pedirJson(url, opts, tentativa = 0) {
+    let res, txt;
+    const deNovo = async (msg) => {
+      if (tentativa >= ESPERAS_MS.length) throw new Error(msg);
+      await new Promise((r) => setTimeout(r, ESPERAS_MS[tentativa]));
+      return pedirJson(url, opts, tentativa + 1);
+    };
+    try { res = await fetch(url, opts); txt = await res.text(); }
+    catch { return deNovo('Sem conexão com o servidor. Verifique a internet e tente de novo.'); }
+    let j = null;
+    try { j = JSON.parse(txt); } catch {}
+    if (j === null || [502, 503, 504].includes(res.status)) return deNovo((j && j.erro) || 'O servidor está reiniciando. Tente de novo em alguns segundos.');
+    if (!res.ok) throw Object.assign(new Error(j.erro || 'Não consegui consultar agora. Tente de novo em um minuto.'), { motivo: j.motivo });
+    return j;
+  }
+
+  // O PNCP publica muito em CAIXA ALTA e com prefixo de portal ("[Portal de Compras Públicas] -"): o texto aparece
+  // como gente escreve, sem mudar o que foi publicado.
+  const PEQUENAS = new Set(['de', 'da', 'do', 'das', 'dos', 'e', 'em']);
+  const nomeGente = (s) => String(s || '').toLowerCase().split(/\s+/).map((w, i) => (i && PEQUENAS.has(w)) ? w : w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+  const fraseGente = (s) => {
+    const t = String(s || '').replace(/^\s*\[[^\]]*\]\s*-?\s*/, '').trim();
+    const letras = t.replace(/[^A-Za-zÀ-ÿ]/g, '');
+    const caixaAlta = letras.length > 8 && letras === letras.toUpperCase();
+    const u = caixaAlta ? t.toLowerCase() : t;
+    return u.charAt(0).toUpperCase() + u.slice(1);
+  };
+  // Quanto falta, de verdade: "1 dia e 14 h", "5 h e 20 min", "40 min".
+  const faltam = (iso) => {
+    const min = Math.max(0, Math.round((Date.parse(iso) - Date.now()) / 60000));
+    const d = Math.floor(min / 1440), h = Math.floor((min % 1440) / 60), m = min % 60;
+    if (d) return `${d} dia${d > 1 ? 's' : ''}${h ? ` e ${h} h` : ''}`;
+    if (h) return `${h} h${m ? ` e ${m} min` : ''}`;
+    return `${m} min`;
+  };
+  const local = (a) => [a.municipio ? nomeGente(a.municipio) : '', a.uf].filter(Boolean).join('/');
+
+  // ---------- "assim chega": o cartão do app com uma aberta de hoje ----------
+  pedirJson('/api/destaques').then((d) => {
+    const agora = Date.now();
+    const a = (d.abertasHoje || []).filter((x) => x.encerramento && Date.parse(x.encerramento) >= agora && !/concess|leil[aã]o|aliena[cç]/i.test(x.objeto || ''))
+      .sort((x, y) => Date.parse(x.encerramento) - Date.parse(y.encerramento))[0];
+    if (!a) return;
+    $('zap-cartao').innerHTML = `<span class="fecha">Fecha ${esc(quandoFecha(a.encerramento))}</span><p class="orgao">${esc(nomeGente(a.orgao))}${local(a) ? ' · ' + esc(local(a)) : ''}</p><p class="objeto">${esc(fraseGente(a.objeto))}</p>`;
+    $('zap-cartao').hidden = false;
+  }).catch(() => {});
+
+  // ---------- consulta do CNPJ ----------
+  const inp = $('cnpj');
+  // Dobra e tela (23/10/2026, plano L1.G1.3): no load e sem rolar, o botão do CNPJ inteiro na tela? A faixa de altura e o
+  // aviso de cookies (o analytics.js o põe no DOMContentLoaded, antes do load). Até aqui a dobra era estimativa pelo CSS.
+  addEventListener('load', () => {
+    if (scrollY !== 0) return;
+    const b = $('btn-cnpj').getBoundingClientRect();
+    marco1(b.top >= 0 && b.bottom <= innerHeight ? 'dobra-sim' : 'dobra-nao');
+    marco1(`tela-${Math.min(9, Math.max(6, Math.floor(innerHeight / 100)))}00`);
+    const ck = document.getElementById('aviso-cookies');
+    if (ck) { const c = ck.getBoundingClientRect(); if (c.bottom > 0 && c.top < innerHeight) marco1('cookies-na-tela'); }
+  });
+  inp.addEventListener('input', () => {
+    // CNPJ alfanumérico (22/10/2026): as letras ficam, em maiúscula; com 14 dígitos no campo vale só o numérico, como antes.
+    const v = inp.value.toUpperCase(), n = v.replace(/\D/g, '');
+    const d = (n.length >= 14 ? n : v.replace(/[^0-9A-Z]/g, '')).slice(0, 14);
+    inp.value = d.replace(/^(\w{2})(\w)/, '$1.$2').replace(/^(\w{2})\.(\w{3})(\w)/, '$1.$2.$3').replace(/\.(\w{3})(\w)/, '.$1/$2').replace(/(\w{4})(\w)/, '$1-$2');
+  });
+  inp.addEventListener('focus', () => marco('cnpj-foco'), { once: true });
+  $('lead-wa').addEventListener('focus', () => marco('whatsapp-foco'), { once: true });
+  $('lead-email').addEventListener('focus', () => marco1('email-foco'), { once: true });
+  // Número incompleto avisado ao sair do campo (24/10/2026, rodada 2): no Android, 37% de quem toca no WhatsApp cria a conta,
+  // contra 57% no iPhone (16–22/10), e quem desiste percorre o formulário até o fim (sai ~46 s depois do toque). Antes o aviso
+  // só vinha depois de apertar "Ligar o radar". Mesma frase do envio; campo vazio não acusa nada ao sair, só no envio.
+  const WA_FALTAM = 'Faltam números: digite o WhatsApp com DDD, ex.: (11) 99999-9999.';
+  const erroAoSairDoWa = (valor) => { const n = String(valor || '').replace(/\D/g, '').length; return n && n < 10 ? WA_FALTAM : ''; };
+  $('lead-wa').addEventListener('blur', (ev) => { const m = erroAoSairDoWa(ev.target.value); if (m) $('erro-lead').textContent = m; });
+  // Máscara do WhatsApp enquanto digita: tira o 0 da frente e o +55, e mostra (DD) 99999-9999. O servidor
+  // aceita os dois jeitos; a máscara serve pra pessoa ver que o número está completo antes de apertar.
+  $('lead-wa').addEventListener('input', (ev) => {
+    let d = ev.target.value.replace(/\D/g, '').replace(/^0+/, '');
+    if (d.length > 11 && d.startsWith('55')) d = d.slice(2);
+    d = d.slice(0, 11);
+    if (d.length >= 10) { marco1('whatsapp-completo'); if ($('erro-lead').textContent === WA_FALTAM) $('erro-lead').textContent = ''; }
+    ev.target.value = d.length <= 2 ? d : d.length <= 6 ? `(${d.slice(0, 2)}) ${d.slice(2)}` : `(${d.slice(0, 2)}) ${d.slice(2, d.length - 4)}-${d.slice(-4)}`;
+  });
+  // O CNPJ de exemplo é de uma empresa real que já tem radar: a demonstração mostra o relatório com o
+  // botão de ver o da própria empresa, e fica fora do funil.
+  let exemploAtivo = false;
+  $('exemplo').addEventListener('click', () => { exemploAtivo = true; marco1('exemplo'); inp.value = '07.738.218/0001-97'; $('form-cnpj').requestSubmit(); });
+  inp.addEventListener('input', () => { exemploAtivo = false; });
+  $('ir-cnpj').addEventListener('click', () => { exemploAtivo = false; inp.value = ''; inp.scrollIntoView({ behavior: semMovimento ? 'auto' : 'smooth', block: 'center' }); inp.focus(); });
+  // Com o relatório aberto (03/10/2026), os botões de baixo levam ao pedido, como a barra fixa: antes voltavam
+  // pro campo do CNPJ e a tela tinha dois botões com destinos diferentes.
+  const irProCnpj = (ev) => { ev.preventDefault(); marco('preco-cta');
+    if ($('doc').classList.contains('on') && !exemploAtivo) { $('doc-cta').scrollIntoView({ behavior: semMovimento ? 'auto' : 'smooth', block: 'center' }); setTimeout(() => $('lead-wa')?.focus({ preventScroll: true }), semMovimento ? 0 : 350); return; }
+    inp.scrollIntoView({ behavior: semMovimento ? 'auto' : 'smooth', block: 'center' }); setTimeout(() => inp.focus({ preventScroll: true }), semMovimento ? 0 : 350); };
+  $('btn-preco').addEventListener('click', irProCnpj);
+  $('btn-passos').addEventListener('click', irProCnpj); // o "Como funciona" (/radar): mesmo destino e mesmo marco do botão do preço
+
+  // CNPJ COM DÍGITO ERRADO AVISADO NA HORA (23/10/2026, plano L1.G1.12, sobe 27/10): ~56 por dia viam o cartão "Lendo o CNPJ
+  // na Receita" por um número que não existe, e só depois o erro. Mesma conta do lib/cnpj.js, só no CNPJ todo numérico: o com
+  // letras (alfanumérico) quem confere é o servidor.
+  const cnpjNumericoErrado = (valor) => {
+    const d = String(valor).replace(/\D/g, '');
+    if (/[A-Za-z]/.test(valor) || d.length !== 14) return false;
+    const dv = (base) => { let s = 0, p = base.length - 7; for (const ch of base) { s += Number(ch) * p--; if (p < 2) p = 9; } const r = s % 11; return r < 2 ? 0 : 11 - r; };
+    const d1 = dv(d.slice(0, 12));
+    return /^(\d)\1{13}$/.test(d) || !d.endsWith(`${d1}${dv(d.slice(0, 12) + d1)}`);
+  };
+  let cnpjAtual = null, ufAtual = null, nomeAtual = null;
+  $('form-cnpj').addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    $('erro-cnpj').textContent = ''; $('dica-cnpj').hidden = true;
+    // 22/10/2026: 141 dos 672 "CNPJ recusado" de 7 dias eram o campo vazio (o form é novalidate): o cartão "Lendo o PNCP"
+    // animava e só depois vinha o erro, e a métrica de recusa inflava. Vazio para aqui, com a mesma frase do servidor.
+    if (!inp.value.replace(/\D/g, '')) { $('erro-cnpj').textContent = 'Digite o CNPJ da empresa: são 14 números.'; marco1('cnpj-recusado-vazio'); $('dica-cnpj').hidden = false; inp.focus(); return; }
+    // Os dígitos ficam no campo: quase sempre é um número trocado, e a pessoa corrige ali mesmo.
+    if (cnpjNumericoErrado(inp.value)) { $('erro-cnpj').textContent = 'Tem um número trocado nesse CNPJ: os 2 últimos não batem com os 12 primeiros. Confira no cartão CNPJ ou na nota fiscal.'; marco1('cnpj-recusado-dv'); $('dica-cnpj').hidden = false; inp.focus(); return; }
+    $('ja-tem-radar')?.remove();
+    for (const el of $('doc-cta').querySelectorAll('[data-escondido-ja-tem]')) { el.hidden = false; delete el.dataset.escondidoJaTem; }
+    const btn = $('btn-cnpj'); btn.disabled = true; btn.textContent = 'Analisando…';
+    // Cartão "lendo" (09/10/2026): radar + etapas reais no lugar do relatório enquanto a resposta não chega.
+    $('doc').classList.remove('on');
+    // Só o 1º número da linha (09/10/2026): a linha é "42.005 licitações abertas hoje em mais de 70 sistemas", e tirar
+    // todo não-dígito juntava o 70 no fim — o cartão contava até 4.200.570.
+    const abertasHoje = Number((((document.querySelector('.vivo') || {}).textContent || '').match(/\d[\d.]*/) || ['0'])[0].replace(/\./g, '')) || 0;
+    const lendo = window.LCCarregando ? LCCarregando.iniciar($('doc'), { cnpj: inp.value, abertas: abertasHoje, classe: 'doc on' }) : null;
+    try {
+      const idConsulta = novoId();
+      const j = await pedirJson('/api/relatorio', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ cnpj: inp.value, exemplo: exemploAtivo, eventId: idConsulta, atribuicao: window.LC_ATRIBUICAO }) });
+      if (!exemploAtivo) {
+        try { window.fbq && fbq('track', 'Search', {}, { eventID: idConsulta }); } catch {}
+        try { window.LC_EVENTO && LC_EVENTO('cnpj_consultado', { tipo: j.tipo, ja_tem_radar: !!j.jaTemRadar }, j.cnpj); } catch {}
+      }
+      if (lendo) await lendo.pronto();
+      cnpjAtual = j.cnpj;
+      render(j);
+      // Já tem radar e não assina: os planos na hora, sem passar pelo login. Já assina: a porta da conta.
+      if (j.jaTemRadar && !exemploAtivo) {
+        const cta = $('doc-cta');
+        for (const el of cta.children) if (!el.hidden) { el.hidden = true; el.dataset.escondidoJaTem = '1'; }
+        const aviso = document.createElement('div');
+        aviso.id = 'ja-tem-radar';
+        aviso.className = 'pedido';
+        if (j.assinar && j.assinar.checkout) {
+          aviso.innerHTML = `<p><b>Esse CNPJ já tem radar montado</b>, mas está sem assinatura: o que abre ${relB ? 'pra sua empresa' : 'pro seu ramo'} não está chegando no seu WhatsApp. Escolha como ativar:</p><div id="planos-reconsulta"></div><p class="miudo">Já assinou? <a href="https://licitacerta.com.br/entrar">Entrar na minha conta</a></p>`;
+          cta.prepend(aviso);
+          marco('reconsulta-planos');
+          const alvo = aviso.querySelector('#planos-reconsulta');
+          // `pagar` (12/10/2026): chave que só cria o Pix desta conta. Com ela o Pix sai aqui mesmo (v3), sem ir pra Cakto.
+          if (j.assinar.checkoutAnual) escolherPlano(alvo, { ...j.assinar, id: null, token: j.assinar.pagar || null, soPix: !!j.assinar.pagar });
+          else alvo.innerHTML = `<a class="btn" href="${esc(j.assinar.checkout)}">Ativar meu radar por R$&nbsp;49/mês</a>`;
+          aviso.style.scrollMarginTop = '24px'; aviso.scrollIntoView({ behavior: 'smooth', block: 'start' }); // 07/10/2026: o preço ficava cortado no pé da tela
+        } else {
+          // Já assina (20/12/2026, Thallis): o relatório fica aberto, com o aviso de que já é cliente e o botão de entrar. De 07/10 a
+          // 20/12 ia direto pro /app, e em 30 dias 1 em cada 4 voltava e consultava de novo. O /app manda pro /entrar quem não está logado.
+          aviso.innerHTML = `<p><b>Esse CNPJ já é cliente do LicitaCerta.</b> O radar está ligado e as licitações dele ficam na sua conta.</p><a class="btn" href="https://licitacerta.com.br/app">Entrar na minha conta</a>`;
+          cta.prepend(aviso);
+          marco('reconsulta-entrar');
+        }
+      }
+    } catch (e) {
+      try { if ((e instanceof TypeError || e instanceof ReferenceError) && window.LC_ERRO) LC_ERRO(e.message, 'consulta-cnpj-v6'); } catch {}
+      if (lendo) lendo.falhou();
+      if (e.motivo) { marco1(`cnpj-recusado-${e.motivo}`); $('dica-cnpj').hidden = false; } // o motivo vem do servidor (motivoDoCnpj)
+      $('doc').classList.remove('on'); $('erro-cnpj').textContent = e.message; inp.focus();
+    } finally { btn.disabled = false; btn.textContent = 'Ver minhas licitações'; }
+  });
+
+  const linha = (rot, val, cls) => `<div class="linha-doc"><span class="rot">${rot}</span><span class="val ${cls || ''}">${val}</span></div>`;
+  // Só a maior, nunca a lista inteira: a lista inteira dava motivo pra não voltar amanhã (21/09/2026).
+  function lista(exs, total, fmt) {
+    if (!exs || !exs.length) return '';
+    const resto = total - 1;
+    return `<li><span>${esc(fmt(exs[0]))}</span><span>${brl(exs[0].valor)}</span></li>` + (resto > 0 ? `<li class="mais">+ ${resto} outra${resto === 1 ? '' : 's'} no mesmo período</li>` : '');
+  }
+  const fmtItem = (e) => `${e.orgao} (${e.uf}) · ${(e.nomes || []).join(', ')}`;
+  // O futuro, logo acima do pedido: um número real do que está aberto no ramo, sem dizer quais são.
+  let relogio = null;
+  const pintarAgora = (ab) => {
+    if (!ab || !ab.total) return false;
+    if (relB) pintarB(ab); // no B as abertas viram os cartões do topo; o bloco do A fica escondido
+    const um = ab.total === 1;
+    $('doc-agora').innerHTML = `<b>${ab.total} licitaç${um ? 'ão' : 'ões'} do seu ramo ${um ? 'está aberta' : 'estão abertas'} agora</b>${ab.valor ? `, somando ${brl(ab.valor)}` : ''}. O alerta avisa as novas no seu WhatsApp todo dia útil.`;
+    $('doc-agora').hidden = !!relB;
+    const e = ab.exemplo;
+    if (e && !exemploAtivo) {
+      marco1('aberta-exibida');
+      if (e.uf && ufAtual && e.uf !== ufAtual) marco1('aberta-outra-uf');
+      const resto = ab.total - 1;
+      $('doc-aberta').innerHTML = `<div class="aberta"><div class="aberta-cab"><span>Aberta agora no seu ramo</span><span class="fecha" id="aberta-fecha">Fecha em ${esc(faltam(e.encerramento))}</span></div>
+        <p class="orgao">${esc(nomeGente(e.orgao))}${local(e) ? ' · ' + esc(local(e)) : ''}</p>
+        <p class="objeto">${esc(fraseGente(e.objeto))}</p>
+        ${(e.itens || []).length ? `<p class="batem"><b>Itens do seu ramo:</b> ${esc(e.itens.map(fraseGente).join('; '))}</p>` : ''}
+        <div class="aberta-pe"><b>${e.valor ? brl(e.valor) : 'Valor não informado'}</b></div></div>
+        ${resto > 0 ? `<div class="travadas" aria-label="Outras licitações abertas do seu ramo, liberadas com o radar"><div class="borrada"></div><div class="borrada"></div><p><b>+ ${resto} aberta${resto === 1 ? '' : 's'} agora do seu ramo.</b> Ative o alerta e receba no seu WhatsApp.</p></div>` : ''}`;
+      $('doc-aberta').hidden = !!relB; if (window.LCNova) LCNova.entenda({ quem: nomeGente(e.orgao) + (local(e) ? ', ' + local(e) : ''), itens: (e.itens || []).map(fraseGente), objeto: fraseGente(e.objeto), valor: e.valor ? brl(e.valor) : '' }, ateQuando(e.encerramento));
+      const tique = () => {
+        const txt = `A primeira fecha em ${faltam(e.encerramento)}`;
+        // Na reconsulta o bloco do pedido some (07/10/2026): sem o elemento, o relógio só não escreve.
+        const pv = $('prazo-vivo'); if (pv) { pv.textContent = txt; pv.hidden = false; }
+        const f = $('aberta-fecha'); if (f) f.textContent = `Fecha em ${faltam(e.encerramento)}`;
+      };
+      clearInterval(relogio); tique(); relogio = setInterval(tique, 60000);
+    }
+    rotuloBotao();
+    return true;
+  };
+  // RELATÓRIO B (01/11/2026, Thallis: "eu quero saber só as da minha empresa"; lib/titulo-home.js bracoDoRelatorio). Só o
+  // tipo 'ramo' e só quando o servidor manda relatorio 'b': o que está aberto agora pra empresa (até 3 cartões), quantas mais,
+  // e o passado numa linha. Nada aberto: o passado é o título. Pedido, planos e marcos iguais ao A. Igual na v6.html.
+  // <relatorio-b>
+  let relB = null;
+  const ateQuando = (iso) => { const d = new Date(iso), o = { timeZone: 'America/Bahia' }; return `${d.toLocaleDateString('pt-BR', { ...o, day: '2-digit', month: '2-digit' })} às ${d.toLocaleTimeString('pt-BR', { ...o, hour: '2-digit', minute: '2-digit' })}`; };
+  function pintarB(ab) {
+    const j = relB, br = j.brasil, base = br || j.naUf, n = base.compras;
+    const onde = br ? ' no Brasil' : j.uf ? ` em ${j.uf}` : '', quando = j.periodo ? `Em ${j.periodo}` : 'Nos últimos meses';
+    const passado = n ? `${quando}, ${n} licitaç${n === 1 ? 'ão era' : 'ões eram'} pra sua empresa${onde}, e nenhuma ficou com o seu CNPJ.` : `${quando}, não achei licitação pra sua empresa${onde}.`;
+    if (!ab || !ab.total) {
+      $('doc-titulo').textContent = passado;
+      $('doc-empresa').textContent = j.nome ? cap(j.nome) : '';
+      $('doc-linhas').innerHTML = n ? linha(`Valor estimado dessas licitações${j.aproximado ? ' (busca ampla)' : ''}`, brl(base.valor), 'perda') : '';
+      $('doc-itens').innerHTML = n ? lista(base.exemplos, n, fmtItem) : '';
+      return;
+    }
+    const rg = ab.regiao, um = ab.total === 1, carimbo = $('carimbo');
+    carimbo.className = 'carimbo verde';
+    $('doc-empresa').textContent = ''; $('doc-itens').innerHTML = '';
+    // `perto` e `casou` só existem no cartão da região: é o porquê de cada licitação estar ali.
+    const perto = (e) => (e.km == null ? '' : e.km < 1 ? ' · na sua cidade' : ` · a ${e.km} km de você`);
+    const casou = (e) => [e.termo, ...(e.itens || []).map(fraseGente)].filter(Boolean).join('; ');
+    const cartao = (e) => `<div class="aberta b"><div class="aberta-cab"><span>${esc((local(e) || 'Aberta agora') + (rg ? perto(e) : ''))}</span><span class="fecha">Propostas até ${esc(ateQuando(e.encerramento))}</span></div>
+        <p class="orgao">${esc(nomeGente(e.orgao))}</p>
+        <p class="objeto">${esc(fraseGente(e.objeto))}</p>${rg && casou(e) ? `
+        <p class="batem"><b>Casou com:</b> ${esc(casou(e))}</p>` : ''}
+        <div class="aberta-pe"><b>${e.valor ? brl(e.valor) : 'Valor não informado'}</b>${e.valor ? '<span class="miudo">valor estimado</span>' : ''}</div></div>`;
+    if (!rg) {
+      const exs = (ab.exemplos || [ab.exemplo]).filter(Boolean).slice(0, 3), mais = ab.total - exs.length;
+      $('doc-titulo').textContent = `${ab.total} licitaç${um ? 'ão aberta' : 'ões abertas'} agora pra ${nomeAtual ? cap(nomeAtual) : 'sua empresa'}`;
+      carimbo.textContent = um ? 'Aberta agora' : 'Abertas agora';
+      // A conta da região ainda está na fila: a página pergunta de novo e troca este aviso pelos cartões.
+      $('doc-linhas').innerHTML = (ab.calculando ? '<p class="agora">Procurando as mais perto da sua empresa…</p>' : exs.map(cartao).join('')
+        + (exs.length && mais > 0 ? `<p class="agora"><b>E mais ${mais} aberta${mais === 1 ? '' : 's'} pra você.</b></p>` : ''))
+        + `<p class="passado">${esc(passado)}</p>`;
+      return;
+    }
+    // PERTO DA EMPRESA (28/11/2026): o que está aberto a até 150 km da cidade do CNPJ, o porquê de cada uma, e as
+    // seguintes só com o órgão. Nada no raio: as do estado, dito no título. Poucas: diz que são poucas.
+    marco1('relatorio-b-regiao');
+    const N = rg.total, s = N === 1 ? '' : 's', mais = N - rg.exemplos.length, onde2 = rg.foraDaRegiao ? 'no seu estado' : 'na sua região';
+    $('doc-titulo').textContent = rg.foraDaRegiao
+      ? `Nenhuma licitação aberta a até ${rg.km} km de ${rg.cidade} agora. Em ${j.uf}: ${N} aberta${s} pra sua empresa`
+      : `${N} licitaç${N === 1 ? 'ão aberta' : 'ões abertas'} agora a até ${rg.km} km de ${rg.cidade}`;
+    carimbo.textContent = N <= 3 ? 'Poucas, mas são estas' : 'Abertas agora';
+    const prova = n && base.exemplos && base.exemplos[0] ? ` Uma delas: ${fmtItem(base.exemplos[0])}, ${brl(base.exemplos[0].valor)}.` : '';
+    $('doc-linhas').innerHTML = `<p class="agora">${rg.valor ? `Somando <b>${brl(rg.valor)}</b> em valor estimado. ` : ''}No Brasil inteiro: ${ab.total} aberta${um ? '' : 's'} pra sua empresa.</p>`
+      + rg.exemplos.map(cartao).join('')
+      + (mais > 0 ? `<div class="travadas" aria-label="Outras licitações abertas, liberadas com o radar">${rg.travadas.map((t) => `<p><b>${esc(nomeGente(t.orgao))}</b>${local(t) ? ' · ' + esc(local(t)) : ''}</p><div class="borrada"></div>`).join('')}<p><b>+ ${mais} aberta${mais === 1 ? '' : 's'} agora ${onde2}.</b> Ative o alerta e receba no seu WhatsApp.</p></div>` : '')
+      + `<p class="passado">${esc(passado + prova)}</p>`
+      + (j.secundario && j.cnaeDescricao ? `<p class="passado">Este resultado veio de outra atividade do seu CNPJ: ${esc(cap(j.cnaeDescricao))}.</p>` : '');
+  }
+  // </relatorio-b>
+  // O botão diz o plano marcado; com prazo de hoje ou amanhã, diz "hoje".
+  const planoMarcado = () => (document.querySelector('input[name="plano"]:checked') || {}).value || 'anual';
+  function rotuloBotao() {
+    const ab = ultimoAb;
+    const prazo = ab && ab.proximoPrazo ? quandoFecha(ab.proximoPrazo) : null;
+    const hoje = !exemploAtivo && (prazo === 'hoje' || prazo === 'amanhã');
+    const btn = $('btn-lead'); // some com o formulário depois do cadastro
+    // 13/10/2026: o plano volta pro formulário e o preço volta pro botão, como na semana recorde (06–12/10). De 12/10
+    // 19:26 a 13/10 14h a v3 escondeu os dois ("Ligar o meu radar", plano depois do cadastro): o cadastro dobrou (20% → 40%
+    // das consultas) e o pagamento desabou (93% → 17% dos cadastros foram pagar; 81 de 97 viram os planos e saíram).
+    // Botão sem preço é lido como grátis — a mesma quebra de expectativa que o preço no botão consertou em 14/09.
+    if (btn) btn.innerHTML = `Ativar o alerta por ${planoMarcado() === 'anual' ? 'R$&nbsp;397/ano' : 'R$&nbsp;49/mês'}`;
+  }
+  let ultimoAb = null;
+  for (const r of document.querySelectorAll('input[name="plano"]')) r.addEventListener('change', () => {
+    for (const o of document.querySelectorAll('.opcao')) o.classList.toggle('on', o.querySelector('input').checked);
+    marco1(`plano-escolhido-${r.value === 'mensal' ? 'mensal' : 'anual'}`);
+    rotuloBotao();
+  });
+
+  function render(j) {
+    const doc = $('doc'); doc.classList.remove('on'); void doc.offsetWidth;
+    ufAtual = j.uf || null; // o relatório do vencedor não traz a UF: sem ela, o "aberta-outra-uf" não marca
+    nomeAtual = /[A-Za-zÀ-ÿ]/.test(j.nome || '') ? j.nome : null; // sem letra é o próprio CNPJ, que o vencedor usa de reserva
+    $('doc-cnpj').textContent = fmtCnpj(j.cnpj);
+    $('form-lead').hidden = exemploAtivo; $('exemplo-aviso').hidden = !exemploAtivo;
+    $('doc-empresa').textContent = j.nome ? cap(j.nome) : '';
+    const carimbo = $('carimbo'); carimbo.className = 'carimbo';
+    let titulo = '', linhas = '', itens = '';
+    if (j.tipo === 'vencedor') {
+      const oQue = (j.ganhou.termos || []).slice(0, 3).map((s) => String(s).toLowerCase()).join(', ');
+      titulo = j.perdeu.compras
+        ? `Vocês venceram ${j.ganhou.compras} licitaç${j.ganhou.compras === 1 ? 'ão' : 'ões'} com ${oQue}. Outras ${j.perdeu.compras} que eram pra vocês ficaram com outros fornecedores.`
+        : `Vocês venceram ${j.ganhou.compras} licitaç${j.ganhou.compras === 1 ? 'ão' : 'ões'} com ${oQue}, e nenhuma outra que era pra vocês, na sua região, ficou com terceiros.`;
+      linhas = linha('Vencidas por vocês (valor estimado dos itens)', brl(j.ganhou.valor), 'ganho') + linha('Do seu ramo, na sua região, que ficaram com outros ou desertas', brl(j.perdeu.valor), 'perda');
+      itens = lista(j.perdeu.exemplos, j.perdeu.compras, (e) => `${e.orgao} (${e.uf})${(e.nomes || []).length ? ' · ' + e.nomes.join(', ') : ''}`);
+      carimbo.textContent = j.perdeu.compras ? 'Fecharam sem você' : 'Em dia';
+      if (!j.perdeu.compras) carimbo.classList.add('verde');
+    } else if (j.tipo === 'ramo') {
+      const ramo = j.cnaeDescricao ? cap(j.cnaeDescricao) : 'o seu ramo';
+      const n = j.naUf.compras, br = j.brasil;
+      $('doc-empresa').textContent = [j.nome ? cap(j.nome) : '', `ramo: ${ramo}${j.aproximado ? ' (busca ampla)' : ''}`].filter(Boolean).join(' · ');
+      if (br) {
+        // Estado magro, Brasil não (27/09/2026): o número do Brasil é real, e o filtro por estado se ajusta.
+        titulo = `No Brasil, ${br.compras} licitações eram pra sua empresa. Em ${j.uf}, ${n ? `só ${n}` : 'nenhuma'}, e o radar pode olhar outros estados.`;
+        linhas = linha(j.aproximado ? 'Pedidos do seu ramo no Brasil (busca ampla)' : 'Pedidos do seu ramo no Brasil', brl(br.valor), 'perda');
+        itens = lista(br.exemplos, br.compras, fmtItem);
+        carimbo.textContent = j.aproximado ? 'Busca ampla' : 'Fecharam sem você';
+      } else if (!n) {
+        titulo = `Em ${j.uf || 'seu estado'}, não achei licitação do seu ramo no período.`;
+        carimbo.textContent = 'Pouco movimento'; carimbo.classList.add('frio');
+      } else {
+        titulo = `Em ${j.uf}, ${n} licitaç${n === 1 ? 'ão era' : 'ões eram'} pra sua empresa, e nenhuma ficou com o seu CNPJ.`;
+        linhas = linha(j.aproximado ? 'Pedidos do seu ramo na sua UF (busca ampla)' : 'Pedidos do seu ramo na sua UF', brl(j.naUf.valor), 'perda');
+        itens = lista(j.naUf.exemplos, n, fmtItem);
+        carimbo.textContent = j.aproximado ? 'Busca ampla' : 'Fecharam sem você';
+      }
+    } else {
+      titulo = `${j.cnaeDescricao ? cap(j.cnaeDescricao) : 'Seu ramo'}: ainda não mapeei os itens que esse ramo vende. Faço em até 1 dia útil.`;
+      carimbo.textContent = 'Mapeando'; carimbo.classList.add('frio');
+    }
+    $('doc-titulo').textContent = titulo;
+    $('doc-linhas').innerHTML = linhas; $('doc-itens').innerHTML = itens;
+    // 09/10/2026: depois do cadastro o formulário vira a mensagem de "radar montado" e o prazo-vivo some junto. Consultar
+    // outro CNPJ na mesma página quebrava aqui (3 erros seguidos de um iPhone no Instagram, 12h32).
+    $('doc-agora').hidden = true; $('doc-aberta').hidden = true; const pvz = $('prazo-vivo'); if (pvz) pvz.hidden = true; clearInterval(relogio);
+    ultimoAb = j.abertasAgora || null;
+    relB = j.tipo === 'ramo' && j.relatorio === 'b' && !exemploAtivo ? j : null;
+    { const bt = $('brasil-todo'); if (bt) { bt.hidden = !(j.ufbr === 'b' && !exemploAtivo); if (!bt.hidden) marco1('brasil-todo-visto'); } } // teste Brasil todo: só o lado B vê a linha
+    if (relB) pintarB(null); // o passado no lugar do A; as abertas, se houver, entram logo abaixo (pintarAgora)
+    pintarAgora(j.abertasAgora);
+    // 10/10/2026: saiu o "mandar pro sócio no WhatsApp". Tirava a pessoa do site na hora de decidir e, em 4 semanas,
+    // trouxe 4 visitas e nenhuma venda.
+    // A conta do "abertas agora" pode estar na fila do servidor: pergunta mais algumas vezes.
+    // No B a conta da região (`calculando`) também pode estar na fila: mais 2 perguntas e, se não vier, ficam os cartões de antes.
+    const falta = (ab) => !ab || !!(relB && ab.calculando);
+    if (falta(j.abertasAgora) && j.cnae && !exemploAtivo) {
+      const cnpjDaVez = cnpjAtual, tinha = !!j.abertasAgora; let tentativas = 0, esperas = 0;
+      const perguntar = async () => {
+        if (cnpjAtual !== cnpjDaVez) return;
+        if (ultimoAb ? ++esperas > 2 : ++tentativas > 6) { if (ultimoAb) pintarAgora({ ...ultimoAb, calculando: false }); else marco1('aberta-nunca'); return; }
+        try {
+          const r = await (await fetch(`/api/abertas-agora?cnae=${encodeURIComponent(j.cnae)}&uf=${encodeURIComponent(j.uf || '')}${relB && j.cidade ? '&cidade=' + encodeURIComponent(j.cidade) : ''}${relB ? '&relatorio=b' : ''}`)).json();
+          if (r.abertasAgora && cnpjAtual === cnpjDaVez) {
+            const primeira = !tinha && !ultimoAb;
+            ultimoAb = r.abertasAgora;
+            if (pintarAgora(r.abertasAgora) && primeira) marco('abertas-agora-tardio');
+            if (!falta(r.abertasAgora)) return;
+          }
+        } catch {}
+        setTimeout(perguntar, 3000);
+      };
+      setTimeout(perguntar, 2500);
+    }
+    doc.classList.add('on'); if (window.LCNova) LCNova.abriu(j);
+    sincronizarBarra();
+    doc.scrollIntoView({ behavior: semMovimento ? 'auto' : 'smooth', block: 'start' });
+    if (!exemploAtivo) marco('relatorio-exibido');
+    if (relB) marco('relatorio-b');
+    rotuloBotao();
+  }
+
+  // ---------- barra fixa no celular ----------
+  const barra = $('barra-cta'), barraBtn = $('barra-btn');
+  let ctaVisivel = false, ctaVisivelMarcado = false;
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver((ents) => {
+      ctaVisivel = ents.some((e) => e.isIntersecting);
+      if (ctaVisivel && !ctaVisivelMarcado && !exemploAtivo && $('doc').classList.contains('on')) { ctaVisivelMarcado = true; marco('cta-visivel'); }
+      sincronizarBarra();
+    }, { threshold: 0.15 }).observe($('doc-cta'));
+    // O campo do WhatsApp e o botão INTEIROS na tela (23/10/2026, plano L1.G1.3): o cta-visivel marca 15% do bloco.
+    for (const [id, nome] of [['lead-wa', 'wa-visivel'], ['btn-lead', 'botao-visivel']]) {
+      new IntersectionObserver((ents) => {
+        if (ents.some((e) => e.intersectionRatio >= 0.99) && !exemploAtivo && $('doc').classList.contains('on')) marco1(nome);
+      }, { threshold: 1 }).observe($(id));
+    }
+  }
+  function sincronizarBarra() {
+    // Fora enquanto a pessoa digita num campo do pedido (24/10/2026, rodada 2): no app do Instagram e do Facebook o teclado
+    // encolhe a página e a barra subia junto, por cima do formulário; o toque nela só voltava pro campo do WhatsApp. Só campo
+    // de digitar (revisão, 24/10): no Android o plano tocado também fica em foco, e a barra sumia de vez se a pessoa rolasse.
+    const foco = document.activeElement;
+    const ligada = $('doc').classList.contains('on') && !ctaVisivel && !($('form-lead').contains(foco) && /^(tel|email|text)$/.test(foco.type));
+    barra.classList.toggle('on', ligada);
+    barra.setAttribute('aria-hidden', String(!ligada));
+    barra.inert = !ligada;
+    barraBtn.textContent = exemploAtivo ? 'Ver o relatório da minha empresa' : 'Ativar o alerta';
+    const comRelatorio = $('doc').classList.contains('on') && !exemploAtivo;
+    $('btn-preco').textContent = comRelatorio ? 'Ativar o alerta' : 'Ver minhas licitações';
+    $('btn-passos').textContent = comRelatorio ? 'Ativar o alerta' : 'Ver minhas licitações';
+    $('preco-nota').hidden = comRelatorio;
+  }
+  barraBtn.addEventListener('click', () => {
+    if (exemploAtivo) { $('ir-cnpj').click(); return; }
+    marco('barra-clique'); if (window.LCNova && LCNova.ir('plano')) return;
+    $('doc-cta').scrollIntoView({ behavior: semMovimento ? 'auto' : 'smooth', block: 'center' });
+    setTimeout(() => $('lead-wa')?.focus({ preventScroll: true }), semMovimento ? 0 : 350);
+  });
+  for (const tipo of ['focusin', 'focusout']) $('form-lead').addEventListener(tipo, () => sincronizarBarra());
+
+  // ---------- teclado do Android: o "Ligar o radar" acima dele (24/10/2026, rodada 2) ----------
+  // Quem desiste no Android para no fim do formulário, e com o teclado aberto o botão fica embaixo dele. Quando o teclado
+  // abre ou troca (resize do visualViewport) e enquanto o navegador assenta a página (scroll, até 1 s depois), rola só o que
+  // falta pro botão caber acima dele, sem tirar da tela o campo em que a pessoa digita: o navegador traria o campo de volta
+  // na tecla seguinte e a página pularia. Com o WhatsApp em foco num Android de 360 px não cabe tudo (do campo ao fim do
+  // botão são ~550 px; acima do teclado sobram ~400): ali o campo sobe pro topo e vale o "enviar" do teclado (enterkeyhint).
+  // iPhone fora: no toque direto ele cria a conta como na semana recorde (56,8% × 55,9%).
+  function quantoRolar(botao, campo, vv) {
+    const topo = vv.offsetTop + 12, fundo = vv.offsetTop + vv.height - 12;
+    return Math.max(0, Math.min(botao.bottom - fundo, campo.top - topo));
+  }
+  const vv = window.visualViewport;
+  if (vv && /Android/i.test(navigator.userAgent)) {
+    let ajustarAte = 0, alturaVv = vv.height;
+    const ajustar = () => {
+      const btn = $('btn-lead'), campo = document.activeElement;
+      if (!btn || btn.hidden || btn.disabled || campo === btn || !$('form-lead').contains(campo)) return;
+      const dy = quantoRolar(btn.getBoundingClientRect(), campo.getBoundingClientRect(), vv);
+      if (dy > 1) scrollBy({ top: dy, behavior: 'instant' }); // instantâneo: o html rola suave, e cada passo chamaria isto de novo
+    };
+    $('form-lead').addEventListener('focusin', () => { ajustarAte = Date.now() + 1000; setTimeout(ajustar, 400); });
+    // Só o teclado (abre, fecha ou muda mais de 150 px) reabre a janela de 1 s (revisão, 24/10/2026). A barra de endereço do
+    // Chrome (~56 px) também muda a altura quando a pessoa rola e, com um campo ainda em foco (o plano marcado, o teclado
+    // baixado pelo voltar), puxava a página ~300 px de volta pro botão no meio da rolagem.
+    vv.addEventListener('resize', () => { if (Math.abs(vv.height - alturaVv) > 150) ajustarAte = Date.now() + 1000; alturaVv = vv.height; if (Date.now() < ajustarAte) ajustar(); });
+    vv.addEventListener('scroll', () => { if (Date.now() < ajustarAte) ajustar(); });
+  }
+
+  // ---------- rastro do clique: vai junto no cadastro ----------
+  const rastro = new URLSearchParams(location.search);
+  const CHAVES_RASTRO = ['origem', 'gclid', 'fbclid', 'ttclid', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'];
+  const rastroUrl = { ...(window.LC_RASTRO || {}), ...Object.fromEntries(CHAVES_RASTRO.filter((k) => rastro.get(k)).map((k) => [k, rastro.get(k)])) };
+
+  // ---------- cadastro (WhatsApp) e planos ----------
+  $('form-lead').addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const f = ev.target; $('erro-lead').textContent = '';
+    // Os planos são desenhados dentro deste form: Enter no campo de produtos dispara o submit sem o campo do WhatsApp.
+    if (!f.whatsapp) return;
+    if (exemploAtivo || !cnpjAtual) { $('erro-lead').textContent = 'Digite o CNPJ da sua empresa lá em cima primeiro.'; return; }
+    const digitosWa = String(f.whatsapp.value || '').replace(/\D/g, '').length;
+    if (digitosWa < 10) {
+      $('erro-lead').textContent = digitosWa ? WA_FALTAM : 'Digite o seu WhatsApp com DDD aqui em cima: é por ele que o radar chega.';
+      marco(digitosWa ? 'whatsapp-curto' : 'whatsapp-vazio');
+      f.whatsapp.focus(); f.whatsapp.scrollIntoView({ behavior: semMovimento ? 'auto' : 'smooth', block: 'center' });
+      return;
+    }
+    // E-mail junto do WhatsApp (10/10/2026, Thallis: "pede email e whatsapp antes de jogar pro checkout da Cakto... ele
+    // já aproveita e não vai precisar digitar lá"). O checkout da Cakto abre com o e-mail preenchido; na /v3 o Pix sai
+    // direto com ele. O celular a Cakto não preenche pelo link (12 formatos testados em 10/10).
+    // 12/10/2026: o campo saiu do formulário (derrubou o cadastro pela metade; ver checkout-pix.js). 13/10: voltou OPCIONAL —
+    // vazio passa; preenchido errado segura, porque um e-mail errado é tão perdido quanto nenhum.
+    const emailLead = f.email ? String(f.email.value || '').trim() : '';
+    if (emailLead && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emailLead)) {
+      $('erro-lead').textContent = 'Confira o e-mail: falta algo, ex.: voce@empresa.com.br. Se preferir, deixe em branco.';
+      marco('email-invalido');
+      f.email.focus(); f.email.scrollIntoView({ behavior: semMovimento ? 'auto' : 'smooth', block: 'center' });
+      return;
+    }
+    // Enviado pelo "enviar" do teclado (24/10/2026): o campo fica em foco e o teclado cobria o cartão "Preparando o seu alerta".
+    if (f.contains(document.activeElement)) document.activeElement.blur();
+    const btn = $('btn-lead'); btn.disabled = true; btn.textContent = 'Preparando o seu alerta…';
+    // Cartão animado enquanto o cadastro sai (10/10/2026, Thallis): a espera era só o botão apagado. Some sozinho
+    // quando o formulário vira o pagamento; no erro, volta o botão.
+    const montando = window.LCCarregando ? LCCarregando.iniciar(btn, { titulo: 'Preparando o seu alerta', sub: 'leva só alguns segundos', compacto: true, rolar: false,
+      passos: ['Guardando o seu WhatsApp', 'Separando as licitações abertas do seu ramo', 'Ligando os avisos do dia', 'Preparando o pagamento'] }) : null;
+    if (montando) btn.hidden = true;
+    // Enviou, deu erro, já tinha conta (12/10/2026): entre "tocou no WhatsApp" e "cadastrou" sumiam 13 de 24 sem rastro.
+    marco('cadastro-enviado');
+    if (emailLead) marco('email-preenchido'); // 13/10: quantos deixam o e-mail opcional
+
+    try {
+      const idLead = novoId();
+      // O nome que o relatório mostrou vai junto (23/10/2026, plano L1.G1.7): com a Receita fora na hora do cadastro, o
+      // servidor pedia "Diga o nome da empresa." numa tela sem esse campo.
+      const j = await pedirJson('/api/cliente', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ cnpj: cnpjAtual, ...(nomeAtual ? { nome: nomeAtual } : {}), whatsapp: f.whatsapp.value, email: emailLead, expresso: true, eventId: idLead, ...(window.LC_RAMO ? { ramos: [{ cnae: window.LC_RAMO }] } : {}), ...rastroUrl, atribuicao: window.LC_ATRIBUICAO }) });
+      try { window.LC_EVENTO && LC_EVENTO('radar_criado', { via: 'expresso-v6' }, j.id || null); } catch {}
+      try { window.LC_META_PESSOA && LC_META_PESSOA({ whatsapp: f.whatsapp.value, email: emailLead || '' }); } catch {}
+      try { window.fbq && fbq('track', 'Lead', { value: 49, currency: 'BRL' }, { eventID: idLead }); } catch {}
+      try { window.ttq && ttq.track('CompleteRegistration', {}, { event_id: idLead }); ttq.track('AddToCart', {}, { event_id: idLead + '-atc' }); } catch {}
+      if (j.reenviado) { marco('cadastro-ja-tinha'); f.innerHTML = `<p class="ok">${esc(j.mensagem)}</p><a class="btn sec" href="https://licitacerta.com.br/entrar">Entrar na minha conta</a>`; return; }
+      if (j.posCadastro === 'radar') { location.href = `${j.url}?novo=1`; return; }
+      if (j.checkout && j.checkoutAnual) { irPagar(f, j, planoMarcado(), montando); return; }
+      if (!j.checkout) { f.innerHTML = `<p class="ok">Seu alerta está pronto.</p>${j.token ? acessoNaTela(j) : ''}<a class="btn sec" href="https://licitacerta.com.br/entrar">Entrar na minha conta</a>`; return; }
+      const idCheckout = novoId();
+      try { window.gtag && gtag('event', 'begin_checkout', { currency: 'BRL', value: 49, origem: rastroUrl.origem || 'direto' }); } catch {}
+      try { window.fbq && fbq('track', 'InitiateCheckout', { value: 49, currency: 'BRL' }, { eventID: idCheckout }); } catch {}
+      try { window.ttq && ttq.track('InitiateCheckout', { value: 49, currency: 'BRL' }, { event_id: idCheckout }); } catch {}
+      try { fetch('/api/checkout-iniciado', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ token: j.token, eventId: idCheckout, etapa: 'redirect-cakto' }), keepalive: true }); } catch {}
+      if (window.LC_CHECKOUT_PROPRIO && j.token) { abrirPagamento(f, montando, { form: f, j, plano: 'mensal', valor: (j.precos && j.precos.mensal) || 49, url: j.checkout }); return; }
+      if (j.checkout) location.href = j.checkout;
+    } catch (e) {
+      // Erro de código vai como cadastro-whatsapp-v6; recusa do servidor (número inválido, limite) vai com o texto que a
+      // pessoa leu, pra saber o motivo e não só que falhou. Sem dígito: a mensagem pode repetir o número ou o CNPJ.
+      try { if (window.LC_ERRO) LC_ERRO(String(e.message).replace(/\d/g, '#').slice(0, 200), (e instanceof TypeError || e instanceof ReferenceError) ? 'cadastro-whatsapp-v6' : 'cadastro-recusado-v6'); } catch {}
+      marco('cadastro-erro');
+      if (montando) montando.falhou(); btn.hidden = false;
+      $('erro-lead').textContent = e.message; btn.disabled = false; rotuloBotao();
+      // Receita sem CNAE (23/10/2026, plano L1.G1.7): o servidor pede o que a empresa vende e esta tela não tem o campo. Só no
+      // erro, o /comecar com o CNPJ, que tem "O que exatamente sua empresa vende".
+      if (/Escreva o que vocês vendem/.test(e.message) && cnpjAtual) {
+        const a = document.createElement('a'); a.href = `/comecar?cnpj=${encodeURIComponent(cnpjAtual)}`; a.textContent = 'Escrever o que vocês vendem';
+        $('erro-lead').append(' ', a);
+      }
+    }
+  });
+
+  // O plano veio marcado no cartão (v6): o cadastro já leva pro pagamento dele. Mesmos eventos e o mesmo marco
+  // da tela de planos, pra o funil por tela ler a v6 igual às outras.
+  function irPagar(f, j, plano, montando) {
+    const mensal = (j.precos && j.precos.mensal) || 49;
+    const anual = (j.precos && j.precos.anual) || 397;
+    const valor = plano === 'anual' ? anual : mensal;
+    const url = plano === 'anual' ? j.checkoutAnual : j.checkout;
+    marco('planos-exibidos');
+    const sinais = (plano, valor) => {
+      const idCheckout = novoId();
+      try { window.LC_EVENTO && LC_EVENTO('plano_escolhido', { plano, valor }, j.id || null); } catch {}
+      try { window.gtag && gtag('event', 'begin_checkout', { currency: 'BRL', value: valor, origem: rastroUrl.origem || 'direto' }); } catch {}
+      try { window.fbq && fbq('track', 'InitiateCheckout', { value: valor, currency: 'BRL' }, { eventID: idCheckout }); } catch {}
+      try { window.ttq && ttq.track('InitiateCheckout', { value: valor, currency: 'BRL' }, { event_id: idCheckout }); } catch {}
+      if (j.token) { try { fetch('/api/checkout-iniciado', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ token: j.token, eventId: idCheckout, etapa: `plano-${plano}`, valor }), keepalive: true }); } catch {} }
+    };
+    // /v3 (10/10/2026): o pagamento sai aqui mesmo, sem ir pra Cakto (web/checkout-pix.js). 13/10/2026: de volta ao fluxo da
+    // semana recorde — o plano vem do formulário e o Pix sai na hora, sem a tela de escolha no meio (que segurava 83% dos
+    // cadastros). A troca de plano continua no pagamento ("Prefiro o plano mensal"), pra quem deixou o anual marcado.
+    sinais(plano, valor);
+    if (window.LC_CHECKOUT_PROPRIO && j.token) { abrirPagamento(f, montando, { form: f, j, plano, valor, url }); return; }
+    f.innerHTML = `<p class="ok">Seu alerta está pronto. Abrindo o pagamento…</p><a class="btn" href="${esc(url)}">Concluir e ligar o radar</a>`;
+    f.querySelector('#ver-radar-antes')?.addEventListener('click', () => marco('ver-radar-antes'));
+    location.href = url;
+  }
+
+  // Pagamento na folha (22/10/2026): com a ValidaPay, o checkout-pix.js abre a folha por cima e devolve o formulário como
+  // estava, com o cartão "Preparando o seu alerta" girando e o botão escondido. Quem fechava a folha (X, Esc, toque fora) ficava
+  // sem caminho: 36 de 48 que abriram a folha em 22/10 não pagaram, e nenhum reabriu. Se o Pix foi desenhado no próprio
+  // formulário, o botão já sumiu e nada muda aqui.
+  function abrirPagamento(f, montando, args) {
+    window.LC_CHECKOUT_PROPRIO(args);
+    if (!f.querySelector('#btn-lead')) return;
+    if (montando) montando.falhou();
+    f.innerHTML = '<p class="ok">Seu alerta está pronto.</p><button type="button" class="btn" id="reabrir-pagamento">Abrir o pagamento</button>';
+    f.querySelector('#reabrir-pagamento').addEventListener('click', () => window.LC_CHECKOUT_PROPRIO(args)); // a folha grava compra-aberta-* de novo
+  }
+
+  // O link e a senha também aparecem na tela: parte dos números não recebe o WhatsApp (24/09/2026).
+  function acessoNaTela(j) {
+    const link = `${location.origin}/r/${j.token}`;
+    return `<div class="acesso-tela"><b>Guarde seu acesso</b> (também vai pro seu WhatsApp):<br><a href="${esc(link)}">${esc(link)}</a>${j.senhaGerada ? `<br>senha: <b class="mono">${esc(j.senhaGerada)}</b>` : ''}</div>`;
+  }
+
+  // Os dois planos no lugar do formulário; o InitiateCheckout sai na escolha, com o valor do plano.
+  function escolherPlano(alvo, j) {
+    const mensal = (j.precos && j.precos.mensal) || 49;
+    const anual = (j.precos && j.precos.anual) || 397;
+    const porMes = Math.round(anual / 12);
+    const meses = Math.max(0, Math.floor(12 - anual / mensal));
+    // TELA DE PLANOS = A DA V1, palavra por palavra (04/10/2026). No sorteio, de quem se cadastrou: v1 71% escolheram
+    // plano e 19% o anual; v2 (mensal primeiro + texto do Pix Automático) 46% e 4%. As outras telas são da v2.
+    alvo.innerHTML = `<p class="ok">Seu alerta está pronto. Falta ligar: escolha como pagar.</p>
+      <div class="planos">
+        <button type="button" class="plano destaque" data-plano="anual">
+          <span class="selo">melhor preço</span>
+          <span class="valor">R$ ${anual} por ano</span>
+          <span class="desc">${meses > 0 ? `${meses} meses de graça — ` : ''}sai por R$ ${porMes} no mês · pagamento único, uma vez por ano · inclui de brinde o Kit Primeira Proposta</span>
+        </button>
+        <button type="button" class="plano" data-plano="mensal">
+          <span class="valor">R$ ${mensal} por mês</span>
+          <span class="desc">cancela quando quiser</span>
+        </button>
+      </div>
+      <p class="miudo">7 dias de garantia nos dois. No próximo passo você paga e o radar liga.</p>
+      `;
+    marco('planos-exibidos');
+    alvo.querySelector('#ver-radar-antes')?.addEventListener('click', () => marco('ver-radar-antes'));
+    for (const b of alvo.querySelectorAll('.plano')) b.addEventListener('click', () => {
+      const plano = b.dataset.plano;
+      const valor = plano === 'anual' ? anual : mensal;
+      const url = plano === 'anual' ? j.checkoutAnual : j.checkout;
+      b.querySelector('.valor').textContent = 'Abrindo o pagamento…';
+      const idCheckout = novoId();
+      try { window.LC_EVENTO && LC_EVENTO('plano_escolhido', { plano, valor }, j.id || null); } catch {}
+      try { window.gtag && gtag('event', 'begin_checkout', { currency: 'BRL', value: valor, origem: rastroUrl.origem || 'direto' }); } catch {}
+      try { window.fbq && fbq('track', 'InitiateCheckout', { value: valor, currency: 'BRL' }, { eventID: idCheckout }); } catch {}
+      try { window.ttq && ttq.track('InitiateCheckout', { value: valor, currency: 'BRL' }, { event_id: idCheckout }); } catch {}
+      if (j.token && !j.soPix) { try { fetch('/api/checkout-iniciado', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ token: j.token, eventId: idCheckout, etapa: `plano-${plano}`, valor }), keepalive: true }); } catch {} }
+      else marco(`reconsulta-plano-${plano}`);
+      if (window.LC_CHECKOUT_PROPRIO && j.token) { window.LC_CHECKOUT_PROPRIO({ form: alvo, j, plano, valor, url, soPix: !!j.soPix }); return; }
+      location.href = url;
+    });
+  }
+
+  // ---------- preço: mensal/anual ----------
+  const PLANOS = {
+    mensal: { valor: 'R$ 49<small>/mês</small>', gatilho: 'R$ 1,63 por dia. Pix, cartão ou Pix Automático. Sem multa: cancela por WhatsApp ou no app do banco.' },
+    // 12x com o total (23/10/2026, plano L1.G1.11; Decreto 5.903/2006 e CDC art. 52): parcela e total são os da cobrança no
+    // cartão da ValidaPay, opcoesParcelas(397, 12) em lib/compras.js; o test/compras.test.js falha se divergirem.
+    anual: { valor: 'R$ 397<small>/ano</small>', gatilho: 'R$ 1,09 por dia. À vista ou 12x de R$ 36,60 no cartão (total R$ 439,17), e inclui de brinde o Kit Primeira Proposta (R$ 27).' },
+  };
+  const aplicarPlano = (p) => {
+    $('preco-valor').innerHTML = PLANOS[p].valor; $('preco-gatilho').textContent = PLANOS[p].gatilho;
+    for (const [id, on] of [['plano-mensal', p === 'mensal'], ['plano-anual', p === 'anual']]) { $(id).classList.toggle('on', on); $(id).setAttribute('aria-pressed', String(on)); }
+  };
+  $('plano-mensal').addEventListener('click', () => aplicarPlano('mensal'));
+  $('plano-anual').addEventListener('click', () => aplicarPlano('anual'));
+
+  // ?cnpj= no link: quem chega pelo WhatsApp já vê o relatório da própria empresa. Fica no fim: antes do
+  // handler de submit existir, requestSubmit() faz envio nativo e recarrega a página.
+  window.LC_MARCO = marco1;
+  window.LC_REFAZER = async (cnae) => { const j = await pedirJson('/api/relatorio', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ cnpj: cnpjAtual, cnae, exemplo: exemploAtivo, atribuicao: window.LC_ATRIBUICAO }) }); if (j.ramoEscolhido !== cnae) throw new Error('ramo não aceito'); render(j); };
+  const cnpjUrl = new URLSearchParams(location.search).get('cnpj');
+  if (cnpjUrl && (/^\d{14}$/.test(cnpjUrl.replace(/\D/g, '')) || /^[0-9A-Z]{12}\d{2}$/i.test(cnpjUrl.replace(/[^0-9A-Z]/gi, '')))) { inp.value = cnpjUrl; inp.dispatchEvent(new Event('input')); $('form-cnpj').requestSubmit(); }
+})();
+</script>
+</body>
+</html>
