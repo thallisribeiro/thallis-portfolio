@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="pt-BR" data-base="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Pagamento, rascunho LicitaCerta v2</title>
+<link rel="icon" href="../icone-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,600..800&family=Public+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../base.css">
+<style>
+/* o pedido no azul da marca, o pagamento no branco: a pessoa vê o que leva e tem um botão só pra tocar */
+body{background:#fff}
+.pg{display:grid}
+.pedido{position:relative;overflow:hidden;background:var(--tinta);color:#fff;padding:16px 20px 24px}
+.pedido .cima{display:flex;justify-content:space-between;align-items:center;min-height:48px;margin-bottom:16px}
+.pedido .cima img{display:block;height:24px;width:auto}
+.pedido .cima a{display:inline-flex;align-items:center;min-height:44px;color:#fff}
+.pedido h1{font-size:1.5rem;letter-spacing:-.02em}
+.pedido .preco-plano{margin-top:8px}
+.pedido .preco-plano b{font-size:clamp(2.75rem,12vw,4.5rem);letter-spacing:-.04em}
+.pedido .preco-plano s{color:var(--nevoa-escura)}
+.pedido .economia{color:#FF7A33}
+.pedido details{margin-top:16px;border:0;border-top:1px solid #FFFFFF2E}
+.pedido summary::after{border-color:#fff}
+.pedido .lista li{padding-block:4px}.pedido .lista li::before{top:9px;border-color:var(--laranja)}
+.pedido .cena{display:none}
+.lado-pagar{padding:32px 20px 64px}
+.lado-pagar>div{max-width:480px;margin-inline:auto}
+.lado-pagar h2{font-size:clamp(1.75rem,1.5rem + 1vw,2.25rem);letter-spacing:-.025em;outline:0}
+.lado-pagar .abas{margin:24px 0;background:var(--neblina)}
+.painel-pix,.painel-cartao{display:grid;gap:16px}
+.passo-a-passo{display:grid;gap:8px;padding-left:24px;color:var(--grafite)}
+.passo-a-passo li::marker{color:var(--tinta);font-weight:700}
+.qr{border:1px solid var(--linha);border-radius:12px;padding:0 16px}
+.qr[open]{padding-bottom:16px}
+.qr summary::after{right:4px}
+.qr svg{display:block;width:min(240px,100%);height:auto;margin:8px auto 0}
+.copiado{background:var(--verde)!important;animation:none}
+.espera{display:flex;gap:12px;align-items:center;padding:16px;border-radius:12px;background:var(--neblina);line-height:1.4}
+.espera i{flex:none;width:12px;height:12px;border-radius:50%;background:var(--laranja);animation:respira 1.6s ease-in-out infinite}
+@keyframes respira{50%{transform:scale(.55);opacity:.45}}
+.painel-cartao .entrada{border-width:1.5px;border-color:#8A95A5;font-size:1.125rem}
+.painel-cartao .dois{gap:12px}
+.painel-cartao select.entrada{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%230C264E' stroke-width='2.5'%3E%3Cpath d='m5 8 5 5 5-5'/%3E%3C/svg%3E") right 16px center/20px no-repeat;padding-right:48px}
+.quem-recebe{margin-top:32px;padding-top:16px;border-top:1px solid var(--linha);display:flex;justify-content:space-between;align-items:center;gap:16px;color:var(--grafite)}
+.quem-recebe b{display:block;color:var(--tinta);overflow-wrap:anywhere}
+.garantia{margin-top:16px}
+/* pagou */
+.pagou{text-align:left}
+.pagou .certo{width:64px;height:64px;border-radius:50%;background:var(--laranja);position:relative;margin-bottom:24px;animation:ganhou .6s cubic-bezier(.16,1,.3,1)}
+.pagou .certo::after{content:"";position:absolute;left:18px;top:20px;width:28px;height:15px;border:solid #fff;border-width:0 0 5px 5px;transform:rotate(-45deg)}
+.pagou .leve{margin:16px 0 24px;font-size:1.125rem}
+.cena-fim{height:320px;margin-top:32px;border-radius:24px;overflow:hidden}
+.cena-fim video{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+@media(min-width:920px){
+  .cena-fim{display:none}
+  .pg{grid-template-columns:1fr 1fr;min-height:calc(100dvh - 40px)}
+  .pedido{padding:32px 64px 0;display:flex;flex-direction:column}
+  .pedido .dados-pedido{width:100%;max-width:480px;margin-left:auto;margin-right:0}
+  .pedido .cima{margin-bottom:48px}
+  .pedido h1{font-size:1.75rem}
+  .pedido details summary{display:none}.pedido details{padding-top:16px}
+  .pedido .cena{display:block;position:relative;flex:1;min-height:320px;margin:0 -64px;-webkit-mask:linear-gradient(#0000,#000 30%);mask:linear-gradient(#0000,#000 30%)}
+  .pedido video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 34%}
+  .lado-pagar{padding:80px 64px}
+  .lado-pagar>div{margin-left:0}
+}
+</style>
+</head>
+<body>
+<div class="rascunho"><div class="caixa"><span>Rascunho, nada é cobrado</span><button type="button" class="simula" id="simula">Simular pagamento feito</button></div></div>
+<main class="pg"><section class="pedido" id="pedido" aria-label="O seu pedido"></section><section class="lado-pagar"><div id="pagar"></div></section></main>
+<script src="../app.js"></script>
+<script>
+const quieto = matchMedia('(prefers-reduced-motion:reduce)').matches, noPc = matchMedia('(min-width:920px)');
+const itens = () => ITENS.filter((i) => st.plano === 'pro' || i[2]);
+const maisQue = 5;
+function pintaPedido() { const p = PLANOS[st.plano], ano = st.periodo === 'ano', a = anual(st.plano), todos = itens();
+  $('#pedido').innerHTML = `<div class="dados-pedido"><div class="cima"><img src="../logo-branca.png" width="164" height="24" alt="LicitaCerta"><a href="../#precos">Voltar</a></div>
+    <h1>Plano ${p.nome}</h1>
+    <p class="preco-plano">${ano ? `<span class="so-leitor">De </span><s>${reais(a.cheio)}</s><span class="so-leitor"> por </span>` : ''}<b>${reais(valor())}</b> ${quando()}</p>
+    ${ano ? `<p class="economia">${a.desconto}% de desconto. Você economiza ${reais(a.sobra)}.</p>` : ''}
+    <details${noPc.matches ? ' open' : ''}><summary>O que você leva</summary><ul class="lista">${todos.slice(0, maisQue).map(([n]) => `<li>${n}</li>`).join('')}${todos.length > maisQue ? `<li>E mais ${todos.length - maisQue} ferramentas</li>` : ''}</ul></details></div>
+    <div class="cena" aria-hidden="true"></div>`;
+  if (noPc.matches) poeCena($('#pedido .cena'), 'jo-celular', true); }
+
+// enquanto não paga, a Jô olha o celular; pagou, a porta do sacolão abre
+function poeCena(onde, nome, volta) { onde.innerHTML = `<video muted playsinline${volta ? ' loop' : ''} poster="../v/${nome}.webp"></video>`;
+  if (quieto || navigator.connection?.saveData) return; const v = $('video', onde); v.muted = true; v.src = `../v/${nome}${noPc.matches ? '' : '-m'}.mp4`; v.play().catch(() => {}); }
+
+const PAINEL = {
+  pix: () => { const abre = `<details class="qr"${noPc.matches ? ' open' : ''}><summary>${noPc.matches ? 'Aponte a câmera do banco' : 'Pagar por outro celular'}</summary>${qr()}</details>`, copia = `<button type="button" class="btn" data-copia>Copiar o código Pix</button>`;
+    return `<div class="painel-pix">${noPc.matches ? abre + copia : copia}
+      <ol class="passo-a-passo"><li>Abra o app do seu banco e escolha Pix.</li><li>Toque em "Pix copia e cola" e cole o código.</li><li>Confira ${reais(valor())} e confirme.</li></ol>
+      <p class="espera" role="status"><i></i>Esperando o seu Pix. Assim que cair, o acesso abre aqui.</p>${noPc.matches ? '' : abre}
+      ${st.periodo === 'mes' ? '<p class="leve">Nada é cobrado sozinho: no mês que vem a gente te manda o próximo Pix.</p>' : ''}</div>`; },
+  cartao: () => `<form class="painel-cartao" id="f-cartao" novalidate>
+      <div><label class="campo" for="c-num">Número do cartão</label><input class="entrada" id="c-num" readonly placeholder="0000 0000 0000 0000"></div>
+      <div><label class="campo" for="c-nome">Nome igual ao do cartão</label><input class="entrada" id="c-nome" readonly placeholder="JOANA SOUZA"></div>
+      <div class="dois"><div><label class="campo" for="c-val">Validade</label><input class="entrada" id="c-val" readonly placeholder="MM/AA"></div><div><label class="campo" for="c-cvv">Código</label><input class="entrada" id="c-cvv" readonly placeholder="CVV"></div></div>
+      ${st.periodo === 'ano' ? `<div><label class="campo" for="c-vezes">Parcelas</label><select class="entrada" id="c-vezes"><option value="12">12x de ${em12(valor())}</option><option value="1">1x de ${reais(valor())}, sem juros</option></select></div>` : ''}
+      <button class="btn" id="b-cartao">Pagar ${st.periodo === 'ano' ? `12x de ${em12(valor())}` : reais(valor())}</button>
+      <p class="leve">${st.periodo === 'mes' ? 'Renova todo mês até você cancelar, por mensagem. ' : ''}No rascunho os campos não aceitam cartão.</p></form>`,
+};
+function pintaPagar() { pintaPedido();
+  $('#pagar').innerHTML = `<h2 tabindex="-1">Como você quer pagar?</h2>
+    <div class="abas" role="group" aria-label="Meio de pagamento"><button type="button" aria-pressed="${st.meio === 'pix'}" data-meio="pix">Pix</button><button type="button" aria-pressed="${st.meio === 'cartao'}" data-meio="cartao">Cartão</button></div>
+    ${PAINEL[st.meio]()}
+    <div class="quem-recebe"><span>O acesso vai pra<b>${esc(st.wa)}</b>${st.email ? `<b>${esc(st.email)}</b>` : ''}</span><button type="button" class="link" data-passo="contato">Corrigir</button></div>
+    <p class="garantia"><b>7 dias de garantia.</b> Não serviu? Manda mensagem e o dinheiro volta.</p>`; }
+function pagou() { $('#simula').hidden = true;
+  $('#pagar').innerHTML = `<div class="pagou"><div class="certo"></div><h2 tabindex="-1">Pagamento confirmado. O ${PLANOS[st.plano].nome} é seu.</h2><p class="leve">As licitações do seu ramo vão chegar todo dia útil no WhatsApp <b style="white-space:nowrap">${esc(st.wa)}</b>.</p><a class="btn" href="../comecar/?r=${st.ramo}">Abrir o meu acesso</a><div class="cena-fim" aria-hidden="true"></div></div>`;
+  poeCena($(noPc.matches ? '#pedido .cena' : '.cena-fim'), 'jo-abre');
+  scrollTo({ top: 0, behavior: 'instant' }); $('#pagar h2').focus({ preventScroll: true }); if (!noPc.matches) $('#pagar').scrollIntoView({ block: 'start', behavior: 'instant' }); }
+
+addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.meio) { st.meio = d.meio; pintaPagar(); $(`[data-meio=${d.meio}]`).focus(); }
+  if ('copia' in d) { b.textContent = 'Copiado! Agora abra o seu banco'; b.classList.add('copiado'); }
+  if (b.id === 'simula') pagou(); });
+addEventListener('change', (e) => { if (e.target.id === 'c-vezes') $('#b-cartao').textContent = `Pagar ${e.target.value === '12' ? `12x de ${em12(valor())}` : reais(valor())}`; });
+addEventListener('submit', (e) => { if (e.target.id === 'f-cartao') { e.preventDefault(); pagou(); } });
+noPc.addEventListener('change', () => { if (!$('.pagou')) pintaPagar(); });
+pintaPagar();
+if (!st.wa) folha('contato'); // chegou direto, sem passar pela escolha do plano
+</script>
+</body>
+</html>
