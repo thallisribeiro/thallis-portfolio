@@ -62,22 +62,23 @@ const quando = () => (st.periodo === 'ano' ? 'por ano' : 'por mês');
 // 12x com o mesmo juro do anual de hoje: R$ 397 viram 12 x R$ 36,60
 const em12 = (v) => reais(v * (439.17 / 397) / 12, 2);
 const precoDe = (id) => { const p = PLANOS[id], ano = st.periodo === 'ano'; return `<p class="preco-plano"><b>${reais(ano ? p.ano : p.mes)}</b> ${quando()}</p><p class="leve pequeno">${ano ? `ou 12x de ${em12(p.ano)} no cartão. À vista, economiza ${reais(p.mes * 12 - p.ano)} no ano.` : 'Cancela quando quiser, por mensagem.'}</p>`; };
-const oferta = () => { const sep = SEPARADO * vezes(), pro = PLANOS.pro[st.periodo]; return `<div class="abas" role="group" aria-label="Forma de pagar"><button type="button" aria-pressed="${st.periodo === 'ano'}" data-periodo="ano">Ano inteiro</button><button type="button" aria-pressed="${st.periodo === 'mes'}" data-periodo="mes">Mês a mês</button></div>
+// `curta`: a página inicial mostra só o nome de cada coisa; a explicação fica no relatório, onde a pessoa escolhe
+const oferta = (curta) => { const sep = SEPARADO * vezes(), pro = PLANOS.pro[st.periodo]; return `<div class="abas" role="group" aria-label="Forma de pagar"><button type="button" aria-pressed="${st.periodo === 'ano'}" data-periodo="ano">Ano inteiro</button><button type="button" aria-pressed="${st.periodo === 'mes'}" data-periodo="mes">Mês a mês</button></div>
   <div class="lado">${[['essencial', 'Te avisa'], ['pro', 'Avisa e faz a proposta']].map(([id, faz]) => `<button type="button" class="${id}" data-ver="${id}"><b>${PLANOS[id].nome}</b><span>${reais(PLANOS[id][st.periodo])}</span><small>${faz}</small></button>`).join('')}</div>
   <div class="par">
   <div class="plano" data-plano="essencial"><h3>${PLANOS.essencial.nome}</h3><p class="leve">${PLANOS.essencial.pra}</p>${precoDe('essencial')}
-    <ul class="lista">${RADAR.map((i) => `<li>${i}</li>`).join('')}</ul>
+    <ul class="lista">${(curta ? RADAR.slice(0, 3) : RADAR).map((i) => `<li>${i}</li>`).join('')}</ul>
     <button type="button" class="btn contorno" data-compra="essencial">Quero o Essencial</button></div>
   <div class="plano pro" data-plano="pro"><h3>${PLANOS.pro.nome}</h3><p class="leve">${PLANOS.pro.pra}</p>
     <dl class="pilha">${AVULSO.map(([t, v]) => `<div><dt>${t}</dt><dd>${reais(v * vezes())}</dd></div>`).join('')}<div class="soma"><dt>Comprando separado</dt><dd><s>${reais(sep)}</s></dd></div></dl>
     ${precoDe('pro')}<p class="menos">${reais(sep - pro)} a menos ${quando()}</p>
     <button type="button" class="btn" data-compra="pro">Quero o Pro</button>
     <p class="junto">E vem junto, sem pagar mais:</p>
-    <ul class="lista">${EXTRAS_PRO.map(([a, b, n]) => `<li><b>${a}</b>${n ? ' <span class="novo">novo</span>' : ''}<br>${b}</li>`).join('')}</ul></div>
+    <ul class="lista">${EXTRAS_PRO.map(([a, b, n]) => `<li><b>${a}</b>${n ? ' <span class="novo">novo</span>' : ''}${curta ? '' : `<br>${b}`}</li>`).join('')}</ul></div>
   </div>
-  <details class="compara"><summary>Comparar os dois, linha por linha</summary><table><thead><tr><th scope="col">O que vem</th><th scope="col">Essencial</th><th scope="col">Pro</th></tr></thead><tbody>${COMPARA.map(([t, a, b]) => `<tr><th scope="row">${t}</th>${[a, b].map((x) => `<td>${x === 1 ? '<span class="sim">Sim</span>' : x === 0 ? '<span class="nao">Não</span>' : x}</td>`).join('')}</tr>`).join('')}</tbody></table></details>
-  <p class="nota">Preços avulsos são os que cobramos hoje dentro do app. Os dois planos têm 7 dias de garantia e nenhum tem fidelidade.</p>`; };
-function pintaOferta() { for (const el of document.querySelectorAll('[data-oferta]')) { const aberto = $('.compara', el)?.open; el.innerHTML = oferta(); $('.compara', el).open = !!aberto; } }
+  ${curta ? '' : `<details class="compara"><summary>Comparar os dois, linha por linha</summary><table><thead><tr><th scope="col">O que vem</th><th scope="col">Essencial</th><th scope="col">Pro</th></tr></thead><tbody>${COMPARA.map(([t, a, b]) => `<tr><th scope="row">${t}</th>${[a, b].map((x) => `<td>${x === 1 ? '<span class="sim">Sim</span>' : x === 0 ? '<span class="nao">Não</span>' : x}</td>`).join('')}</tr>`).join('')}</tbody></table></details>
+  <p class="nota">Preços avulsos são os que cobramos hoje dentro do app. Os dois planos têm 7 dias de garantia e nenhum tem fidelidade.</p>`}`; };
+function pintaOferta() { for (const el of document.querySelectorAll('[data-oferta]')) { const aberto = $('.compara', el)?.open; el.innerHTML = oferta(el.dataset.oferta === 'curta'); const c = $('.compara', el); if (c) c.open = !!aberto; } }
 
 // ---------------- a folha: contato primeiro, pagamento depois
 const valor = () => PLANOS[st.plano][st.periodo];

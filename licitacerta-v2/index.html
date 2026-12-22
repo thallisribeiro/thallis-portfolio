@@ -10,171 +10,298 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,600..800&family=Public+Sans:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="base.css">
 <style>
-.heroi{display:grid;gap:var(--e4);padding:var(--e2) 0 var(--e5)}
-.heroi .sub{font-size:1.1875rem;margin:var(--e2) 0 var(--e3);color:var(--grafite)}
+/* cada parte da página tem uma cor cheia e uma cena viva; o texto é o mínimo */
+:root{--ceu:#BFE4F7;--manga:#FFC845;--folha:#0B5C3F;--tijolo:#A81E14}
+body{background:#fff;overflow-x:clip}
+video{display:block;width:100%;height:100%;object-fit:cover}
+.cena{border-radius:22px;overflow:hidden;background:#3a2a1c}
+.ceu{background:var(--ceu)}
+#lp h2{font-size:clamp(2.1rem,1.5rem + 2.9vw,3.75rem);line-height:1.02;max-width:17ch}
+
+/* abertura */
+.heroi{display:grid;gap:36px;padding:4px 0 56px}
+.heroi h1 em{display:block;font-style:normal;color:#B03505;font-size:.74em;line-height:1.12;margin-top:8px}
+.heroi .sub{font-size:1.1875rem;margin:14px 0 20px}
 .heroi .btn{margin-top:10px}
-.prova-ramo>p{font-weight:650;margin-bottom:12px}
-.prova-ramo .ficha{margin-top:20px}
-.numeros{background:#fff;border-block:1px solid var(--linha)}
-.numeros ul{display:grid;gap:14px;padding:26px 0}
-.numeros b{font:760 1.625rem/1.1 var(--display);font-stretch:88%;font-variant-numeric:tabular-nums;display:block}
-.caso{display:grid;gap:var(--e3)}
-.caso h2{max-width:none!important}
-.caso p+p{margin-top:14px}
-.chega li{padding:16px 0;border-bottom:1px solid var(--linha);font-size:1.1875rem}
-.chega li b{color:var(--carimbo)}
-.passos{counter-reset:p;display:grid;gap:var(--e4);margin-top:var(--e4)}
-.passos li{counter-increment:p;display:grid;gap:14px;align-content:start}
-.passos h3::before{content:counter(p) ". "}
-.amostra{border-radius:12px;background:#fff;padding:16px;font-size:.9375rem}
-.zap{background:#E7DFD6}
-.zap div{background:#fff;border-radius:3px 12px 12px;padding:12px 14px}
-.zap span{display:block;margin-top:10px;padding-top:10px;border-top:1px solid var(--linha);color:var(--verde);font-weight:700;text-align:center}
-.conta div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--linha);font-variant-numeric:tabular-nums}
-.conta div:last-child{border:0;font-weight:700;color:var(--verde)}
-.verdades{display:grid;gap:var(--e4);margin-top:var(--e4)}
-.verdades h3{font-size:1.375rem;margin-bottom:8px}
-.chegou{display:grid;gap:0;margin-top:var(--e3)}
-.chegou li{padding:16px 0;border-bottom:1px solid var(--linha)}
-.garantia{display:grid;gap:var(--e2)}
-.caminhos{display:grid;gap:var(--e3);margin:var(--e3) 0 var(--e4)}
+.heroi .nota{color:#24405A}
+.palco{position:relative;height:430px;max-width:440px;width:100%;margin-inline:auto}
+.palco .cena{position:absolute;left:0;top:0;width:60%;height:92%}
+.palco video{width:128%;margin-left:-28%;max-width:none}
+.fone{position:absolute;right:0;bottom:0;width:56%;height:92%;padding:7px;border-radius:32px;background:#0C131D;box-shadow:0 30px 50px -22px rgba(14,27,46,.65);display:flex}
+.fone.treme{animation:treme .42s linear}
+@keyframes treme{20%{transform:translateX(-4px) rotate(-1.2deg)}40%{transform:translateX(4px) rotate(1.2deg)}60%{transform:translateX(-3px) rotate(-.8deg)}80%{transform:translateX(2px)}}
+.visor{flex:1;min-width:0;border-radius:26px;overflow:hidden;background:#EDE4DA;display:flex;flex-direction:column}
+.visor header{background:#0B6B45;color:#fff;padding:26px 12px 10px;font-weight:700;font-size:.875rem;display:flex;align-items:center;gap:8px;position:relative}
+.visor header::before{content:"";position:absolute;top:8px;left:50%;width:58px;height:14px;margin-left:-29px;border-radius:9px;background:#0C131D}
+.visor header img{width:26px;height:26px;border-radius:50%;background:#fff;padding:2px}
+.papo{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;padding:10px 9px;overflow:hidden}
+.papo p{background:#fff;border-radius:3px 12px 12px;padding:9px 11px;font-size:.8125rem;line-height:1.38;text-wrap:wrap;box-shadow:0 1px 1px rgba(0,0,0,.09);animation:chega .42s cubic-bezier(.2,.9,.3,1.15);transform-origin:0 0}
+.papo b{display:block}
+.papo strong{color:#0B6B45;font-size:1rem}
+.papo .digita{align-self:flex-start;display:flex;gap:4px;padding:11px 13px}
+.digita i{width:6px;height:6px;border-radius:50%;background:#8794A4;animation:pula 1s infinite}
+.digita i:nth-child(2){animation-delay:.15s}.digita i:nth-child(3){animation-delay:.3s}
+@keyframes chega{from{opacity:0;transform:translateY(16px) scale(.9)}}
+@keyframes pula{30%{transform:translateY(-4px)}60%{transform:none}}
+
+/* licitações de verdade passando */
+.passando{background:var(--tinta);color:#fff;padding:26px 0 30px;overflow:hidden}
+.passando .caixa{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px}
+.passando p{font-size:1.0625rem;line-height:1.3}
+.passando p b{font:760 clamp(2rem,1.6rem + 1.6vw,3rem)/1 var(--display);font-stretch:88%;font-variant-numeric:tabular-nums;color:var(--manga);display:inline-block;min-width:4.6ch}
+.pausa{flex:none;min-height:44px;padding:6px 16px;border:1.5px solid #5B6E88;border-radius:99px;background:none;color:#fff;font-weight:600;font-size:.9375rem}
+.fita{display:flex;width:max-content;gap:12px;animation:anda 70s linear infinite}
+.fita+.fita{margin-top:12px;animation-direction:reverse;animation-duration:85s}
+.fita article{width:252px;background:#fff;color:var(--tinta);border-radius:4px;padding:14px 16px 13px;border-top:5px solid var(--manga);display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+.fita+.fita article{border-color:#5CC596}
+.fita h3{font-size:1.0625rem;line-height:1.2}
+.fita small{color:var(--grafite);font-size:.875rem;line-height:1.35;display:block}
+.fita strong{font:760 1.375rem/1 var(--display);font-stretch:88%;font-variant-numeric:tabular-nums}
+@keyframes anda{to{transform:translateX(calc(-50% - 6px))}}
+@media(hover:hover){.passando:hover .fita{animation-play-state:paused}}
+
+/* a história em três quadros */
+.hq{display:grid;gap:22px;margin-top:36px}
+.quadro{position:relative;height:440px;border:4px solid var(--tinta);border-radius:8px;overflow:hidden;background:#3a2a1c}
+.quadro:nth-child(3) video{object-position:78% 50%}
+.quadro p{position:absolute;left:12px;right:12px;bottom:12px;background:#fff;border:3px solid var(--tinta);border-radius:4px;padding:12px 14px;font:700 1.1875rem/1.22 var(--display);font-stretch:92%}
+.quadro:nth-child(2) p{background:var(--manga)}
+.quadro .aviso{position:absolute;top:14px;left:14px;right:14px;display:flex;gap:10px;align-items:center;background:#fff;border-radius:14px;padding:10px 12px;font-size:.9375rem;line-height:1.3;box-shadow:0 12px 24px -10px rgba(0,0,0,.5);opacity:0}
+.aviso img{width:34px;height:34px;flex:none}
+.viu .aviso{animation:cai 5.5s 1s cubic-bezier(.2,.9,.3,1.1) infinite}
+@keyframes cai{0%{opacity:0;transform:translateY(-70px)}9%{opacity:1;transform:none}80%{opacity:1;transform:none}90%,to{opacity:0;transform:translateY(-70px)}}
+
+/* chega de */
+.chega{background:var(--tijolo);color:#fff}
+.chega .caixa{display:grid;gap:32px}
+.chega .cena{height:380px}
+.chega ul{margin-top:22px}
+.chega li{position:relative;padding:17px 0;border-bottom:2px solid rgba(255,255,255,.25);font:700 clamp(1.3rem,1.1rem + 1vw,1.875rem)/1.15 var(--display);font-stretch:90%;padding-right:112px}
+.chega li span{position:absolute;right:0;top:50%;margin-top:-20px;padding:5px 12px 6px;border:3px solid var(--manga);border-radius:5px;color:var(--manga);font:760 1.125rem/1.15 var(--display);font-stretch:86%;transform:rotate(-5deg);opacity:0}
+.viu li span{animation:carimba .26s calc(var(--i)*.55s + .5s) cubic-bezier(.2,.9,.3,1) both}
+@keyframes carimba{from{opacity:0;transform:rotate(-14deg) scale(2.4)}to{opacity:1;transform:rotate(-5deg)}}
+
+/* como funciona: três telas que se mexem */
+.telas{display:grid;gap:20px;margin-top:36px}
+.tela{border-radius:26px;padding:26px 22px;overflow:hidden;display:grid;gap:22px;align-content:space-between;position:relative}
+.tela h3{font-size:clamp(1.6rem,1.4rem + .9vw,2.125rem);line-height:1.08;font-stretch:88%}
+.filtro{background:var(--manga)}
+.funil{display:grid;justify-items:center;text-align:center;padding:14px 0 6px}
+.funil b{font:760 clamp(4.4rem,3rem + 7vw,9rem)/.9 var(--display);font-stretch:82%;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.funil span{font-weight:700;font-size:1.1875rem;margin-top:10px}
+.funil.achou b{animation:estala .4s cubic-bezier(.2,.9,.3,1.3)}
+/* cada papel é uma licitação aberta: somem todas, ficam as 6 */
+.papeis{display:grid;grid-template-columns:repeat(18,1fr);gap:5px;width:100%;margin-top:20px}
+.papeis i{aspect-ratio:3/4;background:#fff;border-radius:2px;border-top:3px solid var(--tinta);transition:transform .5s calc(var(--d)*1ms) cubic-bezier(.5,0,.8,.4),opacity .4s calc(var(--d)*1ms)}
+.limpa .papeis i:not(.meu){transform:translateY(90px) rotate(var(--g));opacity:0}
+.limpa .papeis .meu{background:#0B6B45;border-color:#063D28;transform:scale(1.5);transition:transform .3s 1.5s cubic-bezier(.2,.9,.3,1.6),background .2s 1.4s}
+@keyframes estala{from{transform:scale(.6)}}
+.edital{background:var(--ceu)}
+.le{position:relative;height:400px}
+.le .cena{height:100%}
+.fala{position:absolute;max-width:84%;padding:11px 14px;font-size:1rem;line-height:1.35;border-radius:14px;box-shadow:0 10px 22px -10px rgba(0,0,0,.5);opacity:0}
+.fala.eu{right:12px;bottom:118px;background:#D7F5C6;border-bottom-right-radius:3px}
+.fala.ele{left:12px;bottom:14px;background:#fff;border-bottom-left-radius:3px}
+.viu .fala{animation:entra 7s infinite both}
+.viu .fala.ele{animation-name:responde}
+@keyframes entra{0%,6%{opacity:0;transform:translateY(14px)}12%,92%{opacity:1;transform:none}to{opacity:0}}
+@keyframes responde{0%,30%{opacity:0;transform:translateY(14px)}36%,92%{opacity:1;transform:none}to{opacity:0}}
+.pronta{background:var(--folha);color:#fff}
+.folha-prop{background:#fff;color:var(--tinta);border-radius:4px;padding:22px 20px 26px;height:400px;position:relative;box-shadow:0 26px 40px -24px #000;transform:rotate(-1.5deg);font-size:1rem}
+.folha-prop h4{font:760 1.375rem/1.1 var(--display);font-stretch:88%;margin:0 0 14px}
+.folha-prop div{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--linha);clip-path:inset(0 100% 0 0);font-variant-numeric:tabular-nums}
+.folha-prop div span:last-child{font-weight:700;text-align:right}
+.viu .folha-prop div{animation:escreve 8s calc(var(--i)*.55s) infinite both}
+@keyframes escreve{0%{clip-path:inset(0 100% 0 0)}9%,88%{clip-path:inset(0);opacity:1}92%,to{clip-path:inset(0);opacity:0}}
+.folha-prop .carimbo{position:absolute;right:16px;bottom:18px;margin:0;font-size:1.375rem;opacity:0}
+.viu .folha-prop .carimbo{animation:pronta 8s 0s infinite both}
+@keyframes pronta{0%,40%{opacity:0;transform:rotate(-14deg) scale(2.2)}43%,94%{opacity:1;transform:rotate(-3.5deg)}to{opacity:0;transform:rotate(-3.5deg)}}
+
+/* pergunta pro Dr. Edy */
+.pergunta{background:var(--tinta);color:#fff}
+.pergunta .caixa{display:grid;gap:26px}
+.edy{position:relative;height:520px}
+.edy .cena{height:100%}
+.edy p{position:absolute;left:14px;right:14px;bottom:14px;background:#fff;color:var(--tinta);border-radius:16px;padding:16px 18px;font-weight:600;font-size:1.0625rem;line-height:1.4}
+.edy p.muda{animation:chega .35s cubic-bezier(.2,.9,.3,1.15)}
+.duvida{display:grid;gap:12px;margin-top:24px}
+.duvida button{min-height:64px;padding:12px 20px;text-align:left;border:2px solid #52657F;border-radius:14px;background:none;color:#fff;font:700 1.25rem/1.2 var(--display);font-stretch:92%;transition:background .15s,color .15s}
+.duvida button[aria-pressed=true]{background:var(--manga);border-color:var(--manga);color:var(--tinta)}
+
+.garante{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin-top:var(--e3);font-size:1.125rem}
+.garante .carimbo{font-size:1.5rem;margin:0}
+.porta{background:var(--manga)}
+.porta .caixa{display:grid;gap:28px}
+.porta .cena{height:420px}
+.porta .btn{margin-top:22px;max-width:420px;min-height:64px;font-size:1.1875rem}
+
 @media(min-width:760px){
-  .numeros ul{grid-template-columns:repeat(3,1fr)}
-  .passos{grid-template-columns:1fr 1fr}
-  .caminhos{grid-template-columns:1fr 1fr}
-  .verdades{grid-template-columns:repeat(3,1fr)}
-  .garantia{grid-template-columns:1fr 1.4fr;align-items:start;gap:var(--e4)}
+  .hq{grid-template-columns:repeat(3,1fr);gap:16px}
+  .quadro:nth-child(2){transform:translateY(26px)}
+  .hq{padding-bottom:26px}
+  .quadro{height:500px}
+  .telas{grid-template-columns:1fr 1fr}
+  .filtro{grid-column:1/-1;grid-template-columns:.8fr 1.2fr;align-items:center;padding:34px 40px}
+  .edital,.pronta{padding:34px 32px 32px}
 }
 @media(min-width:920px){
-  .heroi{grid-template-columns:1.05fr .95fr;gap:64px;padding-top:var(--e4)}
-  .caso{grid-template-columns:1.25fr 1fr;gap:64px;align-items:end}
-}</style>
+  .heroi{grid-template-columns:1fr 1fr;gap:56px;align-items:center;padding:12px 0 64px}
+  .heroi h1{font-size:3.5rem}
+  .palco{height:560px;max-width:none}
+  .palco .cena{width:62%}.fone{width:51%;border-radius:40px;padding:9px}.visor{border-radius:32px}
+  .papo{padding:14px 12px;gap:10px}.papo p{font-size:.9375rem}
+  .chega .caixa{grid-template-columns:380px 1fr;gap:64px;align-items:center}.chega .cena{height:560px}
+  .pergunta .caixa{grid-template-columns:1fr 420px;gap:64px;align-items:center}.edy{height:600px}
+  .porta .caixa{grid-template-columns:1fr 440px;gap:64px;align-items:center}.porta .cena{height:520px}
+}
+.parado *{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){.quadro .aviso,.chega li span,.fala,.folha-prop .carimbo{opacity:1}.folha-prop div{clip-path:none}.fita{overflow-x:auto;width:auto}.fita article{flex:none}.pausa{display:none}}
+</style>
 </head>
 <body>
-<div class="rascunho"><div class="caixa"><span>Rascunho de 21/12. Não cobra, não cadastra e não muda o site atual.</span><a href="marca/">Guia de marca</a></div></div>
-<div class="caixa topo"><a href="#inicio" aria-label="LicitaCerta, início"><img src="logo-header.png" width="383" height="56" alt="LicitaCerta"></a><a href="https://licitacerta.com.br/entrar">Entrar</a></div>
-
+<div class="rascunho"><div class="caixa"><span>Rascunho. Não cobra e não muda o site atual.</span><a href="marca/">Guia de marca</a></div></div>
 <main id="lp">
+<div class="ceu">
+<div class="caixa topo"><a href="#inicio" aria-label="LicitaCerta, início"><img src="logo-header.png" width="383" height="56" alt="LicitaCerta"></a><a href="https://licitacerta.com.br/entrar" style="color:var(--tinta);font-weight:600">Entrar</a></div>
 <div class="caixa heroi" id="inicio">
   <div>
-    <h1>Venda pro governo, mesmo que você nunca tenha participado de uma licitação</h1>
-    <p class="sub">Digite o CNPJ, veja o que está aberto pro que você vende e siga um passo por vez até a proposta sair no nome da sua empresa.</p>
+    <h1>Venda pro governo sem procurar edital: <em>as licitações pra sua empresa chegam todo dia no seu WhatsApp.</em></h1>
+    <p class="sub">Digite o CNPJ e veja agora, grátis, as que estão abertas pra você.</p>
     <form data-cnpj novalidate>
       <label class="campo" for="cnpj">CNPJ da sua empresa</label>
       <input class="entrada" id="cnpj" inputmode="numeric" autocomplete="off" placeholder="00.000.000/0000-00" aria-describedby="cnpj-erro">
       <p class="erro" id="cnpj-erro" role="alert" hidden></p>
-      <button class="btn">Ver o que está aberto pra mim</button>
+      <button class="btn">Ver minhas licitações</button>
     </form>
-    <p class="nota">Grátis e sem cadastro. O resultado sai na hora.</p>
+    <p class="nota"><b>47.162 empresas</b> já consultaram o CNPJ aqui.</p>
   </div>
-  <div class="prova-ramo">
-    <p id="rot-ramo">O que a sua empresa vende?</p>
-    <div class="ramos" id="ramos" role="group" aria-labelledby="rot-ramo"></div>
-    <div id="ficha-topo" aria-live="polite"></div>
+  <div class="palco" role="img" aria-label="Dona de sacolão sorri ao receber licitações no WhatsApp">
+    <div class="cena"><video data-v="jo-celular"></video></div>
+    <div class="fone" id="fone"><div class="visor"><header><img src="icone-32.png" alt="">LicitaCerta</header><div class="papo" id="papo"></div></div></div>
   </div>
 </div>
+</div>
 
-<div class="numeros"><div class="caixa"><ul>
-  <li><b>33.297</b> licitações abertas agora no Brasil</li>
-  <li><b>47.162</b> empresas já consultaram o CNPJ aqui</li>
-  <li><b>Mais de 70</b> sites de compra do governo lidos todo dia útil</li>
-</ul></div></div>
+<div class="passando"><div class="caixa"><p><b data-ate="33297">33.297</b> licitações abertas agora</p><button type="button" class="pausa" id="pausa" aria-pressed="false">Pausar</button></div>
+  <div id="fitas"></div></div>
 
-<section class="bloco escuro"><div class="caixa caso">
-  <h2>4.000 lâmpadas pra Educação de São Paulo. Quem levou foi uma loja de ferragens com 6 meses de CNPJ.</h2>
-  <div>
-    <p>A disputa foi pela internet e só empresa pequena podia entrar. A loja, de Guararema, no interior de São Paulo, ainda era MEI. Fechou em R$ 21.160.</p>
-    <p class="leve">Não é cliente nosso. É um resultado público, de julho de 2026, que <a href="https://pncp.gov.br/app/editais/46392114000125/2026/580" rel="noopener" target="_blank">você pode conferir no portal do governo</a>. A pergunta é quantas dessas, do que você vende, já fecharam sem você saber.</p>
+<section class="bloco"><div class="caixa">
+  <h2>O governo compra o que você vende. Só que ninguém te avisa.</h2>
+  <div class="hq" data-olha>
+    <div class="quadro"><video data-v="jo-espera"></video><p>Você esperando cliente entrar.</p></div>
+    <div class="quadro"><video data-v="jo-merenda"></video><div class="aviso"><img src="icone-32.png" alt=""><span><b>LicitaCerta</b><br>A escola precisa de frutas e verduras</span></div><p>A prefeitura precisando do que você tem.</p></div>
+    <div class="quadro"><video data-v="entrega"></video><p>Agora você fica sabendo a tempo de vender.</p></div>
   </div>
 </div></section>
 
-<section class="bloco"><div class="estreita">
-  <h2>Você não perde pro concorrente. Perde por não ficar sabendo.</h2>
-  <ul class="chega" style="margin-top:24px">
-    <li><b>Chega de</b> descobrir a licitação quando o prazo já fechou.</li>
-    <li><b>Chega de</b> abrir site por site do governo, um por um.</li>
-    <li><b>Chega de</b> ler 60 páginas de edital pra achar o que interessa.</li>
-    <li><b>Chega de</b> desistir porque não sabe qual documento mandar.</li>
-  </ul>
-</div></section>
-
-<section class="bloco" style="background:#E6EBF1"><div class="caixa">
-  <h2>Da licitação aberta à proposta pronta, um passo por vez</h2>
-  <ol class="passos" style="list-style:none;padding:0">
-    <li><h3>A licitação chega no seu WhatsApp</h3><p class="leve">Só do que a sua empresa vende, todo dia útil. Você abre e vê.</p>
-      <div class="amostra zap"><div>Olá, a sua entrega de hoje está pronta: 6 licitações dentro do perfil que você cadastrou.<span>Abrir minha entrega</span></div></div></li>
-    <li><h3>Você vê se vale a pena</h3><p class="leve">Item, quantidade, valor e prazo numa tela. E como estão as contas da prefeitura.</p>
-      <div class="amostra conta"><div><span>1.500 lanches</span><span>R$ 38,00 cada</span></div><div><span>Prazo</span><span>5 de janeiro, 8h</span></div><div><span>Quem pode entrar</span><span>Só empresa pequena</span></div></div></li>
-    <li><h3>Você põe o seu preço</h3><p class="leve">Diz quanto custa pra você e vê quanto sobra antes de mandar.</p>
-      <div class="amostra conta"><div><span>Seu custo por lanche</span><span>R$ 24,00</span></div><div><span>Seu preço</span><span>R$ 34,00</span></div><div><span>Sobra nos 1.500</span><span>R$ 15.000</span></div></div></li>
-    <li><h3>A proposta sai pronta</h3><p class="leve">Carta com os itens, os preços e as declarações, no nome da sua empresa. Você confere, assina e envia.</p>
-      <div class="amostra"><b>Proposta comercial</b><br><span class="leve">Fornecimento de 1.500 lanches, valor unitário de R$ 34,00, total de R$ 51.000,00. Validade de 60 dias.</span></div></li>
-  </ol>
-  <p class="nota">Exemplo de conta sobre uma licitação real aberta em 21/12. O custo e o preço são ilustrativos.</p>
+<section class="bloco chega"><div class="caixa">
+  <div class="cena"><video data-v="edy-carimbo"></video></div>
+  <div data-olha><h2>Você não perde pro concorrente. Perde por não ficar sabendo.</h2>
+  <ul>
+    <li style="--i:0">Abrir site por site<span>Chega</span></li>
+    <li style="--i:1">Ler 60 páginas de edital<span>Chega</span></li>
+    <li style="--i:2">Descobrir depois do prazo<span>Chega</span></li>
+    <li style="--i:3">Travar nos documentos<span>Chega</span></li>
+  </ul></div>
 </div></section>
 
 <section class="bloco"><div class="caixa">
-  <h2>As três coisas que todo mundo pensa, e o que a lei diz</h2>
-  <div class="verdades">
-    <div><h3>"É tudo marmelada"</h3><p class="leve">A maior parte das compras pequenas é disputada pela internet, e o governo é obrigado a publicar quem ganhou e por quanto. No LicitaCerta você vê esse resultado das licitações que recebeu.</p></div>
-    <div><h3>"Prefeitura não paga"</h3><p class="leve">Tem que pagar por ordem de chegada. Se atrasar mais de 2 meses da nota, você pode pedir o fim do contrato. E antes de entrar dá pra ver se a prefeitura tem dinheiro em caixa. <span class="pequeno">(Lei 14.133, arts. 137 e 141)</span></p></div>
-    <div><h3>"É só pra empresa grande"</h3><p class="leve">Item de até R$ 80 mil é, por regra, reservado pra micro e pequena empresa, com poucas exceções. MEI entra. Você disputa com gente do seu tamanho. <span class="pequeno">(Lei Complementar 123, arts. 48 e 49)</span></p></div>
+  <h2>Você vende. O resto a gente adianta.</h2>
+  <div class="telas">
+    <div class="tela filtro" id="filtro"><h3>De todas as abertas, chegam só as suas</h3><div class="funil"><b>33.297</b><span>abertas no Brasil</span><div class="papeis" aria-hidden="true"></div></div></div>
+    <div class="tela edital" data-olha><h3>O Dr. Edy lê o edital por você</h3>
+      <div class="le"><div class="cena"><video data-v="edy-edital"></video></div><p class="fala eu">O que eles pedem?</p><p class="fala ele">Papel toalha, sabão em pó e rodo. Dá pra mandar proposta até 6 de janeiro.</p></div></div>
+    <div class="tela pronta" data-olha><h3>A proposta sai pronta no seu nome</h3>
+      <div class="folha-prop"><h4>Proposta comercial</h4><div style="--i:0"><span>Sua empresa</span><span>Sacolão da Jô</span></div><div style="--i:1"><span>Item</span><span>Lanche</span></div><div style="--i:2"><span>Quantidade</span><span>1.500</span></div><div style="--i:3"><span>Seu preço</span><span>R$ 34,00</span></div><div style="--i:4"><span>Total</span><span>R$ 51.000,00</span></div><span class="carimbo">Pronta pra enviar</span></div></div>
   </div>
+  <p class="nota">Licitações reais, abertas em 21/12: Câmara de Rio Casca/MG e DNIT de Porto Velho. A empresa, o preço e a conversa são de exemplo.</p>
 </div></section>
 
-<section class="bloco" style="background:#fff"><div class="estreita">
-  <h2>O que chegou pra quem já usa</h2>
-  <ul class="chegou">
-    <li><b>Estruturas temporárias para eventos</b>, Prefeitura de Divinópolis/MG<br><span class="leve">Chegou pra uma empresa de locação para eventos de MG, que marcou como útil.</span></li>
-    <li><b>Materiais de copa</b>, Prefeitura de Ceres/GO<br><span class="leve">Chegou pra uma empresa do DF, que marcou como útil.</span></li>
-    <li><b>Credenciamento de empresas</b>, Prefeitura de Varre-Sai/RJ<br><span class="leve">Chegou pra uma produtora do ES, que marcou como útil.</span></li>
-  </ul>
+<section class="bloco pergunta"><div class="caixa">
+  <div><h2>Pode perguntar. Todo mundo pergunta.</h2>
+    <div class="duvida" role="group" aria-label="Perguntas pro Dr. Edy"><button type="button" aria-pressed="true" data-p="0">É tudo marmelada?</button><button type="button" aria-pressed="false" data-p="1">Prefeitura paga?</button><button type="button" aria-pressed="false" data-p="2">Sou MEI. Posso vender?</button></div></div>
+  <div class="edy"><div class="cena"><video data-v="edy-mesa"></video></div><p id="resposta" aria-live="polite"></p></div>
 </div></section>
 
-<section class="bloco planos" id="precos"><div class="caixa">
-  <h2>Dois planos. Um pra ficar sabendo, outro pra disputar.</h2>
-    <div data-oferta></div>
-</div></section>
-
-<section class="bloco" style="background:#fff"><div class="caixa garantia">
-  <h2>Não serviu em 7 dias? O dinheiro volta.</h2>
-  <div><p>Manda uma mensagem no WhatsApp e pronto. Cancelar também é uma mensagem, sem multa.</p>
-  <p style="margin-top:14px">Eu sou o Thallis, fundador do LicitaCerta. O dado do governo é público; o que falta pra quem tem empresa pequena é tempo pra ler e alguém que mostre o próximo passo. Foi pra isso que fiz. Quando é caso de gente, quem responde no WhatsApp sou eu.</p></div>
+<section class="bloco planos ceu" id="precos"><div class="caixa">
+  <h2>Quer só ficar sabendo ou quer disputar?</h2>
+  <div data-oferta="curta"></div>
+  <p class="garante"><span class="carimbo">7 dias de garantia</span><span>Não serviu? Manda mensagem e o dinheiro volta.</span></p>
 </div></section>
 
 <section class="bloco"><div class="estreita">
-  <h2>Ficou com alguma dúvida?</h2>
+  <h2>Ainda na dúvida?</h2>
   <div style="margin-top:20px">
-    <details><summary>Nunca participei. Consigo mandar uma proposta?</summary><p>Sim. No Pro, o guia abre uma tela por vez: se vale a pena, quais documentos faltam, quanto cobrar, a proposta pronta e onde enviar. Quem confere e envia é você.</p></details>
-    <details><summary>Sou MEI. Posso vender pro governo?</summary><p>Pode. MEI tem o mesmo tratamento de micro e pequena empresa nas compras públicas.</p></details>
-    <details><summary>O portal do governo é grátis. Por que pagar?</summary><p>Porque lá você procura, e aqui a gente lê. São dezenas de milhares de licitações abertas; você recebe só as do que vende, já com itens, valor e prazo.</p></details>
-    <details><summary>Qual plano eu escolho?</summary><p>O Essencial, se você só quer ficar sabendo do que abriu. O Pro, se você quer disputar: ele resume o edital, ajuda no preço e monta a proposta. Dá pra passar pro Pro depois.</p></details>
-    <details><summary>Vocês participam da licitação por mim?</summary><p>Não. O LicitaCerta acha, resume e monta a proposta. O preço, a assinatura e o envio são seus.</p></details>
-    <details><summary>Vocês garantem que eu vou ganhar?</summary><p>Não, e desconfie de quem garante. A gente garante que você fica sabendo e chega na disputa com a proposta pronta.</p></details>
+    <details><summary>Nunca participei. Consigo?</summary><p>Consegue. No Pro, o guia abre uma tela por vez até a proposta ficar pronta. Você confere e envia.</p></details>
+    <details><summary>O portal do governo é grátis. Por que pagar?</summary><p>Porque lá você procura. Aqui a gente lê tudo e manda só o que você vende.</p></details>
+    <details><summary>Vocês garantem que eu vou ganhar?</summary><p>Não, e desconfie de quem garante. A gente garante que você fica sabendo a tempo.</p></details>
+    <details><summary>Quem está por trás?</summary><p>Eu sou o Thallis, fundador do LicitaCerta. Quando é caso de gente, quem responde no WhatsApp sou eu.</p></details>
   </div>
 </div></section>
 
-<section class="bloco escuro"><div class="caixa">
-  <h2>Daqui você pode ir por dois caminhos</h2>
-  <div class="caminhos">
-    <div><h3>Continuar como está</h3><p class="leve" style="margin-top:6px">As compras continuam abrindo e fechando toda semana. Você fica sabendo de uma ou outra, quando alguém comenta.</p></div>
-    <div><h3>Ver o que está aberto agora</h3><p class="leve" style="margin-top:6px">Leva menos de um minuto, é grátis, e você decide depois de ver as licitações do seu ramo.</p></div>
-  </div>
-  <a class="btn" href="#inicio" data-foco style="max-width:420px">Ver o que está aberto pra mim</a>
+<section class="bloco porta"><div class="caixa">
+  <div><h2>Abre a porta.<br>O próximo cliente pode ser a prefeitura.</h2><a class="btn" href="#inicio" data-foco>Ver minhas licitações</a></div>
+  <div class="cena"><video data-v="jo-abre"></video></div>
 </div></section>
-<footer><div class="caixa">Dados públicos do PNCP e do compras.gov.br. O LicitaCerta não é um site do governo. Números lidos em 21/12/2026.</div></footer>
+<footer><div class="caixa">Dados públicos do PNCP e do compras.gov.br, lidos em 21/12/2026. O LicitaCerta não é um site do governo. Personagens e conversas são ilustração. Lei Complementar 123, arts. 48 e 49. Lei 14.133, art. 141.</div></footer>
 </main>
-
 
 <script src="app.js"></script>
 <script>
-function pinta(bate) { $('#ramos').innerHTML = ramos(); $('#ficha-topo').innerHTML = ficha(st.ramo, bate); }
-addEventListener('click', (e) => { const d = e.target.closest('button,a')?.dataset ?? {}; if (d.ramo) { st.ramo = d.ramo; pinta(true); } if ('foco' in d) setTimeout(() => $('#cnpj').focus(), 400); });
+const quieto = matchMedia('(prefers-reduced-motion:reduce)').matches;
+let parado = false;
+const espera = async (ms) => { for (let t = 0; t < ms; t += 100) { await new Promise((r) => setTimeout(r, 100)); while (parado || document.hidden) await new Promise((r) => setTimeout(r, 200)); } };
+
+// licitações de verdade passando
+const todas = Object.values(RAMOS).flatMap((r) => [[r.titulo, r.orgao, r.total, r.ate.split(',')[0]], ...r.outras]);
+const bilhete = ([t, o, v, d]) => `<article><div><h3>${t}</h3><small>${o}</small></div><div><strong>${reais(v)}</strong><small>até ${d}</small></div></article>`;
+const meio = Math.ceil(todas.length / 2);
+$('#fitas').innerHTML = [todas.slice(0, meio), todas.slice(meio)].map((l) => { const h = l.map(bilhete).join(''); return `<div class="fita">${h}${h.replaceAll('<article>', '<article aria-hidden="true">')}</div>`; }).join('');
+
+// o celular: uma entrega por vez chegando
+const ENTREGAS = [
+  '<b>Bom dia! 6 licitações novas do que você vende.</b>',
+  '<b>Frutas e verduras</b>Goiandira/GO<br><strong>R$ 23.274</strong><br>até 5 de janeiro',
+  '<b>Merenda escolar</b>Goiandira/GO<br><strong>R$ 7.527</strong><br>até 8 de janeiro',
+  '<b>Alimentos pro ano todo</b>Rio Casca/MG<br><strong>R$ 49.892</strong><br>até 5 de janeiro',
+  '<b>1.500 lanches</b>Porto Velho/RO<br><strong>R$ 57.000</strong><br>só empresa pequena',
+];
+const papo = $('#papo'), fone = $('#fone');
+const recebe = (h) => { papo.querySelector('.digita')?.remove(); papo.insertAdjacentHTML('beforeend', `<p>${h}</p>`); while (papo.children.length > 5) papo.firstChild.remove(); };
+(async () => {
+  ENTREGAS.slice(0, 3).forEach(recebe); if (quieto) return;
+  for (let i = 3; ; i = (i + 1) % ENTREGAS.length) {
+    await espera(1100); papo.insertAdjacentHTML('beforeend', '<p class="digita"><i></i><i></i><i></i></p>');
+    await espera(900); recebe(ENTREGAS[i]); fone.classList.remove('treme'); void fone.offsetWidth; fone.classList.add('treme');
+    await espera(1300);
+  }
+})();
+
+// vídeo só baixa perto da tela e só roda enquanto aparece
+const videos = [...document.querySelectorAll('video')];
+const olhoV = new IntersectionObserver((es) => { for (const { target: v, isIntersecting: s } of es) { v.dataset.vendo = s ? 1 : ''; if (s && !v.src && !quieto) v.src = `v/${v.dataset.v}.mp4`; if (s && !parado && !quieto) v.play().catch(() => {}); else v.pause(); } }, { rootMargin: '200px 0px' });
+for (const v of videos) { v.muted = v.loop = v.playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true'); v.poster = `v/${v.dataset.v}.webp`; olhoV.observe(v); }
+
+const conta = (el, de, ate, ms) => new Promise((ok) => { const t0 = performance.now(); (function f(t) { const k = Math.min(1, Math.max(0, (t - t0) / ms)); el.textContent = Math.round(de + (ate - de) * (1 - (1 - k) ** 3)).toLocaleString('pt-BR'); k < 1 ? requestAnimationFrame(f) : ok(); })(t0); });
+$('.papeis').innerHTML = Array.from({ length: 72 }, (_, i) => `<i${[4, 17, 27, 38, 49, 66].includes(i) ? ' class="meu"' : ''} style="--d:${(i * 379) % 1300};--g:${(i * 53) % 90 - 45}deg"></i>`).join('');
+let filtrando = false;
+async function filtra() { if (filtrando) return; filtrando = true; const c = $('#filtro .funil'), b = $('b', c), s = $('span', c);
+  do { c.classList.remove('achou', 'limpa'); b.textContent = '33.297'; s.textContent = 'abertas no Brasil'; await espera(1700); c.classList.add('limpa'); await conta(b, 33297, 6, 1500); c.classList.add('achou'); s.textContent = 'são do que você vende'; await espera(4200); } while (true); }
+const olho = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) { olho.unobserve(e.target); if (e.target.id === 'filtro') { if (quieto) { $('#filtro .funil').classList.add('limpa'); $('#filtro b').textContent = '6'; $('#filtro .funil span').textContent = 'são do que você vende'; } else filtra(); } else if (e.target.dataset.ate) { if (!quieto) conta(e.target, 0, +e.target.dataset.ate, 1400); } else e.target.classList.add('viu'); } }, { threshold: .3 });
+for (const x of document.querySelectorAll('[data-olha],[data-ate],#filtro')) olho.observe(x);
+
+$('#pausa').addEventListener('click', (e) => { parado = !parado; document.body.classList.toggle('parado', parado); e.target.setAttribute('aria-pressed', parado); e.target.textContent = parado ? 'Continuar' : 'Pausar'; for (const v of videos) parado ? v.pause() : v.dataset.vendo && v.play().catch(() => {}); });
+
+const RESPOSTAS = ['Todo resultado tem que ser publicado: quem ganhou e por quanto. No Pro, você confere.', 'Por lei, ela paga na ordem de chegada. E no Pro você vê se tem dinheiro em caixa antes de entrar.', 'Pode! E item de até R$ 80 mil é, por regra, só pra empresa pequena.'];
+const responde = (i) => { const p = $('#resposta'); p.textContent = RESPOSTAS[i]; p.classList.remove('muda'); void p.offsetWidth; p.classList.add('muda'); };
+$('#resposta').textContent = RESPOSTAS[0];
+
+addEventListener('click', (e) => { const b = e.target.closest('button,a'), d = b?.dataset ?? {}; if (d.p) { for (const x of document.querySelectorAll('[data-p]')) x.setAttribute('aria-pressed', x === b); responde(+d.p); } if ('foco' in d) setTimeout(() => $('#cnpj').focus({ preventScroll: true }), 700); });
 addEventListener('input', (e) => { if (e.target.id !== 'cnpj') return; const n = e.target.value.replace(/\D/g, '').slice(0, 14);
   e.target.value = [n.slice(0, 2), n.slice(2, 5) && '.' + n.slice(2, 5), n.slice(5, 8) && '.' + n.slice(5, 8), n.slice(8, 12) && '/' + n.slice(8, 12), n.slice(12) && '-' + n.slice(12)].join(''); });
 $('[data-cnpj]').addEventListener('submit', (e) => { e.preventDefault(); const n = $('#cnpj').value.replace(/\D/g, ''), er = $('#cnpj-erro'); er.hidden = !n || n.length === 14;
   if (!er.hidden) return void (er.textContent = `Faltam ${14 - n.length} números no CNPJ.`); location.href = `relatorio/?r=${st.ramo}`; });
-pinta(); pintaOferta();
+pintaOferta();
 </script>
 </body>
 </html>
