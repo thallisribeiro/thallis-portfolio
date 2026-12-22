@@ -75,6 +75,7 @@ section.bloco>div>.leve{margin-top:12px;max-width:62ch}
 <div class="barra some" id="barra-planos" hidden><a class="btn" href="#planos">Ativar o alerta</a></div>
 
 <script src="../consulta-carregando.js"></script>
+<script src="../busca-ramo.js"></script>
 <script src="../app.js"></script>
 <script>
 const DOCS = [['Cartão do CNPJ', 'Mostra que a empresa existe e está ativa. Já achamos o seu.', 1], ['Certidão da Receita Federal', 'Prova que não há imposto federal em aberto. É grátis e sai na hora.', 0], ['Certidão do FGTS', 'Prova que o fundo dos funcionários está em dia. Grátis, no site da Caixa.', 0], ['Certidão trabalhista', 'Prova que não há dívida na Justiça do Trabalho. Grátis, no site dela.', 0]];
@@ -87,8 +88,8 @@ function relatorio() {
     <div class="dados"><span>Relatório dos últimos 3 meses</span><span>CNPJ de demonstração</span></div>
     <span class="carimbo vermelho bate">Fecharam sem você</span>
     <h1 tabindex="-1">${r.onde}, ${n.toLocaleString('pt-BR')} licitações eram pra sua empresa, e nenhuma ficou com o seu CNPJ</h1>
-    <p class="quem">Ramo: ${r.nome.toLowerCase()}. <button type="button" class="link" data-ajustar aria-expanded="false" aria-controls="ajuste">Não é isso? Ajustar</button></p>
-    <div id="ajuste" hidden><p style="margin-bottom:8px">O que a sua empresa vende?</p><div class="ramos">${ramos()}</div></div>
+    <p class="quem">Ramo: ${(outroRamo || r.nome).toLowerCase()}. <button type="button" class="link" data-ajustar aria-expanded="false" aria-controls="ajuste">Não é isso? Ajustar</button></p>
+    <div id="ajuste" hidden></div>${outroRamo ? `<p class="nota" style="margin:0 0 12px"><b>${outroRamo}</b>: neste rascunho os números continuam os do exemplo. No site, o relatório refaz a conta pro ramo escolhido.</p>` : ''}
     <p class="perdeu">Juntas, o governo calculou gastar<b>${reais(v, 0)}</b></p>
     <p class="agora"><b>No Brasil, ${bn} licitações do seu ramo estão abertas agora</b>, somando ${reais(bv, 0)}. O alerta avisa as novas no seu WhatsApp todo dia útil.</p>
     <div class="uma"><p class="cab"><span>Aberta agora no seu ramo</span><span class="prazo${corre ? ' corre' : ''}">${falta(r.fim)}</span></p>
@@ -135,6 +136,12 @@ const planos = () => `<div class="caixa"><a class="volta" href="#relatorio">Volt
     <details><summary>Dá pra mudar de plano depois?</summary><p>Dá. Do Essencial pro Pro você passa quando quiser, dentro do app.</p></details>
     <details><summary>Vocês garantem que eu ganho?</summary><p>Não. O resultado depende do seu preço e dos outros concorrentes. O nosso trabalho é te avisar a tempo e deixar a proposta pronta.</p></details></div>
   </div>`;
+// O rascunho só tem números de verdade de 6 ramos: o CNAE escolhido cai num deles pela divisão, ou fica com o nome e o aviso.
+const EXEMPLO = [['eletrica', /^(4321|4742|4673|271|273|274)/], ['limpeza', /^(81|4649408|206)/], ['lanches', /^(56|4637|4639|4711|4712|472|109)/], ['placas', /^(3299003|3299004|1813|1811|1821|7311)/], ['obra', /^(41|42|43|4744|4679)/], ['informatica', /^(4751|4651|9511|62|6311)/]];
+let outroRamo = '';
+function escolheRamo({ codigo, nome }) { const perto = EXEMPLO.find(([k, re]) => RAMOS[k] && re.test(codigo)); outroRamo = perto ? '' : nome;
+  if (perto) { st.ramo = perto[0]; history.replaceState(null, '', `?r=${st.ramo}`); }
+  pinta(); scrollTo({ top: 0, behavior: 'instant' }); $('#rel h1').focus({ preventScroll: true }); }
 let olho, pronto = false, altura = 0;
 function pinta() { $('#rel').innerHTML = relatorio(); contaSobra(); const b = $('#barra-planos'), vistos = new Set(); olho?.disconnect();
   olho = new IntersectionObserver((es) => { for (const e of es) vistos[e.isIntersecting ? 'add' : 'delete'](e.target); b.classList.toggle('some', vistos.size > 0); });
@@ -148,8 +155,7 @@ function vista() { if (!pronto) return; const noPlano = location.hash === '#plan
   else if (location.hash === '#entenda') $('#entenda').scrollIntoView(); }
 addEventListener('hashchange', vista);
 addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return;
-  if ('ajustar' in b.dataset) { const a = $('#ajuste'); a.hidden = !a.hidden; b.setAttribute('aria-expanded', !a.hidden); }
-  if (b.dataset.ramo) { st.ramo = b.dataset.ramo; history.replaceState(null, '', `?r=${st.ramo}`); pinta(); scrollTo({ top: 0, behavior: 'instant' }); $('#rel h1').focus({ preventScroll: true }); } });
+  if ('ajustar' in b.dataset) { const a = $('#ajuste'); a.hidden = !a.hidden; b.setAttribute('aria-expanded', !a.hidden); if (!a.hidden && !a.firstChild) LCBuscaRamo.montar(a, { dados: '../ramos.json', aoEscolher: escolheRamo }); } });
 // a mesma animação da consulta que está no site
 const direto = matchMedia('(prefers-reduced-motion:reduce)').matches || location.hash;
 const abre = () => { pronto = true; pinta(); vista(); };
