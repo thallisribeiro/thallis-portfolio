@@ -27,19 +27,18 @@
   !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
   fbq('init','1542874007904004');fbq('track','PageView');
   fbq('track','ViewContent',{content_name:'Criativos que Vendem',content_ids:['cv-criativos'],content_type:'product',value:47,currency:'BRL'});
-  // clique em comprar: leva pra Cakto de qual anúncio a pessoa veio (é o que o servidor usa pra contar a venda) e avisa a Meta
+  // clique em comprar: leva pro checkout de qual anúncio a pessoa veio. O InitiateCheckout sai lá, uma vez só
   document.addEventListener('click',function(e){
-    var a=e.target.closest&&e.target.closest('a[href*="pay.cakto.com.br"]');if(!a)return;
+    var a=e.target.closest&&e.target.closest('a[href*="/comprar/cv-criativos"]');if(!a)return;
     try{var u=new URL(a.href);new URLSearchParams(location.search).forEach(function(v,k){if(/^(utm_\w+|fbclid|sck)$/.test(k))u.searchParams.set(k,v)});
       ['fbc','fbp'].forEach(function(k){var m=document.cookie.match(new RegExp('(?:^|; )_'+k+'=([^;]+)'));if(m)u.searchParams.set(k,m[1])});a.href=u.href}catch(x){}
-    fbq('track','InitiateCheckout',{content_name:'Criativos que Vendem',content_ids:['cv-criativos'],value:47,currency:'BRL'});
   },true);
 </script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FFD400'/%3E%3Cg fill='%23121418' transform='translate(4 6.4) scale(.8)'%3E%3Cpath fill-rule='evenodd' d='M17 11h17.5a7 7 0 0 1 5.2 2.3l15.6 17a5 5 0 0 1 0 6.8L39.7 50.7A7 7 0 0 1 34.5 53H17a7 7 0 0 1-7-7V18a7 7 0 0 1 7-7Zm3 12.6v16.8a2 2 0 0 0 3 1.7l14-8.4a2 2 0 0 0 0-3.4l-14-8.4a2 2 0 0 0-3 1.7Z'/%3E%3C/g%3E%3C/svg%3E">
 <!-- Landing da skill "Criativos que Vendem", v5 (22/12/2026). Mundo de "biblioteca de anúncios": cada prova é a ficha de um anúncio
      que rodou de verdade, com o vídeo numa moldura de celular, onde rodou, visualizações e curtidas somadas na vida inteira COM o
      tráfego pago (API da Meta, 08/12/2026). Nunca custo, CPA nem valor de venda (Thallis, 08/12). Textos da carta de 08/12 encurtados. Sem
-     botão de compra até os exemplos ("pra pessoa ler"). Checkout na Cakto (produto 4ZYR7DH, oferta 39mjmjw, R$ 47). -->
+     botão de compra até os exemplos ("pra pessoa ler"). Checkout próprio em marketeiro.pro/comprar/cv-criativos (R$ 47); reserva na Cakto (oferta 39mjmjw). -->
 <style>
 :root{--chao:#EDEFF2;--ficha:#FFFFFF;--tinta:#121418;--texto:#2B2F37;--suave:#565C68;--fio:#D7DBE1;--vivo:#178A4C;--legenda:#FFD400;--sol:#FFD400;--noite:#14161B;--noite-2:#1D2027;--noite-fio:#2C303A;--noite-texto:#C7CBD4;--noite-suave:#9AA0AC;--vivo-claro:#3FD07E;--tela:#0E1013;
 --tit:"Archivo","Segoe UI",system-ui,sans-serif;--corpo:"Hanken Grotesk","Segoe UI",system-ui,sans-serif;color-scheme:light}
@@ -613,7 +612,7 @@ p,dd,li,summary{text-wrap:pretty}
       </div>
     </div>
     <p class="fonte">Visualizações (quem assistiu pelo menos 3 segundos) e curtidas: API da Meta, somando todas as campanhas de cada anúncio, lidas em 8 de dezembro de 2026. Nenhum número foi arredondado pra cima.</p>
-    <p class="depois"><a class="btn claro" href="https://pay.cakto.com.br/39mjmjw">Quero a skill por R$ 47</a></p>
+    <p class="depois"><a class="btn claro" href="https://marketeiro.pro/comprar/cv-criativos">Quero a skill por R$ 47</a></p>
     </div>
   </div>
 </section>
@@ -668,7 +667,7 @@ p,dd,li,summary{text-wrap:pretty}
         <p class="suave" style="margin:0">Tudo isso por</p>
         <div class="preco"><small>R$</small>47</div>
         <p class="suave">Uma vez só. Sem mensalidade. Atualizações incluídas.</p>
-        <a class="btn" href="https://pay.cakto.com.br/39mjmjw">Quero a skill por R$ 47</a>
+        <a class="btn" href="https://marketeiro.pro/comprar/cv-criativos">Quero a skill por R$ 47</a>
         <p class="garante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.6-3.1 8-7.5 9.5-4.4-1.5-7.5-4.9-7.5-9.5V6z"/><path d="M8.7 12l2.3 2.3 4.3-4.6"/></svg>7 dias de garantia. O risco é meu.</p>
         <p class="nota">Pix ou cartão. O acesso à área de membros chega no seu e-mail, com os arquivos e o passo a passo.</p>
         <p class="nota precisa">Fora os R$ 47: o plano pago do Claude e uns R$ 25 de IA por vídeo. A skill mostra o custo antes de gerar.</p>
@@ -718,7 +717,7 @@ p,dd,li,summary{text-wrap:pretty}
       <div class="caminho b">
         <div class="rot">Caminho 2</div>
         <p><b>Gastar R$ 47</b>, instalar uma vez e ter o seu Claude fazendo criativo do jeito que quem vive de anúncio faz.</p>
-        <a class="btn" href="https://pay.cakto.com.br/39mjmjw">Quero a skill por R$ 47</a>
+        <a class="btn" href="https://marketeiro.pro/comprar/cv-criativos">Quero a skill por R$ 47</a>
       </div>
     </div>
     <p class="psf"><b>P.S.</b> O criativo que está rodando agora vai cansar. A pergunta é se, quando cansar, você vai ter o próximo pronto ou vai começar do zero de novo.</p>
@@ -730,7 +729,7 @@ p,dd,li,summary{text-wrap:pretty}
 </footer>
 <div class="barra" id="barra">
   <div><b>R$ 47</b>uma vez só · 7 dias de garantia</div>
-  <a class="btn" href="https://pay.cakto.com.br/39mjmjw">Quero por R$ 47</a>
+  <a class="btn" href="https://marketeiro.pro/comprar/cv-criativos">Quero por R$ 47</a>
 </div>
 <script>
 (function(){
