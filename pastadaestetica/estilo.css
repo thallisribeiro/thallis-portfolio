@@ -108,6 +108,7 @@ textarea{min-height:110px;resize:vertical}
 .lista summary::-webkit-details-marker{display:none}
 .lista summary span{color:var(--tinta2);font-weight:400;margin-left:auto}
 .lista details:nth-child(1){--c:var(--a1)}.lista details:nth-child(2){--c:var(--a2)}.lista details:nth-child(3){--c:var(--a3)}.lista details:nth-child(4){--c:var(--a4)}.lista details:nth-child(5){--c:var(--a5)}.lista details:nth-child(6){--c:var(--a6)}.lista details:nth-child(7){--c:var(--a7)}.lista details:nth-child(8){--c:var(--a8)}
+.lista details:nth-child(n+9){--c:var(--cereja)}
 .lista ul{list-style:none;margin:0 0 8px;padding:0 0 0 12px}
 .lista li button{width:100%;text-align:left;border:0;background:none;padding:10px 12px;border-radius:12px;cursor:pointer;min-height:44px;line-height:1.3}
 .lista li button:hover{background:var(--fundo)}
@@ -124,6 +125,13 @@ textarea{min-height:110px;resize:vertical}
 .quadro li input{width:24px;height:24px;margin:0;accent-color:var(--cereja);flex:none}
 .quadro small{display:block;color:var(--tinta2);font-size:15px}
 .quadro input:checked~span b{text-decoration:line-through;font-weight:400}
+/* o que ela comprou junto: mensagens e simulado */
+.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 16px}.tres label{font-weight:700;display:grid;gap:6px}.tres input{font-weight:400}
+.zap details{border-top:1px solid var(--linha)}.zap summary{cursor:pointer;list-style:none;display:flex;gap:12px;align-items:center;padding:14px 4px;min-height:52px;font-weight:700;font-size:19px}.zap summary::-webkit-details-marker{display:none}
+.zap summary span{margin-left:auto;color:var(--tinta2);font-weight:400}
+.zap article{padding:4px 0 24px}.zap article p{white-space:pre-line;background:#e7f7e4;border-radius:4px 18px 18px 18px;padding:14px 16px;margin:8px 0 12px;max-width:60ch}.zap article div{display:flex;flex-wrap:wrap;gap:8px}.zap .bt{min-height:48px;padding:10px 20px}
+.sim h3{font-size:22px;margin:28px 0 4px}.sim .conta{position:sticky;top:0;background:#fff;padding:12px 0;z-index:2;color:var(--tinta2)}.sim .conta b{font:700 28px/1 Gabarito,sans-serif;color:var(--tinta)}
+.sim .conta i{display:block;height:8px;border-radius:9px;margin-top:10px;background:linear-gradient(var(--cereja),var(--cereja)) no-repeat 0/calc(var(--p)*100%) 100%,var(--linha)}.sim .barra{margin-top:24px}.sim input:checked~span b{text-decoration:none}.sim input:checked~span small{display:none}
 .venc{cursor:default;justify-content:space-between}
 .venc strong{white-space:nowrap;padding:5px 13px;border-radius:99px;background:var(--rosa);font-weight:700;font-size:15px}
 .venc.perto strong{background:var(--alerta)}
@@ -170,12 +178,13 @@ textarea{min-height:110px;resize:vertical}
   .form{padding:28px 20px 130px;margin:0 auto}.form h2{font-size:34px}
   .pe{position:fixed;left:0;right:0;bottom:0;margin:0;padding:12px 20px calc(12px + env(safe-area-inset-bottom));background:#fff;box-shadow:0 -12px 30px -18px #5a0a2a59;z-index:4}
   .pe .bt{flex:1}
-  .topo{padding:22px 20px;gap:12px}.topo h2{font-size:28px}.topo .bt{flex:1;padding:12px 8px;font-size:16px;white-space:nowrap}.modos{padding:0 12px;scrollbar-width:none}.modos button{padding:12px 8px;font-size:16px}
+  .topo{padding:22px 20px;gap:12px}.topo h2{font-size:28px}.topo .bt{flex:1;padding:12px 8px;font-size:16px;white-space:nowrap}.modos{padding:0 12px;flex-wrap:wrap}.modos button{padding:12px 8px;font-size:16px}
   .docs{grid-template-columns:minmax(0,1fr);padding:16px 16px 40px}
   .docs:not(.aberto) .folhas{display:none}.docs.aberto .lista{display:none}#voltar{display:inline-block}
   .barra label{margin-left:0;width:100%}.barra input{flex:1}
   .papel{padding:22px 18px;overflow-x:auto}
   .papel .assina{gap:14px}.papel .assina div:last-child{flex-basis:84px}
+  .tres{grid-template-columns:1fr 1fr}.tres label:first-child{grid-column:1/-1}
   .quadro{margin:16px;padding:8px 18px 20px}.venc{flex-wrap:wrap;gap:8px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
