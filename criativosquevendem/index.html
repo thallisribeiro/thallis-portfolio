@@ -451,6 +451,28 @@ p,dd,li,summary{text-wrap:pretty}
 .desenho .etapas li{grid-template-columns:36px 1fr;gap:8px;padding:14px 0;border-top:1px solid var(--fio);line-height:1.4}
 .desenho .etapas li::before{font-size:1.4rem}
 .desenho .nota{margin:16px 0 0}
+.custos{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:24px 0 0}
+.custos>div{background:var(--ficha);border:1px solid var(--fio);border-radius:14px;padding:16px}
+.custos .bom{background:var(--sol);border-color:var(--sol)}
+.custos dt{font-size:.88rem;line-height:1.3;color:var(--texto)}
+.custos dd{margin:4px 0 0;font:850 clamp(1.3rem,6vw,1.9rem)/1.1 var(--tit);font-stretch:88%;letter-spacing:-.02em;color:var(--tinta);white-space:nowrap}
+.custos dd.q{font:500 .88rem/1.3 var(--corpo);letter-spacing:0;color:inherit;white-space:normal}
+
+/* bônus: tráfego e oferta (26/12) */
+#bonus .oficina{margin-top:40px}
+#bonus .janela{background:var(--noite-2);border:1px solid var(--noite-fio)}
+#bonus .janela-nota{color:var(--noite-suave)}
+#bonus .nota-g small{margin:0 6px 0 0}
+#bonus .saida{min-height:340px}
+.saida td span{display:block;font-size:.88rem;color:var(--noite-suave)}
+.saida .vereditos tr:last-child td{font:inherit;color:inherit;padding-top:10px}
+.saida .vereditos td:last-child{font-weight:700;color:#fff}
+.saida .vereditos td.sim{color:var(--vivo-claro)}.saida .vereditos tr:last-child td.nao{color:#FF8A7A;font-weight:700}
+.leva{list-style:none;margin:0;padding:0}
+.leva li{padding:20px 0;border-top:1px solid var(--noite-fio);line-height:1.45}
+.leva li:first-child{border-top:0;padding-top:0}
+.leva b{display:block;font:750 1.2rem/1.25 var(--tit);color:#fff;margin-bottom:4px}
+.hero .lead b{color:var(--tinta)}
 @media (min-width:900px){.desenho{grid-template-columns:360px 1fr;gap:72px;align-items:center}.desenho .tela{max-width:360px}}
 </style>
 </head>
@@ -468,19 +490,38 @@ p,dd,li,summary{text-wrap:pretty}
     <div>
       <p class="quem">Um método que você instala no Claude do seu computador</p>
       <h1>Como ter <mark>anúncios novos toda semana que vendem</mark> sem gravar, sem editor e sem agência</h1>
-      <p class="lead">Mesmo que você nunca tenha escrito um roteiro, não saiba o que é gancho e ache que "não é de marketing". Estes três vídeos foram feitos assim, 100% por IA, e são os que mais venderam na minha conta.</p>
+      <p class="lead">Mesmo que você nunca tenha escrito um roteiro. O desenho em 3D aqui saiu assim: o Claude escreveu, desenhou e montou no meu computador, e <b>de IA eu só paguei a voz, menos de R$ 2.</b></p>
     </div>
     <div>
-    <div class="trio" tabindex="0" role="region" aria-label="Os três anúncios que mais venderam">
+    <div class="trio" tabindex="0" role="region" aria-label="Três anúncios feitos com o método">
+      <article class="ficha"><header><span class="status">Anúncio real</span><span class="onde">Facebook · Instagram</span></header><div class="tela"><video src="leve/campeao-3d.mp4" poster="capas/campeao-3d.webp" autoplay muted loop playsinline preload="metadata" aria-label="Anúncio em desenho 3D"></video></div><dl class="num"><div><dd>668 mil</dd><dt>visualizações</dt></div><div><dd>18,2 mil</dd><dt>curtidas</dt></div></dl><p class="formato"><b>Desenho em 3D</b></p></article>
       <article class="ficha"><header><span class="status">Anúncio real</span><span class="onde">Facebook · Instagram</span></header><div class="tela"><video src="leve/edyv6b.mp4" poster="capas/edyv6b.webp" autoplay muted loop playsinline preload="metadata" aria-label="Anúncio EDYV6B"></video></div><dl class="num"><div><dd>146 mil</dd><dt>visualizações</dt></div><div><dd>3,4 mil</dd><dt>curtidas</dt></div></dl><p class="formato"><b>Personagem fixo, em cena</b></p></article>
       <article class="ficha"><header><span class="status">Anúncio real</span><span class="onde">Facebook · Instagram</span></header><div class="tela"><video src="leve/v5.mp4" poster="capas/v5.webp" autoplay muted loop playsinline preload="metadata" aria-label="Anúncio V5"></video></div><dl class="num"><div><dd>196 mil</dd><dt>visualizações</dt></div><div><dd>2,4 mil</dd><dt>curtidas</dt></div></dl><p class="formato"><b>Caixinha de pergunta</b></p></article>
-      <article class="ficha"><header><span class="status">Anúncio real</span><span class="onde">Facebook · Instagram</span></header><div class="tela"><video src="leve/festa2conta.mp4" poster="capas/festa2conta.webp" autoplay muted loop playsinline preload="metadata" aria-label="Anúncio FESTA2CONTA"></video></div><dl class="num"><div><dd>106 mil</dd><dt>visualizações</dt></div><div><dd>1,1 mil</dd><dt>curtidas</dt></div></dl><p class="formato"><b>A conta feita na tela</b></p></article>
     </div>
     <p class="trio-dica">Arraste pro lado pra ver os outros dois.</p>
     </div>
   </div>
 </section>
-<div class="faixa" id="faixa"><div class="trilho" role="img" aria-label="Capas de 17 anúncios feitos com o método"><img src="capas/edyv6b.webp" alt="" loading="lazy" width="132" height="235"><img src="capas/v5.webp" alt="" loading="lazy" width="132" height="235"><img src="capas/festa2conta.webp" alt="" loading="lazy" width="132" height="235"><img src="capas/ruacima.webp" alt="" loading="lazy" width="132" height="235"><img src="capas/edybalcao1.webp" alt="" loading="lazy" width="132" height="235"><img src="capas/natal1.webp" alt="" loading="lazy" width="132" height="235"><img src="capas/hq-obra.webp" alt="" loading="lazy" width="132" height="235"><img src="capas/novelinha-marcos.webp" alt="" loading="lazy" width="132" height="235"><img src="capas/anjinho-oficina.webp" alt="" loading="lazy" width="132" height="235"><img src="capas/hq-marmita-conta.webp" alt="" loading="lazy" width="132" height="235"><img src="capas/eve1sd.webp" alt="" loading="lazy" width="132" height="235"><img src="capas/rua-oficina.webp" alt="" loading="lazy" width="132" height="235"><img src="capas/dialogo-padaria.webp" alt="" loading="lazy" width="132" height="235"><img src="capas/graficahq.webp" alt="" loading="lazy" width="132" height="235"><img src="capas/rua-buffet.webp" alt="" loading="lazy" width="132" height="235"><img src="capas/ruacima-obra.webp" alt="" loading="lazy" width="132" height="235"><img src="capas/edy1.webp" alt="" loading="lazy" width="132" height="235"><img src="capas/edyv6b.webp" alt="" loading="lazy" width="132" height="235" aria-hidden="true"><img src="capas/v5.webp" alt="" loading="lazy" width="132" height="235" aria-hidden="true"><img src="capas/festa2conta.webp" alt="" loading="lazy" width="132" height="235" aria-hidden="true"><img src="capas/ruacima.webp" alt="" loading="lazy" width="132" height="235" aria-hidden="true"><img src="capas/edybalcao1.webp" alt="" loading="lazy" width="132" height="235" aria-hidden="true"><img src="capas/natal1.webp" alt="" loading="lazy" width="132" height="235" aria-hidden="true"><img src="capas/hq-obra.webp" alt="" loading="lazy" width="132" height="235" aria-hidden="true"><img src="capas/novelinha-marcos.webp" alt="" loading="lazy" width="132" height="235" aria-hidden="true"><img src="capas/anjinho-oficina.webp" alt="" loading="lazy" width="132" height="235" aria-hidden="true"><img src="capas/hq-marmita-conta.webp" alt="" loading="lazy" width="132" height="235" aria-hidden="true"><img src="capas/eve1sd.webp" alt="" loading="lazy" width="132" height="235" aria-hidden="true"><img src="capas/rua-oficina.webp" alt="" loading="lazy" width="132" height="235" aria-hidden="true"><img src="capas/dialogo-padaria.webp" alt="" loading="lazy" width="132" height="235" aria-hidden="true"><img src="capas/graficahq.webp" alt="" loading="lazy" width="132" height="235" aria-hidden="true"><img src="capas/rua-buffet.webp" alt="" loading="lazy" width="132" height="235" aria-hidden="true"><img src="capas/ruacima-obra.webp" alt="" loading="lazy" width="132" height="235" aria-hidden="true"><img src="capas/edy1.webp" alt="" loading="lazy" width="132" height="235" aria-hidden="true"></div></div>
+<div class="faixa" id="faixa"><div class="trilho" role="img" aria-label="Capas de 23 anúncios feitos com o método"><img src="capas/campeao-3d.webp" alt="" loading="lazy" width="132" height="235"><img src="capas/edyv6b.webp" alt="" loading="lazy" width="132" height="235"><img src="capas/v5.webp" alt="" loading="lazy" width="132" height="235"><img src="capas/cv-time.webp" alt="" loading="lazy" width="132" height="235"><img src="capas/festa2conta.webp" alt="" loading="lazy" width="132" height="235"><img src="capas/ruacima.webp" alt="" loading="lazy" width="132" height="235"><img src="capas/cv-mala.webp" alt="" loading="lazy" width="132" height="235"><img src="capas/edybalcao1.webp" alt="" loading="lazy" width="132" height="235"><img src="capas/natal1.webp" alt="" loading="lazy" width="132" height="235"><img src="capas/palito-3d.webp" alt="" loading="lazy" width="132" height="235"><img src="capas/hq-obra.webp" alt="" loading="lazy" width="132" height="235"><img src="capas/novelinha-marcos.webp" alt="" loading="lazy" width="132" height="235"><img src="capas/anjinho-oficina.webp" alt="" loading="lazy" width="132" height="235"><img src="capas/hq-marmita-conta.webp" alt="" loading="lazy" width="132" height="235"><img src="capas/cv-casaco.webp" alt="" loading="lazy" width="132" height="235"><img src="capas/eve1sd.webp" alt="" loading="lazy" width="132" height="235"><img src="capas/rua-oficina.webp" alt="" loading="lazy" width="132" height="235"><img src="capas/dialogo-padaria.webp" alt="" loading="lazy" width="132" height="235"><img src="capas/cv-uti.webp" alt="" loading="lazy" width="132" height="235"><img src="capas/graficahq.webp" alt="" loading="lazy" width="132" height="235"><img src="capas/rua-buffet.webp" alt="" loading="lazy" width="132" height="235"><img src="capas/ruacima-obra.webp" alt="" loading="lazy" width="132" height="235"><img src="capas/edy1.webp" alt="" loading="lazy" width="132" height="235"><img src="capas/campeao-3d.webp" alt="" loading="lazy" width="132" height="235" aria-hidden="true"><img src="capas/edyv6b.webp" alt="" loading="lazy" width="132" height="235" aria-hidden="true"><img src="capas/v5.webp" alt="" loading="lazy" width="132" height="235" aria-hidden="true"><img src="capas/cv-time.webp" alt="" loading="lazy" width="132" height="235" aria-hidden="true"><img src="capas/festa2conta.webp" alt="" loading="lazy" width="132" height="235" aria-hidden="true"><img src="capas/ruacima.webp" alt="" loading="lazy" width="132" height="235" aria-hidden="true"><img src="capas/cv-mala.webp" alt="" loading="lazy" width="132" height="235" aria-hidden="true"><img src="capas/edybalcao1.webp" alt="" loading="lazy" width="132" height="235" aria-hidden="true"><img src="capas/natal1.webp" alt="" loading="lazy" width="132" height="235" aria-hidden="true"><img src="capas/palito-3d.webp" alt="" loading="lazy" width="132" height="235" aria-hidden="true"><img src="capas/hq-obra.webp" alt="" loading="lazy" width="132" height="235" aria-hidden="true"><img src="capas/novelinha-marcos.webp" alt="" loading="lazy" width="132" height="235" aria-hidden="true"><img src="capas/anjinho-oficina.webp" alt="" loading="lazy" width="132" height="235" aria-hidden="true"><img src="capas/hq-marmita-conta.webp" alt="" loading="lazy" width="132" height="235" aria-hidden="true"><img src="capas/cv-casaco.webp" alt="" loading="lazy" width="132" height="235" aria-hidden="true"><img src="capas/eve1sd.webp" alt="" loading="lazy" width="132" height="235" aria-hidden="true"><img src="capas/rua-oficina.webp" alt="" loading="lazy" width="132" height="235" aria-hidden="true"><img src="capas/dialogo-padaria.webp" alt="" loading="lazy" width="132" height="235" aria-hidden="true"><img src="capas/cv-uti.webp" alt="" loading="lazy" width="132" height="235" aria-hidden="true"><img src="capas/graficahq.webp" alt="" loading="lazy" width="132" height="235" aria-hidden="true"><img src="capas/rua-buffet.webp" alt="" loading="lazy" width="132" height="235" aria-hidden="true"><img src="capas/ruacima-obra.webp" alt="" loading="lazy" width="132" height="235" aria-hidden="true"><img src="capas/edy1.webp" alt="" loading="lazy" width="132" height="235" aria-hidden="true"></div></div>
+
+<section id="desenho3d">
+  <div class="wrap desenho">
+    <div class="tela"><video src="exemplos/palito-3d.mp4" poster="capas/palito-3d.jpg" controls playsinline preload="none" aria-label="Anúncio em desenho: o gaúcho e a gráfica"></video></div>
+    <div>
+      <h2>Desenho em 3D: <mark>você só paga a voz</mark></h2>
+      <p>Este anúncio é meu. Dois bonecos, uma rua e uma conversa. Quem desenha é o Blender, um programa gratuito, no seu computador. Os bonecos, os cenários e o passo a passo já vêm prontos.</p>
+      <dl class="custos" aria-label="Quanto custa de IA cada vídeo de 30 segundos"><div class="bom"><dt>Desenho em 3D</dt><dd>R$ 1 a R$ 2</dd><dd class="q">só a voz</dd></div><div><dt>Vídeo com cenas de IA</dt><dd>uns R$ 25</dd><dd class="q">imagem, vídeo e voz</dd></div></dl>
+      <ol class="etapas">
+        <li><div><b>Perguntas</b><span>O que você vende, quem compra e o que a pessoa diz quando não compra.</span></div></li>
+        <li><div><b>Roteiro</b><span>De 10 a 15 falas curtas, com uma cena exagerada logo no começo.</span></div></li>
+        <li><div><b>Personagens</b><span>Você escolhe roupa, cabelo, chapéu, lugar e voz.</span></div></li>
+        <li><div><b>Prévia</b><span>O vídeo inteiro em rascunho. Você muda o que quiser antes do final.</span></div></li>
+        <li><div><b>Vídeo pronto</b><span>Boca que acompanha a voz, legenda, som e a tela do seu produto.</span></div></li>
+      </ol>
+      <p class="nota">Custo de IA por vídeo de uns 30 segundos, fora o plano do Claude. Sem placa de vídeo dedicada também funciona, mas demora bem mais.</p>
+    </div>
+  </div>
+</section>
 
 <section>
   <div class="wrap semana">
@@ -571,7 +612,7 @@ p,dd,li,summary{text-wrap:pretty}
       <ul>
         <li><b>Um computador</b>Windows, Mac ou Linux. No celular não roda.</li>
         <li><b>Um plano pago do Claude</b>A partir de US$ 20 por mês. É o que libera o Claude Code.</li>
-        <li><b>Uma chave do Google</b>Você paga só o que gerar: uns R$ 25 por vídeo, uns R$ 125 num lote de 5.</li>
+        <li><b>Uma chave do Google</b>Você paga só o que gerar: de R$ 1 a R$ 2 no desenho em 3D, uns R$ 25 no vídeo com cenas de IA.</li>
       </ul>
     </div>
   </div>
@@ -584,24 +625,25 @@ p,dd,li,summary{text-wrap:pretty}
       <p>Nenhum foi gravado com câmera. Os números são da minha conta de anúncios.</p>
     <div class="abas" role="tablist" aria-label="Anúncios">
       <button role="tab" id="aba-vistos" aria-selected="true" aria-controls="painel-vistos">Mais vistos <span>6</span></button>
-      <button role="tab" id="aba-formatos" aria-selected="false" aria-controls="painel-formatos" tabindex="-1">Outros formatos <span>7</span></button>
+      <button role="tab" id="aba-formatos" aria-selected="false" aria-controls="painel-formatos" tabindex="-1">Outros formatos <span>8</span></button>
     </div>
     </div>
     <div>
     <div role="tabpanel" id="painel-vistos" aria-labelledby="aba-vistos">
       <p class="painel-sub">Visualizações e curtidas somadas na vida inteira de cada anúncio, com o tráfego pago.</p>
       <div class="biblioteca">
+        <article class="ficha"><header><span class="status">Anúncio real</span><span class="onde">Facebook · Instagram</span></header><div class="tela"><video src="exemplos/campeao-3d.mp4" poster="capas/campeao-3d-dois.webp" controls playsinline preload="none" aria-label="Desenho em 3D"></video></div><dl class="num"><div><dd>668 mil</dd><dt>visualizações</dt></div><div><dd>18,2 mil</dd><dt>curtidas</dt></div></dl><p class="formato"><b>Desenho em 3D</b>feito no meu computador, só a voz foi paga</p></article>
         <article class="ficha"><header><span class="status">Anúncio real</span><span class="onde">Facebook · Instagram</span></header><div class="tela"><video src="exemplos/v5.mp4" poster="capas/v5.jpg" controls playsinline preload="none" aria-label="V5"></video></div><dl class="num"><div><dd>196 mil</dd><dt>visualizações</dt></div><div><dd>2,4 mil</dd><dt>curtidas</dt></div></dl><p class="formato"><b>Caixinha de pergunta</b>quem tem a dúvida pergunta, o personagem responde</p></article>
         <article class="ficha"><header><span class="status">Anúncio real</span><span class="onde">Facebook · Instagram</span></header><div class="tela"><video src="exemplos/edyv6b.mp4" poster="exemplos/edyv6b.jpg" controls playsinline preload="none" aria-label="EDYV6B"></video></div><dl class="num"><div><dd>146 mil</dd><dt>visualizações</dt></div><div><dd>3,4 mil</dd><dt>curtidas</dt></div></dl><p class="formato"><b>Personagem fixo, em cena</b>o mesmo rosto do começo ao fim</p></article>
         <article class="ficha"><header><span class="status">Anúncio real</span><span class="onde">Facebook · Instagram</span></header><div class="tela"><video src="exemplos/ruacima.mp4" poster="capas/ruacima.jpg" controls playsinline preload="none" aria-label="RUACIMA"></video></div><dl class="num"><div><dd>133 mil</dd><dt>visualizações</dt></div><div><dd>1,1 mil</dd><dt>curtidas</dt></div></dl><p class="formato"><b>História de rua</b>começa no problema, não no produto</p></article>
         <article class="ficha"><header><span class="status">Anúncio real</span><span class="onde">Facebook · Instagram</span></header><div class="tela"><video src="exemplos/festa2conta.mp4" poster="exemplos/festa2conta.jpg" controls playsinline preload="none" aria-label="FESTA2CONTA"></video></div><dl class="num"><div><dd>106 mil</dd><dt>visualizações</dt></div><div><dd>1,1 mil</dd><dt>curtidas</dt></div></dl><p class="formato"><b>A conta feita na tela</b>pra quem já está quase comprando</p></article>
         <article class="ficha"><header><span class="status">Anúncio real</span><span class="onde">Facebook · Instagram</span></header><div class="tela"><video src="exemplos/edybalcao1.mp4" poster="capas/edybalcao1.jpg" controls playsinline preload="none" aria-label="EDYBALCAO1"></video></div><dl class="num"><div><dd>86 mil</dd><dt>visualizações</dt></div><div><dd>1,3 mil</dd><dt>curtidas</dt></div></dl><p class="formato"><b>Mesmo personagem, outro lugar</b>o vencedor vira molde</p></article>
-        <article class="ficha"><header><span class="status">Anúncio real</span><span class="onde">Facebook · Instagram</span></header><div class="tela"><video src="exemplos/natal1.mp4" poster="exemplos/natal1.jpg" controls playsinline preload="none" aria-label="NATAL1"></video></div><dl class="num"><div><dd>67 mil</dd><dt>visualizações</dt></div><div><dd>980</dd><dt>curtidas</dt></div></dl><p class="formato"><b>Gancho de época</b>o mesmo método no Natal</p></article>
       </div>
     </div>
     <div role="tabpanel" id="painel-formatos" aria-labelledby="aba-formatos" hidden>
       <p class="painel-sub">Um anúncio pra cada momento do cliente. Os três últimos são de outro produto meu, o Marketeiro.</p>
       <div class="biblioteca">
+        <article class="ficha"><header><span class="status">Anúncio real</span><span class="onde">Facebook · Instagram</span></header><div class="tela"><video src="exemplos/natal1.mp4" poster="exemplos/natal1.jpg" controls playsinline preload="none" aria-label="NATAL1"></video></div><dl class="num"><div><dd>67 mil</dd><dt>visualizações</dt></div><div><dd>980</dd><dt>curtidas</dt></div></dl><p class="formato"><b>Gancho de época</b>o mesmo método no Natal</p></article>
         <article class="ficha"><header><span class="status neutro">Formato</span><span class="onde"></span></header><div class="tela"><video src="exemplos/hq-obra.mp4" poster="exemplos/hq-obra.jpg" controls playsinline preload="none" aria-label="HQ da obra"></video></div><p class="formato"><b>História animada</b>pra quem ainda não sabe que tem o problema</p></article>
         <article class="ficha"><header><span class="status neutro">Formato</span><span class="onde"></span></header><div class="tela"><video src="exemplos/novelinha-marcos.mp4" poster="exemplos/novelinha-marcos.jpg" controls playsinline preload="none" aria-label="Série do Marcos"></video></div><p class="formato"><b>Novelinha realista</b>pra quem sente o problema</p></article>
         <article class="ficha"><header><span class="status neutro">Formato</span><span class="onde"></span></header><div class="tela"><video src="exemplos/anjinho-oficina.mp4" poster="exemplos/anjinho-oficina.jpg" controls playsinline preload="none" aria-label="Anjinho e diabinho"></video></div><p class="formato"><b>Anjinho × diabinho</b>pra quem está comparando saídas</p></article>
@@ -611,26 +653,8 @@ p,dd,li,summary{text-wrap:pretty}
         <article class="ficha"><header><span class="status neutro">Formato</span><span class="onde">Marketeiro</span></header><div class="tela"><img src="https://marketeiro.pro/demo/anuncio-nivel4.webp" width="540" height="960" loading="lazy" alt="Anúncio em imagem: sua campanha pronta, sem agência e sem contrato"></div><p class="formato"><b>Imagem, promessa direta</b>pra quem já quer comprar</p></article>
       </div>
     </div>
-    <p class="fonte">Visualizações (quem assistiu pelo menos 3 segundos) e curtidas: API da Meta, somando todas as campanhas de cada anúncio, lidas em 8 de dezembro de 2026. Nenhum número foi arredondado pra cima.</p>
+    <p class="fonte">Visualizações (quem assistiu pelo menos 3 segundos) e curtidas: API da Meta, somando todas as campanhas de cada anúncio, lidas em 8 de dezembro de 2026 (o desenho em 3D, em 26 de dezembro). Nenhum número foi arredondado pra cima.</p>
     <p class="depois"><a class="btn claro" href="https://marketeiro.pro/comprar/cv-criativos">Quero a skill por R$ 47</a></p>
-    </div>
-  </div>
-</section>
-
-<section id="desenho3d">
-  <div class="wrap desenho">
-    <div class="tela"><video src="exemplos/palito-3d.mp4" poster="capas/palito-3d.jpg" controls playsinline preload="none" aria-label="Anúncio em desenho: o gaúcho e a gráfica"></video></div>
-    <div>
-      <h2>O formato mais novo: <mark>desenho em cenário 3D</mark></h2>
-      <p>Este anúncio é meu. Dois bonecos, uma rua e uma conversa. Nenhum gerador de vídeo: quem desenha é o Blender, um programa gratuito, no seu computador. A skill traz os bonecos, os cenários e o passo a passo.</p>
-      <ol class="etapas">
-        <li><div><b>Perguntas</b><span>O que você vende, quem compra e o que a pessoa diz quando não compra.</span></div></li>
-        <li><div><b>Roteiro</b><span>De 10 a 15 falas curtas, com uma cena exagerada logo no começo.</span></div></li>
-        <li><div><b>Personagens</b><span>Você escolhe roupa, cabelo, chapéu, lugar e voz.</span></div></li>
-        <li><div><b>Prévia</b><span>O vídeo inteiro em rascunho. Você muda o que quiser antes do final.</span></div></li>
-        <li><div><b>Vídeo pronto</b><span>Boca que acompanha a voz, legenda, som e a tela do seu produto.</span></div></li>
-      </ol>
-      <p class="nota">Só a voz é paga: uns US$ 0,02 por fala. O computador faz o resto, e uma placa de vídeo ajuda bastante no tempo.</p>
     </div>
   </div>
 </section>
@@ -642,8 +666,36 @@ p,dd,li,summary{text-wrap:pretty}
       <div class="prosa">
         <h2>Quem fez</h2>
         <p>Sou o Thallis Ribeiro. Construo software e vendo por anúncio, com o meu dinheiro, todo dia. Já investi mais de R$ 800 mil em anúncios nos meus próprios produtos, e os vídeos acima são da minha conta.</p>
-        <p>Essa skill é o método que o meu Claude segue pra fazer os meus criativos, escrito pra funcionar no seu. Sem aula, sem teoria: é ele trabalhando com você.</p>
+        <p>Essa skill é o método que o meu Claude segue pra fazer os meus criativos, escrito pra funcionar no seu. Sem aula gravada: é ele trabalhando com você e explicando cada passo.</p>
       </div>
+    </div>
+  </div>
+</section>
+
+<section id="bonus" class="noite">
+  <div class="wrap">
+    <div class="prosa">
+      <h2>O vídeo ficou pronto. Agora você aprende a <mark>vender com ele.</mark></h2>
+      <p>Nunca subiu uma campanha? O tráfego vai junto, <b>de bônus</b>. O Claude faz a conta, explica cada passo e espera o seu ok.</p>
+    </div>
+    <div class="oficina">
+      <div class="vitrine">
+        <div class="janela" id="janela2">
+          <div role="tablist" aria-label="As skills de bônus trabalhando">
+            <button role="tab" id="b1" aria-controls="bs1" aria-selected="true">Oferta</button><button role="tab" id="b2" aria-controls="bs2" aria-selected="false" tabindex="-1">Campanha</button><button role="tab" id="b3" aria-controls="bs3" aria-selected="false" tabindex="-1">Leitura</button>
+          </div>
+          <div class="saida" role="tabpanel" id="bs1" aria-labelledby="b1"><code>validar.js conta</code><p>Seu produto custa R$ 47. Cada venda pode custar em anúncio, no máximo:</p><p class="nota-g"><small>R$</small>43,65</p><p>Acima disso, você paga pra vender. Agora você sabe antes de gastar.</p></div>
+          <div class="saida" role="tabpanel" id="bs2" aria-labelledby="b2" hidden><code>plano.js</code><p>Três anúncios da mesma ideia numa campanha só:</p><table><tr><td>Verba por dia</td><td>R$ 75</td></tr><tr><td>Para sem checkout em</td><td>R$ 32,74</td></tr><tr><td>Para sem venda em</td><td>R$ 65,47</td></tr><tr><td>Validou</td><td>2 vendas</td></tr></table></div>
+          <div class="saida" role="tabpanel" id="bs3" aria-labelledby="b3" hidden><code>regua.js anuncios.csv</code><p>Você baixa a planilha do dia, ele lê anúncio por anúncio:</p><table class="vereditos"><tr><td>Vassoura<span>gastou R$ 96,40, 3 vendas</span></td><td class="sim">Validado</td></tr><tr><td>Dedo<span>gastou R$ 21,10, 2 checkouts</span></td><td>Esperar</td></tr><tr><td>Folha<span>gastou R$ 38,20, 0 checkout</span></td><td class="nao">Pausar</td></tr></table></div>
+        </div>
+        <p class="janela-nota">Contas feitas pelas skills, com números de exemplo de um produto de R$ 47.</p>
+      </div>
+      <ul class="leva">
+        <li><b>Validar a sua oferta</b>Uma nota, quanto você pode pagar por venda e um teste que começa sem anúncio.</li>
+        <li><b>Subir a sua primeira campanha</b>Objetivo, público, verba e o passo a passo dos cliques. Quem publica é você.</li>
+        <li><b>Saber o que pausar e o que aumentar</b>Uma regra escrita antes de gastar, no lugar do achismo.</li>
+        <li><b>Achar onde a venda some</b>Do clique ao pagamento, em que ponto as pessoas desistem.</li>
+      </ul>
     </div>
   </div>
 </section>
@@ -661,7 +713,9 @@ p,dd,li,summary{text-wrap:pretty}
         <li><div><b>O plano orgânico de 30 dias</b><span>3 vídeos por dia, por dor, formato e gancho.</span></div></li>
         <li><div><b>O estilo da sua marca</b><span>Voz, legenda, cor e trilha escolhidas uma vez, usadas em todo vídeo.</span></div></li>
         <li><div><b>A área de membros</b><span>A biblioteca inteira pra pesquisar e copiar, 12 prompts prontos e 40 ofertas garimpadas.</span></div></li>
-        <li><div><b>Mais 17 skills, da ideia à venda</b><span>Achar o que já vende, validar a ideia, pesquisar o público, fazer o app, cobrar, colocar no ar, melhorar a página, cuidar do anúncio, achar onde a venda se perde e recuperar quem quase comprou. A primeira diz em que etapa você está.</span></div></li>
+        <li><div><b>Bônus: tráfego pago do zero</b><span>Desenha a sua primeira campanha, explica cada clique e depois diz o que pausar e o que aumentar.</span></div></li>
+        <li><div><b>Bônus: validar a sua oferta</b><span>A nota, quanto você pode pagar por venda e o teste barato antes de investir.</span></div></li>
+        <li><div><b>Bônus: mais 15 skills, da ideia à venda</b><span>Achar o que já vende, pesquisar o público, fazer o app, cobrar, colocar no ar, melhorar a página, achar onde a venda se perde e recuperar quem quase comprou. A primeira diz em que etapa você está.</span></div></li>
       </ul>
       <div class="caixa">
         <p class="suave" style="margin:0">Tudo isso por</p>
@@ -670,7 +724,7 @@ p,dd,li,summary{text-wrap:pretty}
         <a class="btn" href="https://marketeiro.pro/comprar/cv-criativos">Quero a skill por R$ 47</a>
         <p class="garante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.6-3.1 8-7.5 9.5-4.4-1.5-7.5-4.9-7.5-9.5V6z"/><path d="M8.7 12l2.3 2.3 4.3-4.6"/></svg>7 dias de garantia. O risco é meu.</p>
         <p class="nota">Pix ou cartão. O acesso à área de membros chega no seu e-mail, com os arquivos e o passo a passo.</p>
-        <p class="nota precisa">Fora os R$ 47: o plano pago do Claude e uns R$ 25 de IA por vídeo. A skill mostra o custo antes de gerar.</p>
+        <p class="nota precisa">Fora os R$ 47: o plano pago do Claude e a IA de cada vídeo, de R$ 1 a R$ 2 no desenho em 3D ou uns R$ 25 com cenas de IA. A skill mostra o custo antes de gerar.</p>
       </div>
     </div>
   </div>
@@ -695,9 +749,9 @@ p,dd,li,summary{text-wrap:pretty}
     <h2>Perguntas frequentes</h2>
     <div class="faq">
       <details><summary>O que eu preciso ter?</summary><p>O Claude Code (o Claude no terminal ou no VS Code), que vem nos planos pagos do Claude, a partir do Pro, de US$ 20 por mês. E uma chave da API do Google, que você cria de graça no AI Studio e paga só o que gerar. O resto (ffmpeg, yt-dlp, transcrição local) a checagem da skill instala com você. Pro desenho em 3D, some o Blender, que é gratuito.</p></details>
-      <details><summary>Quanto custa produzir um vídeo?</summary><p>Pela API do Google, um vídeo de 30 s sai por US$ 4 a 5, uns R$ 25 (imagem ≈ US$ 0,04, take ≈ US$ 0,07 por segundo, fala ≈ US$ 0,02). A skill mostra o custo antes de gerar, sempre. Quem já tem Higgsfield, Freepik ou o Flow do Google usa os mesmos prompts lá. O desenho em 3D sai do seu computador e só paga a voz.</p></details>
+      <details><summary>Quanto custa produzir um vídeo?</summary><p>Depende do formato. O desenho em 3D sai do seu computador e só paga a voz: de R$ 1 a R$ 2. Com cenas geradas por IA, pela API do Google, um vídeo de 30 s sai por US$ 4 a 5, uns R$ 25 (imagem ≈ US$ 0,04, take ≈ US$ 0,07 por segundo, fala ≈ US$ 0,02). Um lote de 5 fica em uns R$ 125. A skill mostra o custo antes de gerar, sempre. Quem já tem Higgsfield, Freepik ou o Flow do Google usa os mesmos prompts lá.</p></details>
       <details><summary>Serve pra qualquer produto?</summary><p>Serve pra produto que se vende pela internet com anúncio: app, SaaS, infoproduto, serviço, loja. A pesquisa e a espionagem são do seu nicho; os formatos e ganchos valem pra todos.</p></details>
-      <details><summary>Eu preciso saber de tráfego?</summary><p>Não. A skill explica por que faz cada coisa, pede o seu ok em cada etapa, e entrega o plano com estrutura, verba e régua de leitura. Subir no gerenciador é você, com o checklist na mão.</p></details>
+      <details><summary>Eu preciso saber de tráfego?</summary><p>Não. De bônus vai a skill de tráfego: ela confere a sua oferta, desenha a primeira campanha, explica cada clique e depois diz o que pausar e o que aumentar. Quem publica no gerenciador é você.</p></details>
       <details><summary>Preciso aparecer ou gravar?</summary><p>Não. Os anúncios desta página saíram por IA com personagem fixo. Se você quiser gravar, a skill entrega o roteiro solto e a lista de planos pra celular.</p></details>
       <details><summary>Funciona em português?</summary><p>Tudo em português: as etapas, os roteiros, as vozes e a legenda.</p></details>
       <details><summary>Como eu recebo?</summary><p>Assim que o pagamento cai, chega no seu e-mail o link da área de membros. Você entra com o e-mail da compra e baixa tudo. Dúvida, me chama no e-mail <a href="mailto:thallisribeiro@outlook.com">thallisribeiro@outlook.com</a>.</p></details>
@@ -780,6 +834,8 @@ p,dd,li,summary{text-wrap:pretty}
   var bib=abas(document.querySelector('.abas'));var abreBib=bib(function(k){abreBib(k)});
   var jan=document.getElementById('janela'),j=abas(jan),irJan,abreJan=j(function(k){irJan(k)});
   irJan=anda(jan,4,function(k){abreJan(k)},7500,4);
+  var jan2=document.getElementById('janela2'),j2=abas(jan2),irJan2,abreJan2=j2(function(k){irJan2(k)});
+  irJan2=anda(jan2,3,function(k){abreJan2(k)},7500,3);
 })();
 </script>
 </body>
