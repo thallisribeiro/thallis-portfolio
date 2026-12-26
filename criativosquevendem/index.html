@@ -826,10 +826,10 @@ p,dd,li,summary{text-wrap:pretty}
 (function(){
   var barra=document.getElementById('barra');
   if(!('IntersectionObserver' in window)){barra.classList.add('on');return;}
-  // barra do celular: só depois dos exemplos (a pessoa viu os anúncios) e some em cima da caixa de preço
+  // barra do celular: aparece quando a pessoa passa do primeiro vídeo do topo e some em cima da caixa de preço
   var passou=false,naCaixa=false;
   function pinta(){barra.classList.toggle('on',passou&&!naCaixa)}
-  new IntersectionObserver(function(es){if(es[0].boundingClientRect.top<0&&!es[0].isIntersecting)passou=true;pinta()}).observe(document.getElementById('exemplos'));
+  new IntersectionObserver(function(es){if(es[0].boundingClientRect.top<0&&!es[0].isIntersecting)passou=true;pinta()}).observe(document.querySelector('.hero .ficha'));
   new IntersectionObserver(function(es){naCaixa=es[0].isIntersecting;pinta()}).observe(document.querySelector('.caixa'));
   var parado=matchMedia('(prefers-reduced-motion:reduce)').matches;
   // no celular, só o primeiro vídeo da primeira dobra toca sozinho (dados); movimento reduzido: nenhum toca
