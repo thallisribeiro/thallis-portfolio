@@ -458,6 +458,21 @@ p,dd,li,summary{text-wrap:pretty}
 .custos dd{margin:4px 0 0;font:850 clamp(1.3rem,6vw,1.9rem)/1.1 var(--tit);font-stretch:88%;letter-spacing:-.02em;color:var(--tinta);white-space:nowrap}
 .custos dd.q{font:500 .88rem/1.3 var(--corpo);letter-spacing:0;color:inherit;white-space:normal}
 
+/* biblioteca da área de membros (26/12) */
+#biblioteca .oficina{margin-top:40px}
+#biblioteca .saida{min-height:348px;display:flex;flex-direction:column}
+.itens{list-style:none;margin:0;padding:0}
+.itens li{padding:16px 0;border-bottom:1px solid var(--noite-fio)}
+.itens li:first-child{padding-top:0}
+.itens b{display:block;font:700 1.12rem/1.35 var(--tit);color:#fff;margin-bottom:4px}
+.itens mark{background:none;color:var(--sol);padding:0}
+.itens span{font-size:.92rem;color:var(--noite-suave)}
+.saida .resto{margin:auto 0 0;padding-top:16px;color:var(--sol);font-weight:700}
+.tem{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;margin:0}
+.tem div{display:flex;flex-direction:column-reverse;justify-content:flex-end;padding:16px 0;border-top:1px solid var(--fio)}
+.tem dd{margin:0;font:850 2.4rem/1 var(--tit);font-stretch:85%;letter-spacing:-.02em;color:var(--tinta);font-variant-numeric:tabular-nums}
+.tem dt{font-size:.95rem;line-height:1.35;margin-top:4px}
+
 /* bônus: tráfego e oferta (26/12) */
 #bonus .oficina{margin-top:40px}
 #bonus .janela{background:var(--noite-2);border:1px solid var(--noite-fio)}
@@ -610,7 +625,7 @@ p,dd,li,summary{text-wrap:pretty}
     <div class="ter">
       <h3>O que você precisa ter</h3>
       <ul>
-        <li><b>Um computador</b>Windows, Mac ou Linux. No celular não roda.</li>
+        <li><b>Um computador</b>Windows, Mac ou Linux, pra rodar as skills. A biblioteca abre até no celular.</li>
         <li><b>Um plano pago do Claude</b>A partir de US$ 20 por mês. É o que libera o Claude Code.</li>
         <li><b>Uma chave do Google</b>Você paga só o que gerar: de R$ 1 a R$ 2 no desenho em 3D, uns R$ 25 no vídeo com cenas de IA.</li>
       </ul>
@@ -655,6 +670,28 @@ p,dd,li,summary{text-wrap:pretty}
     </div>
     <p class="fonte">Visualizações (quem assistiu pelo menos 3 segundos) e curtidas: API da Meta, somando todas as campanhas de cada anúncio, lidas em 8 de dezembro de 2026 (o desenho em 3D, em 26 de dezembro). Nenhum número foi arredondado pra cima.</p>
     <p class="depois"><a class="btn claro" href="https://marketeiro.pro/comprar/cv-criativos">Quero a skill por R$ 47</a></p>
+    </div>
+  </div>
+</section>
+
+<section id="biblioteca">
+  <div class="wrap">
+    <div class="prosa">
+      <h2>E uma biblioteca inteira pra <mark>nunca mais travar na ideia</mark></h2>
+      <p>É a sua área de membros. Você entra com o e‑mail da compra, pesquisa, copia e troca o que está entre colchetes pelo seu produto. <b>Abre no celular e não precisa do Claude.</b></p>
+    </div>
+    <div class="oficina">
+      <div class="vitrine">
+        <div class="janela" id="janela3">
+          <div role="tablist" aria-label="Exemplos da biblioteca"><button role="tab" id="l1" aria-controls="ls1" aria-selected="true">Ganchos</button><button role="tab" id="l2" aria-controls="ls2" aria-selected="false" tabindex="-1">Formatos</button><button role="tab" id="l3" aria-controls="ls3" aria-selected="false" tabindex="-1">Ângulos</button><button role="tab" id="l4" aria-controls="ls4" aria-selected="false" tabindex="-1">Manchetes</button></div>
+          <div class="saida" role="tabpanel" id="ls1" aria-labelledby="l1"><ul class="itens"><li><b>É por isso que sua <mark>[estratégia comum]</mark> não está funcionando...</b><span>erro</span></li><li><b>Quer copiar meu método validado de <mark>[ação]</mark> para <mark>[objetivo]</mark>?</b><span>promessa</span></li><li><b>Sou só eu ou você também já passou por <mark>[dor]</mark>?</b><span>dor</span></li></ul><p class="resto">e mais 198 ganchos</p></div>
+          <div class="saida" role="tabpanel" id="ls2" aria-labelledby="l2" hidden><ul class="itens"><li><b>Caixinha</b><span>A pergunta fica no alto da tela e você responde. A resposta vira a venda.</span></li><li><b>Fala e Faz</b><span>Você fala enquanto faz uma tarefa com as mãos.</span></li><li><b>Copy no Papel</b><span>O texto impresso na mesa, e o dedo vai lendo linha por linha.</span></li></ul><p class="resto">e mais 47 formatos</p></div>
+          <div class="saida" role="tabpanel" id="ls3" aria-labelledby="l3" hidden><ul class="itens"><li><b>Custo oculto</b><span>A conta de quanto o problema já custa sem a pessoa notar.</span></li><li><b>Inimigo comum</b><span>Um vilão de fora é a causa. A culpa sai das costas da pessoa.</span></li><li><b>Dilema</b><span>As duas saídas conhecidas são ruins. Você abre a terceira.</span></li></ul><p class="resto">e mais 75 ângulos</p></div>
+          <div class="saida" role="tabpanel" id="ls4" aria-labelledby="l4" hidden><ul class="itens"><li><b>Por que <mark>[esforço comum]</mark> não resolve <mark>[problema]</mark> (e o que resolve)</b><span>problema</span></li><li><b>O jeito preguiçoso de <mark>[resultado desejado]</mark></b><span>solução</span></li><li><b>Como eu saí de <mark>[fracasso específico]</mark> para <mark>[sucesso específico]</mark></b><span>solução</span></li></ul><p class="resto">e mais 77 manchetes</p></div>
+        </div>
+        <p class="janela-nota">Exemplos tirados da área de membros, do jeito que estão lá.</p>
+      </div>
+      <dl class="tem"><div><dt>ganchos pra abrir o vídeo</dt><dd>201</dd></div><div><dt>formatos de anúncio, com câmera e edição</dt><dd>50</dd></div><div><dt>ângulos de venda</dt><dd>78</dd></div><div><dt>manchetes pra preencher</dt><dd>80</dd></div><div><dt>objeções com resposta</dt><dd>24</dd></div><div><dt>jeitos de provar</dt><dd>34</dd></div><div><dt>prompts prontos</dt><dd>12</dd></div><div><dt>ofertas garimpadas, com o link do anúncio</dt><dd>40</dd></div></dl>
     </div>
   </div>
 </section>
@@ -707,12 +744,11 @@ p,dd,li,summary{text-wrap:pretty}
       <ul class="recebe">
         <li><div><b>A skill Criativos que Vendem</b><span>As 9 etapas, do link do produto ao vídeo pronto. Windows, Mac ou Linux.</span></div></li>
         <li><div><b>O passo a passo do desenho em 3D</b><span>Bonecos, cenários e um exemplo pronto pra trocar as falas e fazer o seu.</span></div></li>
-        <li><div><b>O banco de ganchos e formatos</b><span>201 ganchos, 78 ângulos, 50 formatos e 80 manchetes, mais objeções, provas e trilhas.</span></div></li>
+        <li><div><b>A biblioteca na área de membros</b><span>201 ganchos, 78 ângulos, 50 formatos, 80 manchetes, objeções, provas, 12 prompts e 40 ofertas garimpadas. Abre no celular, sem o Claude. O mesmo banco vai dentro da skill.</span></div></li>
         <li><div><b>Os scripts de produção</b><span>Transcrevem, dão nota, calculam o custo, geram e montam o vídeo com legenda.</span></div></li>
         <li><div><b>O plano de Meta Ads por preço do produto</b><span>Estrutura, verba, leitura e o checklist do que a Meta reprova.</span></div></li>
         <li><div><b>O plano orgânico de 30 dias</b><span>3 vídeos por dia, por dor, formato e gancho.</span></div></li>
         <li><div><b>O estilo da sua marca</b><span>Voz, legenda, cor e trilha escolhidas uma vez, usadas em todo vídeo.</span></div></li>
-        <li><div><b>A área de membros</b><span>A biblioteca inteira pra pesquisar e copiar, 12 prompts prontos e 40 ofertas garimpadas.</span></div></li>
         <li><div><b>Bônus: tráfego pago do zero</b><span>Desenha a sua primeira campanha, explica cada clique e depois diz o que pausar e o que aumentar.</span></div></li>
         <li><div><b>Bônus: validar a sua oferta</b><span>A nota, quanto você pode pagar por venda e o teste barato antes de investir.</span></div></li>
         <li><div><b>Bônus: mais 15 skills, da ideia à venda</b><span>Achar o que já vende, pesquisar o público, fazer o app, cobrar, colocar no ar, melhorar a página, achar onde a venda se perde e recuperar quem quase comprou. A primeira diz em que etapa você está.</span></div></li>
@@ -749,6 +785,7 @@ p,dd,li,summary{text-wrap:pretty}
     <h2>Perguntas frequentes</h2>
     <div class="faq">
       <details><summary>O que eu preciso ter?</summary><p>O Claude Code (o Claude no terminal ou no VS Code), que vem nos planos pagos do Claude, a partir do Pro, de US$ 20 por mês. E uma chave da API do Google, que você cria de graça no AI Studio e paga só o que gerar. O resto (ffmpeg, yt-dlp, transcrição local) a checagem da skill instala com você. Pro desenho em 3D, some o Blender, que é gratuito.</p></details>
+      <details><summary>E se eu ainda não tiver o Claude?</summary><p>A biblioteca já serve sozinha. Você entra pelo navegador, no celular ou no computador, escolhe o gancho e o formato e grava do seu jeito. O Claude entra quando você quiser que ele escreva e monte o vídeo.</p></details>
       <details><summary>Quanto custa produzir um vídeo?</summary><p>Depende do formato. O desenho em 3D sai do seu computador e só paga a voz: de R$ 1 a R$ 2. Com cenas geradas por IA, pela API do Google, um vídeo de 30 s sai por US$ 4 a 5, uns R$ 25 (imagem ≈ US$ 0,04, take ≈ US$ 0,07 por segundo, fala ≈ US$ 0,02). Um lote de 5 fica em uns R$ 125. A skill mostra o custo antes de gerar, sempre. Quem já tem Higgsfield, Freepik ou o Flow do Google usa os mesmos prompts lá.</p></details>
       <details><summary>Serve pra qualquer produto?</summary><p>Serve pra produto que se vende pela internet com anúncio: app, SaaS, infoproduto, serviço, loja. A pesquisa e a espionagem são do seu nicho; os formatos e ganchos valem pra todos.</p></details>
       <details><summary>Eu preciso saber de tráfego?</summary><p>Não. De bônus vai a skill de tráfego: ela confere a sua oferta, desenha a primeira campanha, explica cada clique e depois diz o que pausar e o que aumentar. Quem publica no gerenciador é você.</p></details>
@@ -836,6 +873,8 @@ p,dd,li,summary{text-wrap:pretty}
   irJan=anda(jan,4,function(k){abreJan(k)},7500,4);
   var jan2=document.getElementById('janela2'),j2=abas(jan2),irJan2,abreJan2=j2(function(k){irJan2(k)});
   irJan2=anda(jan2,3,function(k){abreJan2(k)},7500,3);
+  var jan3=document.getElementById('janela3'),j3=abas(jan3),irJan3,abreJan3=j3(function(k){irJan3(k)});
+  irJan3=anda(jan3,4,function(k){abreJan3(k)},6000,4);
 })();
 </script>
 </body>
